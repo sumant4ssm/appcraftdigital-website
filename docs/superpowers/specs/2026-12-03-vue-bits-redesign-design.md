@@ -1,6 +1,7 @@
 # AppCraft Digital website: look C, rebuilt with Vue + Vite and Vue Bits
 
-Date: 2026-12-03. Status: draft, waiting for the owner's approval.
+Date: 2026-12-03. Status: approved by the owner on 2026-12-03 ("Approve, plan it").
+Plan: `docs/superpowers/plans/2026-12-03-vue-bits-redesign.md`.
 Branch: `redesign/vue-bits-c`. The live site (branch `master`) does not change
 until the owner says it may go live.
 
