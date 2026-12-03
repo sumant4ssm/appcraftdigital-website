@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHoverNone } from '../../composables/useHoverNone'
 import { home } from '../../data/home'
+import { LEGAL_DOCS, legalLinks } from '../../data/legal'
 import type { AppEntry } from '../../data/types'
 import Folder from '../vue-bits/Folder.vue'
 
@@ -9,15 +10,9 @@ const hoverNone = useHoverNone()
 
 // The papers in each folder are the app's three documents, as linked from
 // its page footer on the old site; tapping one opens it.
-const DOCS = [
-  { title: 'Privacy policy', file: 'privacy-policy.html' },
-  { title: 'Terms of service', file: 'terms.html' },
-  { title: 'Support', file: 'support.html' },
-]
-const papers = DOCS.map((d) => ({ title: d.title }))
+const papers = LEGAL_DOCS.map((d) => ({ title: d.title }))
 function openDoc(app: AppEntry, index: number) {
-  const base = app.policyUrl.replace(/privacy-policy\.html$/, '')
-  window.location.href = base + DOCS[index].file
+  window.location.href = legalLinks(app)[index].href
 }
 </script>
 

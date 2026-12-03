@@ -7,12 +7,12 @@ import SkipLink from './components/site/SkipLink.vue'
 import { apps } from './data/apps'
 
 const route = useRoute()
-const active = computed(() => (apps.some((a) => route.path.startsWith(`/${a.id}/`)) ? 'apps' : 'home'))
+const current = computed(() => apps.find((a) => route.path.startsWith(`/${a.id}/`)))
 </script>
 
 <template>
   <SkipLink />
-  <SiteHeader :active="active" />
+  <SiteHeader :active="current ? 'apps' : 'home'" />
   <RouterView />
-  <SiteFooter />
+  <SiteFooter :current="current" />
 </template>
