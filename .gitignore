@@ -3,7 +3,7 @@
 agent-session.jsonl
 build-activity.log
 capture/
-checks/
+/checks/
 craft.json
 feed.json
 inbox/

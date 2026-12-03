@@ -17,12 +17,16 @@ the site indexed and understood, but ranking for competitive terms ("app lock",
   - Each app: `SoftwareApplication` + `FAQPage` + `BreadcrumbList`
 - [x] **FAQ sections** targeting "People also ask" queries for each app
 - [x] **Open Graph + Twitter Card** tags on every page, including 1200×630 share images
-- [x] **`robots.txt`** (allow all) + **`sitemap.xml`** (all 4 pages)
+- [x] **`robots.txt`** (allow all) + **`sitemap.xml`** (all 4 pages), written at build
+  time from the apps list (`scripts/finish-build.mjs`), so a new app is added to it by itself
 - [x] **Custom-domain canonicalization** — canonical URLs, `og:url`, JSON-LD URLs,
   `robots.txt`, and `sitemap.xml` all use `https://appcraftdigital.co.in`
 - [x] **Clean schema** — removed placeholder ratings and invalid site-search markup
 - [x] **Internal linking** — every page links to every other page
-- [x] **Keyword-rich body copy** (no stuffing), mobile-responsive, fast (no JS frameworks)
+- [x] **Keyword-rich body copy** (no stuffing), mobile-responsive
+- [x] **Built with Vue + Vite (vite-ssg)**: every page is written out as finished HTML
+  at build time, so all words, head tags and structured data are in the page before
+  any script runs; the animations load after. Speed: `docs/checks/2026-12-03-lighthouse.md`
 - [x] `<html lang="en">`, descriptive link text, `rel="noopener"` on external links
 
 ## Part B — Off-page / account actions (TODO, owner only)
@@ -50,7 +54,7 @@ These have a **much bigger ranking impact** than any code change. Do them in ord
 - Reach out to "best app locker 2026" / "Cam Scanner alternative" listicle authors.
 
 ### 4. Keep content fresh
-- Update `<lastmod>` in `sitemap.xml` whenever you change a page.
+- `<lastmod>` in `sitemap.xml` is the build date, so every publish updates it.
 - Add real app screenshots once available, especially on the app detail pages.
 - Add `aggregateRating` only after you have real public Play Store ratings.
 

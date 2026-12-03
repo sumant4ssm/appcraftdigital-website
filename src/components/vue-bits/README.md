@@ -37,3 +37,9 @@ changes below afterwards (and run `npm test`).
   to the element it renders. Upstream renders through an inner function
   component, which Vue gives only `class`, `style` and listeners, so an `href`
   on `as="a"` was dropped. Test: `tests/star-border-attrs.test.ts`.
+- `Folder.vue`: `parseColor` reads hex and `rgb()` colours directly
+  (`directColor`). Upstream drew each colour on a canvas and read the pixel
+  back: on the server (no canvas) every folder got the fallback blue, and in
+  the browser it took about 0.8 s of a phone's main thread. Other CSS colours
+  still go through a canvas's `fillStyle`. Test: `tests/vue-bits-ssr.test.ts`
+  ("Folder, in its own colour").

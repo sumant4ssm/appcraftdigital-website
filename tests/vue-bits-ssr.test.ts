@@ -67,6 +67,16 @@ describe('Vue Bits components render on the server', () => {
     expect(html).toBeTruthy()
   })
 
+  it("Folder, in its own colour: the page before any script runs, and what the browser's take-over keeps", async () => {
+    // #b01d5a is rgb(176, 29, 90); #fef6e8 is rgb(254, 246, 232).
+    const html = await render(Folder, { label: 'AppLock Ultra', color: '#b01d5a', paperColor: '#fef6e8' })
+    expect(html).toContain('--folder-rgb:176, 29, 90;')
+    expect(html).toContain('--folder-paper:rgb(254, 246, 232);')
+    // Short hex and rgb() too.
+    expect(await render(Folder, { label: 'x', color: '#b15' })).toContain('--folder-rgb:187, 17, 85;')
+    expect(await render(Folder, { label: 'x', color: 'rgb(1, 2, 3)' })).toContain('--folder-rgb:1, 2, 3;')
+  })
+
   it('StarBorder', async () => {
     const html = await render(StarBorder, { as: 'a', color: '#ffffff', theme: 'dark' }, () => 'Suggest an app')
     expect(html).toContain('Suggest an app')

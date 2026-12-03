@@ -383,6 +383,24 @@ const LAYERS = { out: 50, drag: 80, focus: 90 };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+// Local change (see README): hex and rgb() colours are read directly, so the
+// page built on the server has the right colour (it has no canvas) and the
+// browser draws and reads back nothing. Upstream drew each colour on a canvas
+// and read the pixel back: the fallback blue on the server, and about 0.8 s
+// of a phone's main thread in the browser. Other CSS colours (names, hsl())
+// still ask a canvas, by reading back the fillStyle it normalised.
+const directColor = (value: string): Rgb | null => {
+  const v = value.trim();
+  const hex = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(v)?.[1];
+  if (hex) {
+    const full = hex.length <= 4 ? [...hex.slice(0, 3)].map((c) => c + c).join('') : hex.slice(0, 6);
+    const n = parseInt(full, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(v);
+  return rgb ? [rgb[1], rgb[2], rgb[3]].map((c) => clamp(Math.round(Number(c)), 0, 255)) : null;
+};
+
 const parseColor = (() => {
   let context: CanvasRenderingContext2D | null = null;
   const cache = new Map<string, Rgb>();
@@ -390,17 +408,16 @@ const parseColor = (() => {
     const key = String(value);
     const cached = cache.get(key);
     if (cached) return cached;
-    let rgb: Rgb = [61, 139, 255];
-    if (typeof document !== 'undefined') {
-      context ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    let rgb = directColor(key);
+    if (!rgb && typeof document !== 'undefined') {
+      context ??= document.createElement('canvas').getContext('2d');
       if (context) {
-        context.clearRect(0, 0, 1, 1);
         context.fillStyle = '#3d8bff';
         context.fillStyle = key;
-        context.fillRect(0, 0, 1, 1);
-        rgb = Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
+        rgb = directColor(String(context.fillStyle));
       }
     }
+    rgb ??= [61, 139, 255];
     cache.set(key, rgb);
     return rgb;
   };
