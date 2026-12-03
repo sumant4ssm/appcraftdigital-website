@@ -1,0 +1,28 @@
+/* Look C colours and sizes (docs/design/appcraft-c/). Per-app colours come
+   from the apps list and are set on an element as --accent / --tint. */
+:root {
+  --bg: #fbf7f1;
+  --ink: #15131a;
+  /* Board C's .ink2, rgba(21, 19, 26, 0.7), as it shows on --bg. */
+  --ink-2: #5a575a;
+  --card: #ffffff;
+  --line: rgba(21, 19, 26, 0.1);
+  --focus: #7c4dff;
+  --tint-principles: #e2edff;
+  --accent: var(--ink);
+  --tint: var(--card);
+
+  --font: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --wrap: 1240px;
+  --gutter: 32px;
+  --radius-card: 32px;
+  --ease-spring: cubic-bezier(0.3, 1.4, 0.4, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 719.98px) {
+  :root {
+    --gutter: 20px;
+    --radius-card: 26px;
+  }
+}
