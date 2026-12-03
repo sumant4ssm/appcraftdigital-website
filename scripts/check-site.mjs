@@ -1,12 +1,23 @@
-// Site check: compares the built site in dist/ with today's site on `master`.
-// Run after `npm run build`: `npm run check`. Prints one line per failure and
-// exits 1 if there is any. Each group below is one kind of promise the new
-// site keeps; later work adds groups to GROUPS.
+// Site check: compares the built site with today's site on `master`.
+//   npm run build && npm run check                  reads dist/
+//   node scripts/check-site.mjs --site https://appcraftdigital.co.in
+//                                                    fetches the live site instead
+// Prints one line per failure and exits 1 if there is any. Each group below is
+// one kind of promise the new site keeps.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { parse } from 'node-html-parser'
 
 const DIST = 'dist'
+const siteArg = process.argv.indexOf('--site')
+const SITE = siteArg >= 0 ? process.argv[siteArg + 1]?.replace(/\/+$/, '') : null
+if (siteArg >= 0 && !SITE) {
+  console.log('usage: node scripts/check-site.mjs [--site https://appcraftdigital.co.in]')
+  process.exit(2)
+}
+
+// ---- where the files come from -------------------------------------------
 
 /** A file of `master`, as stored in git (raw bytes). */
 function masterFile(path) {
@@ -20,7 +31,32 @@ function masterPaths() {
     .filter(Boolean)
 }
 
-// Files served today that the new site must serve unchanged, byte for byte.
+/** A built file's bytes (dist/<path>, or <site>/<path>), or null if missing. */
+async function built(path) {
+  if (SITE) {
+    const res = await fetch(`${SITE}/${path}`, { redirect: 'follow' })
+    return res.ok ? Buffer.from(await res.arrayBuffer()) : null
+  }
+  const file = join(DIST, path)
+  return existsSync(file) && statSync(file).isFile() ? readFileSync(file) : null
+}
+
+async function builtText(path) {
+  return (await built(path))?.toString('utf8') ?? null
+}
+
+// The pages the site writes, with the master file each one replaces.
+const APP_IDS = ['applock-ultra', 'encrypted-gallery', 'internet-velocity']
+const PAGES = [
+  { file: 'index.html', master: 'index.html' },
+  ...APP_IDS.map((id) => ({ file: `${id}/index.html`, master: `${id}/index.html`, app: id })),
+  { file: '404.html', master: '404.html' },
+]
+
+const SITE_HOST = 'appcraftdigital.co.in'
+
+// ---- copied: files served today that the new site serves unchanged --------
+
 const COPIED_PREFIXES = [
   'applock-ultra-legal/',
   'encrypted-gallery-legal/',
@@ -31,40 +67,258 @@ const COPIED_PREFIXES = [
   'assets/icons/',
   'assets/brand/',
 ]
-const COPIED_FILES = [
-  'CNAME',
-  'app-ads.txt',
-  'robots.txt',
-  'google94f6fcb52610b6b2.html',
-  'assets/brand-icon.png',
-]
+const COPIED_FILES = ['CNAME', 'app-ads.txt', 'robots.txt', 'google94f6fcb52610b6b2.html', 'assets/brand-icon.png']
+
+// GitHub Pages reads CNAME as a setting and never serves it (404 online), so
+// only the built folder can show it.
+const NOT_SERVED = new Set(['CNAME'])
 
 function copiedPaths() {
   return masterPaths().filter(
-    (p) => COPIED_FILES.includes(p) || COPIED_PREFIXES.some((prefix) => p.startsWith(prefix)),
+    (p) =>
+      (COPIED_FILES.includes(p) || COPIED_PREFIXES.some((prefix) => p.startsWith(prefix))) &&
+      !(SITE && NOT_SERVED.has(p)),
   )
 }
 
-function checkCopied() {
+async function checkCopied() {
   const failures = []
   for (const path of copiedPaths()) {
-    const built = join(DIST, path)
-    if (!existsSync(built)) {
-      failures.push(`copied: ${path} is missing from dist/`)
-      continue
-    }
-    if (!readFileSync(built).equals(masterFile(path))) {
-      failures.push(`copied: ${path} differs from master`)
+    const bytes = await built(path)
+    if (!bytes) failures.push(`copied: ${path} is missing`)
+    else if (!bytes.equals(masterFile(path))) failures.push(`copied: ${path} differs from master`)
+  }
+  return failures
+}
+
+// ---- pages: every page is there --------------------------------------------
+
+async function checkPages() {
+  const failures = []
+  for (const page of PAGES) if (!(await built(page.file))) failures.push(`pages: ${page.file} is missing`)
+  return failures
+}
+
+// ---- head: the tags search engines and link previews read ------------------
+
+function headOf(doc) {
+  const meta = (attr, key) => doc.querySelector(`head meta[${attr}="${key}"]`)?.getAttribute('content')
+  const social = doc
+    .querySelectorAll('head meta')
+    .map((m) => [m.getAttribute('property') ?? m.getAttribute('name') ?? '', m.getAttribute('content')])
+    .filter(([key]) => key.startsWith('og:') || key.startsWith('twitter:'))
+    .map(([key, content]) => `${key}=${content}`)
+    .sort()
+  return {
+    title: doc.querySelector('head title')?.text,
+    description: meta('name', 'description'),
+    canonical: doc.querySelector('head link[rel="canonical"]')?.getAttribute('href'),
+    robots: meta('name', 'robots'),
+    social: JSON.stringify(social),
+    jsonLd: JSON.stringify(
+      doc
+        .querySelectorAll('script[type="application/ld+json"]')
+        .map((s) => JSON.stringify(JSON.parse(s.innerHTML)))
+        .sort(),
+    ),
+  }
+}
+
+async function checkHead() {
+  const failures = []
+  for (const page of PAGES) {
+    const html = await builtText(page.file)
+    if (!html) continue // reported by "pages"
+    const want = headOf(parse(masterFile(page.master).toString('utf8')))
+    const got = headOf(parse(html))
+    for (const key of Object.keys(want)) {
+      if (want[key] !== got[key]) failures.push(`head: ${page.file} ${key} is ${got[key]}, master has ${want[key]}`)
     }
   }
   return failures
 }
 
-const GROUPS = [['copied', checkCopied]]
+// ---- ids: old links to #something still land ------------------------------
 
+// Ids that belonged only to today's extras the new site drops (spec 7: the
+// dark-mode switch, the side ruler, smooth scrolling, the progress line).
+// None of them carried an id on master's pages, so the list is empty.
+const DROPPED_IDS = new Set([])
+
+async function checkIds() {
+  const failures = []
+  for (const page of PAGES) {
+    const html = await builtText(page.file)
+    if (!html) continue
+    const have = new Set(parse(html).querySelectorAll('[id]').map((el) => el.getAttribute('id')))
+    const want = parse(masterFile(page.master).toString('utf8'))
+      .querySelectorAll('[id]')
+      .map((el) => el.getAttribute('id'))
+    for (const id of want) if (!DROPPED_IDS.has(id) && !have.has(id)) failures.push(`ids: ${page.file} has no #${id}`)
+  }
+  return failures
+}
+
+// ---- text: master's words are in the built HTML, with no script run --------
+
+const squash = (s) => s.replace(/\s+/g, ' ').trim()
+
+/** Every piece of text inside an element, whitespace collapsed, empty ones dropped. */
+function textPieces(el) {
+  const out = []
+  const walk = (node) => {
+    if (node.nodeType === 3) {
+      const t = squash(node.text)
+      if (t) out.push(t)
+    } else if (node.nodeType === 1 && !['SCRIPT', 'STYLE'].includes(node.tagName)) {
+      node.childNodes.forEach(walk)
+    }
+  }
+  walk(el)
+  return out
+}
+
+// Parts of each page whose words stay as master has them. (The home page's
+// words are board C's, so it is not compared.)
+const APP_REGIONS = ['.crumbs', '.app-hero', '#features', '#privacy', '#faq']
+
+async function checkText() {
+  const failures = []
+  for (const page of PAGES.filter((p) => p.app || p.file === '404.html')) {
+    const html = await builtText(page.file)
+    if (!html) continue
+    const doc = parse(html)
+    const old = parse(masterFile(page.master).toString('utf8'))
+    for (const selector of page.app ? APP_REGIONS : ['main']) {
+      const region = doc.querySelector(selector)
+      if (!region) {
+        failures.push(`text: ${page.file} has no ${selector}`)
+        continue
+      }
+      const have = squash(region.text)
+      for (const piece of textPieces(old.querySelector(selector))) {
+        if (!have.includes(piece)) failures.push(`text: ${page.file} ${selector} lacks "${piece.slice(0, 80)}"`)
+      }
+    }
+  }
+  return failures
+}
+
+// ---- 404: master's portfolio redirect, unchanged ---------------------------
+
+async function checkNotFound() {
+  const html = await builtText('404.html')
+  if (!html) return []
+  const redirect = parse(masterFile('404.html').toString('utf8'))
+    .querySelectorAll('head script')
+    .find((s) => s.text.includes('/my-professional-portfolio/'))
+  return html.includes(`<script>${redirect.text}</script>`) ? [] : ['404: 404.html lacks master\'s /my-professional-portfolio/ redirect']
+}
+
+// ---- sitemap: the same addresses, in the same order ------------------------
+
+const locs = (xml) => [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])
+
+async function checkSitemap() {
+  const xml = await builtText('sitemap.xml')
+  if (!xml) return ['sitemap: sitemap.xml is missing']
+  const want = locs(masterFile('sitemap.xml').toString('utf8'))
+  const got = locs(xml)
+  return JSON.stringify(got) === JSON.stringify(want) ? [] : [`sitemap: <loc>s are ${got.join(' ')}, master has ${want.join(' ')}`]
+}
+
+// ---- no outside calls: pages load nothing from other servers ---------------
+
+const ALLOWED_HOSTS = new Set([SITE_HOST, 'play.google.com', 'sumant4ssm.github.io'])
+
+/** True for a link or file address that stays on this site or an allowed one. */
+function allowedAddress(value) {
+  if (value.startsWith('#') || value.startsWith('mailto:')) return true
+  if (!/^[a-z][a-z0-9+.-]*:|^\/\//i.test(value)) return true // a path on this site
+  try {
+    const url = new URL(value, `https://${SITE_HOST}/`)
+    return url.protocol === 'https:' && ALLOWED_HOSTS.has(url.hostname)
+  } catch {
+    return false
+  }
+}
+
+/** The site's own pages: locally every .html in dist/ that wasn't copied. */
+function ownPages() {
+  if (SITE) return PAGES.map((p) => p.file)
+  const copied = new Set(copiedPaths())
+  const out = []
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const path = join(dir, name)
+      if (statSync(path).isDirectory()) walk(path)
+      else if (name.endsWith('.html')) out.push(relative(DIST, path).replaceAll('\\', '/'))
+    }
+  }
+  walk(DIST)
+  return out.filter((p) => !copied.has(p))
+}
+
+/** The CSS and JS files: locally all of dist/assets; live, the ones the pages name and import. */
+async function ownAssets(pages) {
+  if (!SITE) {
+    return readdirSync(join(DIST, 'assets'))
+      .filter((n) => /\.(css|js)$/.test(n))
+      .map((n) => `assets/${n}`)
+  }
+  const found = new Set()
+  const queue = []
+  for (const page of pages) {
+    const html = (await builtText(page)) ?? ''
+    for (const m of html.matchAll(/(?:src|href)="\/(assets\/[^"]+\.(?:css|js))"/g)) queue.push(m[1])
+  }
+  while (queue.length) {
+    const path = queue.pop()
+    if (found.has(path)) continue
+    found.add(path)
+    const code = (await builtText(path)) ?? ''
+    for (const m of code.matchAll(/["'`]\.\/([\w.-]+\.(?:css|js))["'`]/g)) queue.push(`assets/${m[1]}`)
+  }
+  return [...found]
+}
+
+async function checkOutsideCalls() {
+  const failures = []
+  const pages = ownPages()
+  for (const page of pages) {
+    const html = (await builtText(page)) ?? ''
+    for (const m of html.matchAll(/\s(?:src|href)="([^"]*)"/g)) {
+      if (!allowedAddress(m[1])) failures.push(`no outside calls: ${page} links ${m[1]}`)
+    }
+  }
+  for (const asset of await ownAssets(pages)) {
+    const code = (await builtText(asset)) ?? ''
+    const calls = [
+      ...code.matchAll(/url\(\s*['"]?((?:https?:)?\/\/[^'")\s]+)/g),
+      ...code.matchAll(/import\s*\(?\s*['"]((?:https?:)?\/\/[^'"]+)/g),
+    ]
+    for (const m of calls) if (!allowedAddress(m[1])) failures.push(`no outside calls: ${asset} names ${m[1]}`)
+  }
+  return failures
+}
+
+// ---- run --------------------------------------------------------------------
+
+const GROUPS = [
+  ['copied', checkCopied],
+  ['pages', checkPages],
+  ['head', checkHead],
+  ['ids', checkIds],
+  ['text', checkText],
+  ['404', checkNotFound],
+  ['sitemap', checkSitemap],
+  ['no outside calls', checkOutsideCalls],
+]
+
+if (SITE) console.log(`checking ${SITE}\n`)
 let failed = 0
 for (const [name, check] of GROUPS) {
-  const failures = check()
+  const failures = await check()
   for (const line of failures) console.log(`FAIL ${line}`)
   if (failures.length === 0) console.log(`ok   ${name}`)
   failed += failures.length

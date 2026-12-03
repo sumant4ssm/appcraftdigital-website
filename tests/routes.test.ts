@@ -19,8 +19,14 @@ async function at(path: string) {
 }
 
 describe('routes', () => {
-  it('has the home page and one page per app, in list order', () => {
-    expect(routes.map((r) => r.path)).toEqual(['/', ...apps.map((a) => `/${a.id}/`)])
+  it('has the home page, one page per app in list order, and the 404 page', () => {
+    expect(routes.map((r) => r.path)).toEqual(['/', ...apps.map((a) => `/${a.id}/`), '/404', '/:pathMatch(.*)*'])
+  })
+
+  it('shows the 404 page at any unknown address, as GitHub Pages serves 404.html there', async () => {
+    const page = await at('/no-such-page/')
+    expect(page.find('h1').text()).toBe("This page doesn't exist")
+    expect(page.find('footer .foot-app').exists()).toBe(false)
   })
 
   it.each(apps.map((a) => [a.id, a] as const))('/%s/ shows that app, with its documents in the footer', async (id, app) => {
@@ -35,6 +41,20 @@ describe('routes', () => {
 
   it('the home page has no single-app column', async () => {
     expect((await at('/')).find('footer .foot-app').exists()).toBe(false)
+  })
+
+  // The menu link a screen reader hears as "current page", and the one under
+  // the pill: Home on the home page, Apps on an app page, none on the 404 page.
+  const currentLinks = (page: Awaited<ReturnType<typeof at>>) =>
+    page.findAll('header [aria-current="page"]').map((a) => a.attributes('href'))
+
+  it.each([
+    ['/', ['/']],
+    [`/${apps[0].id}/`, ['/#apps']],
+    ['/404', []],
+    ['/no-such-page/', []],
+  ])('%s marks %j as the current menu link', async (path, hrefs) => {
+    expect(currentLinks(await at(path))).toEqual(hrefs)
   })
 })
 

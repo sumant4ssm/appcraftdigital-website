@@ -335,9 +335,12 @@ const props = withDefaults(defineProps<GooeyNavProps>(), {
 });
 
 const innerIndex = ref(props.initialActiveIndex);
-const current = computed(() =>
-  Math.min(Math.max(0, props.activeIndex ?? innerIndex.value), Math.max(0, props.items.length - 1))
-);
+// A negative activeIndex marks no item (AppCraft: the 404 page is none of the
+// menu's pages). The engine then draws no pill: index -1 has no rectangle.
+const current = computed(() => {
+  const index = props.activeIndex ?? innerIndex.value;
+  return index < 0 ? -1 : Math.min(index, Math.max(0, props.items.length - 1));
+});
 const stageRef = ref<HTMLDivElement | null>(null);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const listRef = ref<HTMLUListElement | null>(null);

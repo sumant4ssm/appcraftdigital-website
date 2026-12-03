@@ -3,7 +3,9 @@ import { ref } from 'vue'
 import GooeyNav from '../vue-bits/GooeyNav.vue'
 import { apps } from '../../data/apps'
 
-const props = defineProps<{ active: 'home' | 'apps' }>()
+// The page the menu marks as current; none on a page outside the menu (404).
+const props = defineProps<{ active?: 'home' | 'apps' }>()
+const ACTIVE_INDEX = { home: 0, apps: 1 } as const
 
 const MENU = [
   { label: 'Home', href: '/' },
@@ -26,7 +28,7 @@ const open = ref(false)
       class="menu-wide"
       aria-label="Main"
       :items="MENU"
-      :active-index="props.active === 'home' ? 0 : 1"
+      :active-index="props.active ? ACTIVE_INDEX[props.active] : -1"
       theme="light"
       :colors="colors"
     />
