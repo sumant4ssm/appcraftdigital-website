@@ -12,3 +12,7 @@ usage.json
 
 # OS
 .DS_Store
+
+# Build
+node_modules/
+dist/
