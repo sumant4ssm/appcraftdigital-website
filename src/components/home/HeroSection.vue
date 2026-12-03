@@ -7,7 +7,9 @@ import type { AppEntry } from '../../data/types'
 
 const props = defineProps<{ list: AppEntry[] }>()
 
-// Board C's fan of five on wide screens; three, smaller, below 1040 px.
+// Board C's fan of five on wide screens; three, smaller, below 1080 px. Each
+// fan has a fixed size: the five tilted phones span about 1062 px and the
+// three about 364 px, so the wide fan starts where 1062 px fit the screen.
 const WIDE = ['translate(-380px, 70px) rotate(-12deg)', 'translate(-190px, 26px) rotate(-6deg)', 'translate(0px, 0px) rotate(0deg)', 'translate(190px, 26px) rotate(6deg)', 'translate(380px, 70px) rotate(12deg)']
 const SMALL = ['translate(-96px, 22px) rotate(-8deg)', 'translate(0px, 0px) rotate(0deg)', 'translate(96px, 22px) rotate(8deg)']
 const wideShots = computed(() => heroShots(props.list, 5))
@@ -109,11 +111,16 @@ h1 {
   gap: 10px;
 }
 
+/* Clip at the screen's edges, not the page margin: the outer phones then
+   show whole wherever the fan fits the screen (from 360 px for three, from
+   1080 px for five), and a tap that spreads them runs off the screen's edge
+   instead of being cut flat 20-32 px in. */
 .cards {
   display: flex;
   justify-content: center;
-  width: 100%;
+  align-self: stretch;
   margin-top: 24px;
+  margin-inline: calc(-1 * var(--gutter));
   overflow-x: clip;
 }
 
@@ -130,7 +137,7 @@ h1 {
   display: none;
 }
 
-@media (max-width: 1039.98px) {
+@media (max-width: 1079.98px) {
   .cards-wide {
     display: none;
   }

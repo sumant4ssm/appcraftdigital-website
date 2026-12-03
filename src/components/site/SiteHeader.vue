@@ -63,6 +63,10 @@ const open = ref(false)
   flex-wrap: wrap;
   padding-top: 24px;
   padding-bottom: 24px;
+  /* GooeyNav's canvas reaches 72 px past the menu for its drops; when the
+     menu sits near the screen's edge (720-1250 px) that widened the page.
+     Clip sideways only: the drops still rise above and below the menu. */
+  overflow-x: clip;
 }
 
 .brand {
@@ -87,6 +91,14 @@ const open = ref(false)
 .menu-button,
 .menu-narrow {
   display: none;
+}
+
+/* Brand, menu and Contact button need about 770 px; below that the button
+   would wrap to a second line. The menu has its own Contact link. */
+@media (max-width: 819.98px) {
+  .contact-pill {
+    display: none;
+  }
 }
 
 @media (max-width: 719.98px) {

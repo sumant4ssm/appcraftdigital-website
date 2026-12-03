@@ -7,9 +7,15 @@ const props = defineProps<{ app: AppEntry }>()
 const hero = computed(() => props.app.content.hero)
 const featureCount = computed(() => props.app.content.features.items.length)
 
-// The app's two screenshots, fanned; smaller below 900 px.
+// The app's two screenshots, fanned. A fan has a fixed size, so the layout
+// gives it at least that much room instead of clipping it:
+// - the wide fan is 460 px; side by side with the text from 1100 px (text
+//   column 409 px or more), above the facts below that, down to 600 px;
+// - the small fan fits the narrowest phone (360 px leaves 272 px in the
+//   card): a 124 px card tilted 7° reaches ±78 px from its centre, so
+//   ±50 px spans 8-264 px of 272.
 const WIDE = ['translate(-84px, 16px) rotate(-7deg)', 'translate(84px, 0px) rotate(6deg)']
-const SMALL = ['translate(-58px, 12px) rotate(-7deg)', 'translate(58px, 0px) rotate(6deg)']
+const SMALL = ['translate(-50px, 10px) rotate(-7deg)', 'translate(50px, 0px) rotate(6deg)']
 </script>
 
 <template>
@@ -47,10 +53,10 @@ const SMALL = ['translate(-58px, 12px) rotate(-7deg)', 'translate(58px, 0px) rot
           class="shots-small"
           :images="app.screenshots"
           :transform-styles="SMALL.slice(0, app.screenshots.length)"
-          :container-width="320"
-          :container-height="360"
-          :card-size="140"
-          :push-distance="40"
+          :container-width="272"
+          :container-height="320"
+          :card-size="124"
+          :push-distance="36"
           :hover-scale="1.04"
           :border-width="6"
           :radius="22"
@@ -74,11 +80,14 @@ const SMALL = ['translate(-58px, 12px) rotate(-7deg)', 'translate(58px, 0px) rot
 
 .hero-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) 460px;
   gap: 24px 40px;
   padding: 56px;
   border-radius: 44px;
   background: var(--tint);
+  /* A tapped or hovered fan pushes its other phone outwards: it may use the
+     card's padding, and is cut at the card's edge. */
+  overflow: clip;
 }
 
 .hero-text {
@@ -140,7 +149,6 @@ h1 :deep(em) {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow-x: clip;
 }
 
 /* The screenshots are tall phone screens, not squares. */
@@ -187,13 +195,22 @@ h1 :deep(em) {
   font-weight: 650;
 }
 
+@media (max-width: 1099.98px) {
+  .hero-card {
+    /* minmax(0, …): a plain 1fr can't shrink below the fan, which widened
+       the page on 360 px phones. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 899.98px) {
   .hero-card {
-    grid-template-columns: 1fr;
     padding: 36px 24px 24px;
     border-radius: 34px;
   }
+}
 
+@media (max-width: 599.98px) {
   .shots-wide {
     display: none;
   }
