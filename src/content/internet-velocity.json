@@ -1,0 +1,416 @@
+{
+  "head": {
+    "title": "Internet Velocity — Live Internet Speed Meter & Data Usage for Android",
+    "description": "Internet Velocity shows your live download and upload speed in the status bar, ranks apps by data used, keeps a daily usage history and can block internet for chosen apps.",
+    "canonical": "https://appcraftdigital.co.in/internet-velocity/",
+    "robots": "index, follow, max-image-preview:large",
+    "meta": [
+      {
+        "name": "keywords",
+        "content": "internet speed meter, net speed meter, network speed indicator, status bar speed, data usage monitor, per app data usage, block app internet, wifi data usage"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:site_name",
+        "content": "AppCraft Digital"
+      },
+      {
+        "property": "og:title",
+        "content": "Internet Velocity — Live Speed Meter & Data Usage for Android"
+      },
+      {
+        "property": "og:description",
+        "content": "Live download and upload speed in your status bar, per-app data usage, daily history and an app internet blocker."
+      },
+      {
+        "property": "og:url",
+        "content": "https://appcraftdigital.co.in/internet-velocity/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://appcraftdigital.co.in/assets/og/internet-velocity.png"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Internet Velocity speed meter for Android"
+      },
+      {
+        "property": "og:image:width",
+        "content": "1200"
+      },
+      {
+        "property": "og:image:height",
+        "content": "630"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Internet Velocity — Live Speed Meter"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Live speed in your status bar, per-app data usage, daily history and an app internet blocker."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://appcraftdigital.co.in/assets/og/internet-velocity.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Internet Velocity speed meter for Android"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Internet Velocity",
+        "operatingSystem": "Android 8.0 or later",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Live internet speed meter for Android. Shows current download and upload speed in the app, notification, status bar and a floating overlay, ranks apps by data used in the last 24 hours, keeps a daily usage history and blocks internet for chosen apps with a local VPN.",
+        "url": "https://appcraftdigital.co.in/internet-velocity/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.internetvelocity.speedmeter",
+        "image": "https://appcraftdigital.co.in/assets/icons/internet-velocity.png",
+        "author": {
+          "@type": "Organization",
+          "name": "AppCraft Digital",
+          "url": "https://appcraftdigital.co.in/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Live download and upload speed",
+          "60-second speed graph and 15-minute trends",
+          "Network type, VPN state and signal strength",
+          "Speed in the notification and status bar",
+          "Floating speed overlay",
+          "Per-app data usage for the last 24 hours",
+          "Daily data usage history with Wi-Fi and mobile filters",
+          "Block internet for chosen apps with a local VPN",
+          "Six themes"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://appcraftdigital.co.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Internet Velocity",
+            "item": "https://appcraftdigital.co.in/internet-velocity/"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Internet Velocity a speed test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is a live speed meter: it shows how fast data is actually moving through your phone right now, using Android's own traffic counters. It doesn't download test files or contact a test server, so it reads near zero when nothing is using the connection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I see which app uses the most data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the Apps tab and allow usage access when asked. Internet Velocity ranks your apps by data used in the last 24 hours, with download and upload for each, and a chart of the top five."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I show internet speed in the status bar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Turn on the status bar indicator and the small icon at the top of your screen becomes a live speed readout. A silent notification also shows download and upload speed, and an optional floating overlay can show it on top of other apps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I block internet access for a specific app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, without root. Choose the apps, switch on blocker mode and allow the VPN request. Their traffic goes to a local VPN on your phone that drops it, while every other app keeps working. Watching two short ads unlocks the blocker for 24 hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the blocker send my traffic anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The VPN runs entirely on your phone and only receives traffic from the apps you chose to block, which it discards. Nothing is forwarded to a server or logged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on Wi-Fi and mobile data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The meter works on Wi-Fi, mobile data and Ethernet, the notification splits data used by Wi-Fi and mobile, and the history can be filtered to either one."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "status": "On Google Play",
+    "nameHtml": "Internet <em>Velocity</em>",
+    "tagline": "See how fast data is moving through your phone right now, which apps used the most of it, and how your usage adds up day by day. Cut off any app that shouldn't be online.",
+    "facts": [
+      {
+        "term": "Price",
+        "value": "Free, with ads"
+      },
+      {
+        "term": "Requires",
+        "value": "Android 8.0 or later"
+      },
+      {
+        "term": "Networks",
+        "value": "Wi-Fi, mobile, Ethernet"
+      },
+      {
+        "term": "Account",
+        "value": "Not needed"
+      }
+    ]
+  },
+  "features": {
+    "heading": "Everything Internet Velocity can do",
+    "introHtml": "Pick a feature to see how it works and what you can set. Everything is free; the app blocker unlocks for 24 hours after two short ads.",
+    "groups": [
+      {
+        "id": "meter",
+        "name": "Live meter"
+      },
+      {
+        "id": "anywhere",
+        "name": "Outside the app"
+      },
+      {
+        "id": "usage",
+        "name": "Data usage"
+      },
+      {
+        "id": "history",
+        "name": "History"
+      },
+      {
+        "id": "blocker",
+        "name": "App blocker"
+      },
+      {
+        "id": "look",
+        "name": "Themes and ads"
+      }
+    ],
+    "items": [
+      {
+        "id": "live-speed",
+        "group": "meter",
+        "name": "Live speed meter",
+        "summary": "Download and upload speed, updated as data moves.",
+        "tags": [],
+        "detailsHtml": "<p>A large readout shows combined download and upload speed, with each direction listed underneath. It measures the traffic actually passing through your phone, so it reads close to zero when nothing is using the connection. It isn't a speed test and doesn't contact a test server.</p>\n              <dl class=\"specs\">\n                <div><dt>Refresh</dt><dd>Every 0.5 to 5 seconds (default 1)</dd></div>\n                <div><dt>Units</dt><dd>Bytes (KB/s) or bits (Kb/s), scaled up to GB/s</dd></div>\n                <div><dt>Networks</dt><dd>Wi-Fi, mobile data, Ethernet</dd></div>\n              </dl>"
+      },
+      {
+        "id": "speed-graph",
+        "group": "meter",
+        "name": "60-second graph",
+        "summary": "Download and upload lines for the last minute.",
+        "tags": [],
+        "detailsHtml": "<p>A running chart plots download and upload separately over the last 60 seconds, so you can see a spike, a stall or a steady stream at a glance.</p>"
+      },
+      {
+        "id": "connection-status",
+        "group": "meter",
+        "name": "Connection status",
+        "summary": "Network type, VPN state and signal strength.",
+        "tags": [],
+        "detailsHtml": "<p>Tiles next to the meter show what you're connected to and how strong the signal is, which helps explain a slow moment.</p>\n              <dl class=\"specs\">\n                <div><dt>Network</dt><dd>Wi-Fi, Mobile, Ethernet or Offline</dd></div>\n                <div><dt>VPN</dt><dd>Whether a VPN is active, and whether it's this app's</dd></div>\n                <div><dt>Signal</dt><dd>Wi-Fi or mobile signal as a percentage</dd></div>\n              </dl>"
+      },
+      {
+        "id": "session-stats",
+        "group": "meter",
+        "name": "Session totals and trends",
+        "summary": "Data used, average and peak speed, last 15 minutes.",
+        "tags": [],
+        "detailsHtml": "<p>See how much data you've used since the meter started, along with your average and peak speed, and a short trend chart of the last quarter-hour.</p>\n              <dl class=\"specs\">\n                <div><dt>Session</dt><dd>Total data, average speed, peak speed</dd></div>\n                <div><dt>Trends</dt><dd>Last 15 minutes as one-minute bars</dd></div>\n              </dl>"
+      },
+      {
+        "id": "speed-notification",
+        "group": "anywhere",
+        "name": "Speed notification",
+        "summary": "Live speed and session data in a silent notification.",
+        "tags": [],
+        "detailsHtml": "<p>While the meter runs, a silent notification shows current download and upload speed, plus how much Wi-Fi and mobile data you've used this session. A Stop button ends monitoring.</p>\n              <dl class=\"specs\">\n                <div><dt>Shows</dt><dd>Download, upload, Wi-Fi and mobile data used, signal</dd></div>\n                <div><dt>Sound</dt><dd>None; low-priority and silent</dd></div>\n              </dl>"
+      },
+      {
+        "id": "status-bar",
+        "group": "anywhere",
+        "name": "Speed in the status bar",
+        "summary": "The status bar icon becomes a tiny live readout.",
+        "tags": [],
+        "detailsHtml": "<p>Turn on the status bar indicator and the small icon at the top of your screen shows your current speed as a number and unit, updating as you browse.</p>"
+      },
+      {
+        "id": "floating-overlay",
+        "group": "anywhere",
+        "name": "Floating speed overlay",
+        "summary": "A small speed label on top of other apps.",
+        "tags": [],
+        "detailsHtml": "<p>Keep your speed in view while you stream, game or download in another app.</p>\n              <dl class=\"specs\">\n                <div><dt>Position</dt><dd>Top-right of the screen</dd></div>\n                <div><dt>Needs</dt><dd>Permission to display over other apps</dd></div>\n              </dl>"
+      },
+      {
+        "id": "start-on-boot",
+        "group": "anywhere",
+        "name": "Start after restart",
+        "summary": "Monitoring resumes when your phone restarts.",
+        "tags": [],
+        "detailsHtml": "<p>With this on, the meter and its notification start again by themselves after a reboot, so you don't lose history or have to reopen the app.</p>"
+      },
+      {
+        "id": "per-app-usage",
+        "group": "usage",
+        "name": "Data used by each app",
+        "summary": "Find which apps used the most data in 24 hours.",
+        "tags": [],
+        "detailsHtml": "<p>Apps are ranked from most to least data used over the last 24 hours, with download and upload for each, so you can spot the one quietly eating your plan.</p>\n              <dl class=\"specs\">\n                <div><dt>Time window</dt><dd>Last 24 hours</dd></div>\n                <div><dt>Counts</dt><dd>Wi-Fi and mobile data together</dd></div>\n                <div><dt>System apps</dt><dd>Hidden, with a count of how many</dd></div>\n                <div><dt>Needs</dt><dd>Usage access</dd></div>\n              </dl>"
+      },
+      {
+        "id": "top-apps-chart",
+        "group": "usage",
+        "name": "Top five chart",
+        "summary": "A ring chart of your heaviest apps and the total.",
+        "tags": [],
+        "detailsHtml": "<p>A ring chart shows how your last 24 hours of data splits across the five apps that used the most, with the total in the middle and the number of apps counted.</p>"
+      },
+      {
+        "id": "usage-history",
+        "group": "history",
+        "name": "Daily usage history",
+        "summary": "Day-by-day data use, kept on your phone for a year.",
+        "tags": [],
+        "detailsHtml": "<p>While the meter runs, Internet Velocity records how much data your phone uses, hour by hour. Each day gets a card with download and upload totals; tap one for a 24-hour chart.</p>\n              <dl class=\"specs\">\n                <div><dt>Summaries</dt><dd>Today, 7 days, 30 days, this month</dd></div>\n                <div><dt>Detail</dt><dd>Hour-by-hour chart for any day</dd></div>\n                <div><dt>Goes back</dt><dd>Up to 365 days, a week at a time</dd></div>\n                <div><dt>Stored</dt><dd>Only on your phone</dd></div>\n              </dl>"
+      },
+      {
+        "id": "network-filter",
+        "group": "history",
+        "name": "Wi-Fi or mobile filter",
+        "summary": "Show all history, or just Wi-Fi or just mobile.",
+        "tags": [],
+        "detailsHtml": "<p>Filter the history to see how much of your usage was on mobile data, which counts against your plan, versus Wi-Fi.</p>\n              <dl class=\"specs\">\n                <div><dt>Filters</dt><dd>All, Wi-Fi, Mobile</dd></div>\n              </dl>"
+      },
+      {
+        "id": "app-blocker",
+        "group": "blocker",
+        "name": "Block internet for chosen apps",
+        "summary": "Cut selected apps off completely, no root needed.",
+        "tags": [
+          "Unlocks with ads"
+        ],
+        "detailsHtml": "<p>Pick apps from a searchable list and switch on blocker mode. Internet Velocity starts a VPN on your phone that receives traffic only from those apps and drops it, so they can't connect in the foreground or background. Every other app keeps its normal connection.</p>\n              <dl class=\"specs\">\n                <div><dt>Unlock</dt><dd>Watch 2 short ads for 24 hours of blocking</dd></div>\n                <div><dt>Blocks</dt><dd>The apps you select (at least one)</dd></div>\n                <div><dt>Traffic</dt><dd>Dropped on your phone, never forwarded</dd></div>\n                <div><dt>Limit</dt><dd>Android allows one VPN at a time</dd></div>\n              </dl>"
+      },
+      {
+        "id": "themes",
+        "group": "look",
+        "name": "Six themes",
+        "summary": "Dark console, light or warm; all free.",
+        "tags": [],
+        "detailsHtml": "<p>Switch the whole app between dark and light looks. The default is Velocity, a dark console style.</p>\n              <dl class=\"specs\">\n                <div><dt>Dark</dt><dd>Velocity, Graphite, Violet</dd></div>\n                <div><dt>Light</dt><dd>Aurora, Mint, Ember</dd></div>\n              </dl>"
+      },
+      {
+        "id": "ad-breaks",
+        "group": "look",
+        "name": "Hide an ad for a day",
+        "summary": "Watch two short ads to clear one ad spot for 24 hours.",
+        "tags": [],
+        "detailsHtml": "<p>Internet Velocity is free and ad-supported. If an ad spot gets in your way, watch two short rewarded ads and that spot stays empty for the next 24 hours.</p>"
+      }
+    ]
+  },
+  "privacy": {
+    "heading": "Privacy, ads and permissions",
+    "introHtml": "What Internet Velocity keeps on your phone, what it connects to, and why it asks for each permission. The <a href=\"https://sumant4ssm.github.io/internet-velocity-legal/privacy-policy.html\">privacy policy</a> has the full detail.",
+    "rows": [
+      {
+        "term": "Stays on your phone",
+        "html": "Your speed readings, usage history and settings. There's no Internet Velocity server, so nothing is sent to us."
+      },
+      {
+        "term": "Blocker traffic",
+        "html": "The VPN only receives traffic from apps you chose to block, and drops it on the phone. Nothing is forwarded, inspected or logged."
+      },
+      {
+        "term": "Ads",
+        "html": "The app is free and shows Google AdMob ads, with a consent form where required. Google processes device and ad data to serve them."
+      },
+      {
+        "term": "No analytics",
+        "html": "No analytics or crash-reporting tools are built in, and there's no account to create."
+      },
+      {
+        "term": "Permissions",
+        "html": "Notifications for the live meter, usage access for per-app data, display over other apps for the overlay, and VPN for the blocker. Each is asked for only when you use that feature."
+      },
+      {
+        "term": "Battery",
+        "html": "The meter runs as a foreground service. The app may ask to be excluded from battery optimisation so Android doesn't stop it."
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Questions",
+    "items": [
+      {
+        "q": "Is Internet Velocity a speed test?",
+        "aHtml": "<p>No. It is a live speed meter: it shows how fast data is actually moving through your phone right now, using Android's own traffic counters. It doesn't download test files or contact a test server, so it reads near zero when nothing is using the connection.</p>"
+      },
+      {
+        "q": "How do I see which app uses the most data?",
+        "aHtml": "<p>Open the Apps tab and allow usage access when asked. Internet Velocity ranks your apps by data used in the last 24 hours, with download and upload for each, and a chart of the top five.</p>"
+      },
+      {
+        "q": "Can I show internet speed in the status bar?",
+        "aHtml": "<p>Yes. Turn on the status bar indicator and the small icon at the top of your screen becomes a live speed readout. A silent notification also shows download and upload speed, and an optional floating overlay can show it on top of other apps.</p>"
+      },
+      {
+        "q": "Can I block internet access for a specific app?",
+        "aHtml": "<p>Yes, without root. Choose the apps, switch on blocker mode and allow the VPN request. Their traffic goes to a local VPN on your phone that drops it, while every other app keeps working. Watching two short ads unlocks the blocker for 24 hours.</p>"
+      },
+      {
+        "q": "Does the blocker send my traffic anywhere?",
+        "aHtml": "<p>No. The VPN runs entirely on your phone and only receives traffic from the apps you chose to block, which it discards. Nothing is forwarded to a server or logged.</p>"
+      },
+      {
+        "q": "Does it work on Wi-Fi and mobile data?",
+        "aHtml": "<p>Yes. The meter works on Wi-Fi, mobile data and Ethernet, the notification splits data used by Wi-Fi and mobile, and the history can be filtered to either one.</p>"
+      }
+    ]
+  }
+}

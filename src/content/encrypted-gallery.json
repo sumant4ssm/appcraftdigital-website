@@ -1,0 +1,645 @@
+{
+  "head": {
+    "title": "Encrypted Gallery — Photo Vault that Encrypts Photos & Files on Android",
+    "description": "Encrypted Gallery is a photo vault for Android that encrypts photos, videos, files and notes on your phone with AES-256. Decoy vault, intruder selfie and app disguise. No account.",
+    "canonical": "https://appcraftdigital.co.in/encrypted-gallery/",
+    "robots": "index, follow, max-image-preview:large",
+    "meta": [
+      {
+        "name": "keywords",
+        "content": "photo vault, encrypt photos, gallery lock, hide photos, private gallery, encrypted vault android, secure notes, decoy vault, hide videos, file locker"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:site_name",
+        "content": "AppCraft Digital"
+      },
+      {
+        "property": "og:title",
+        "content": "Encrypted Gallery — Encrypted Photo Vault for Android"
+      },
+      {
+        "property": "og:description",
+        "content": "Encrypt photos, videos, files and notes on your phone with AES-256. Decoy vault, intruder selfie and app disguise. No account needed."
+      },
+      {
+        "property": "og:url",
+        "content": "https://appcraftdigital.co.in/encrypted-gallery/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://appcraftdigital.co.in/assets/og/encrypted-gallery.png"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Encrypted Gallery photo vault for Android"
+      },
+      {
+        "property": "og:image:width",
+        "content": "1200"
+      },
+      {
+        "property": "og:image:height",
+        "content": "630"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Encrypted Gallery — Encrypted Photo Vault"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Encrypt photos, videos, files and notes on your phone with AES-256. No account needed."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://appcraftdigital.co.in/assets/og/encrypted-gallery.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Encrypted Gallery photo vault for Android"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Encrypted Gallery",
+        "alternateName": "Encrypted Gallery: Photo Vault",
+        "operatingSystem": "Android 8.0 or later",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Photo and file vault for Android. Encrypts photos, videos, audio, files and notes on the phone with AES-256-GCM, with PIN, password, pattern or biometric unlock, a recovery code in case you forget your PIN, a decoy vault, intruder selfies and app disguise.",
+        "url": "https://appcraftdigital.co.in/encrypted-gallery/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.encryptedgallery.app",
+        "image": "https://appcraftdigital.co.in/assets/icons/encrypted-gallery.png",
+        "author": {
+          "@type": "Organization",
+          "name": "AppCraft Digital",
+          "url": "https://appcraftdigital.co.in/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "AES-256-GCM encryption on the phone",
+          "Vault key protected by PIN and Android Keystore",
+          "Screenshot and Recents blocking",
+          "PIN, password, pattern or biometric unlock",
+          "Recovery code if you forget your PIN",
+          "Auto-lock and wrong-attempt lockout",
+          "Decoy vault, intruder selfie and self-destruct",
+          "App disguise and fake crash screen",
+          "Private gallery, photo editor, video and audio player, PDF viewer",
+          "Private camera, voice recorder and secure notes",
+          "Folders inside folders, trash, encrypted backup and SD card vault"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://appcraftdigital.co.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Encrypted Gallery",
+            "item": "https://appcraftdigital.co.in/encrypted-gallery/"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I encrypt photos on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add the photos to Encrypted Gallery. Each one is encrypted on your phone with AES-256-GCM as it enters the vault, and can only be viewed inside the app after you unlock it. The app then offers to delete the unencrypted originals from your gallery."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I hide photos on Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Import them into Encrypted Gallery and choose to delete the originals when asked. On Android 11 and later you can allow All files access once, so removing originals takes a single tap instead of a confirmation each time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Encrypted Gallery free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Encryption, the gallery, players, camera, screenshot blocking, the recovery code and restoring a backup are free, with ads, for up to 20 items, 3 folders per section, 3 notes and 3 voice recordings. Pro removes ads and limits and adds biometric unlock, the decoy vault, intruder selfies, disguise, the photo editor and making encrypted backups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I forget my PIN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use your recovery code. You save it when you set up the vault, and with it you can choose a new PIN, password or pattern. Your files stay just as they are. The same code opens your backups on a new phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my vault uploaded to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your photos, files, notes and PIN never leave your phone, and the vault is excluded from Android's automatic cloud backup. If you make a backup yourself (Pro), it is saved still encrypted to a file or folder you choose."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if someone makes me unlock it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With Pro you can set up a decoy vault: a second PIN, password or pattern that opens a separate, harmless vault. You can also have the vault wiped automatically after 3 to 20 wrong attempts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I unlock it with my fingerprint?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, with Pro, on phones with strong biometrics. The unlock key is tied to your phone's hardware and stops working if a new fingerprint or face is added, so your PIN is needed again."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "status": "On Google Play",
+    "nameHtml": "Encrypted <em>Gallery</em>",
+    "tagline": "A vault for the photos, videos, files and notes you'd rather nobody saw. Everything is encrypted on your phone before it's stored, and opens only after you unlock.",
+    "facts": [
+      {
+        "term": "Price",
+        "value": "Free, optional Pro"
+      },
+      {
+        "term": "Requires",
+        "value": "Android 8.0 or later"
+      },
+      {
+        "term": "Encryption",
+        "value": "AES-256-GCM, on the phone"
+      },
+      {
+        "term": "Account",
+        "value": "Not needed"
+      }
+    ]
+  },
+  "features": {
+    "heading": "Everything Encrypted Gallery can do",
+    "introHtml": "Pick a feature to see how it works and what you can set. Features marked Pro need a subscription or the one-time lifetime plan; the rest are free.",
+    "groups": [
+      {
+        "id": "encryption",
+        "name": "Encryption"
+      },
+      {
+        "id": "unlock",
+        "name": "Unlocking"
+      },
+      {
+        "id": "defence",
+        "name": "Intruders and decoys"
+      },
+      {
+        "id": "disguise",
+        "name": "Disguise"
+      },
+      {
+        "id": "viewing",
+        "name": "Gallery and players"
+      },
+      {
+        "id": "organise",
+        "name": "Organising"
+      },
+      {
+        "id": "storage",
+        "name": "Backup and storage"
+      },
+      {
+        "id": "look",
+        "name": "Appearance"
+      }
+    ],
+    "items": [
+      {
+        "id": "on-device-encryption",
+        "group": "encryption",
+        "name": "Encrypted, not just hidden",
+        "summary": "Every file is encrypted on your phone before it's stored.",
+        "tags": [],
+        "detailsHtml": "<p>Many \"hide photo\" apps just move files somewhere less obvious. Encrypted Gallery encrypts every photo, video and file as it enters the vault, so without your unlock it's unreadable data. Large videos are encrypted in small chunks, so they can stream and skip without being decrypted to storage.</p>\n              <dl class=\"specs\">\n                <div><dt>Cipher</dt><dd>AES-256-GCM</dd></div>\n                <div><dt>Large files</dt><dd>Encrypted in 1 MiB chunks</dd></div>\n                <div><dt>Tampering</dt><dd>A modified file is refused instead of opened</dd></div>\n              </dl>"
+      },
+      {
+        "id": "key-protection",
+        "group": "encryption",
+        "name": "Key locked by your PIN",
+        "summary": "The vault key is derived from your PIN and sealed by Android.",
+        "tags": [],
+        "detailsHtml": "<p>The key that encrypts your files is itself locked with a key made from your PIN, password or pattern, then sealed again with Android Keystore. A second copy is locked with your recovery code, so a forgotten PIN can be reset. Changing your PIN later doesn't need to re-encrypt anything.</p>\n              <dl class=\"specs\">\n                <div><dt>Key derivation</dt><dd>PBKDF2-HMAC-SHA256, 210,000 rounds</dd></div>\n                <div><dt>Second layer</dt><dd>Android Keystore</dd></div>\n                <div><dt>Recovery</dt><dd>120-bit recovery code</dd></div>\n              </dl>"
+      },
+      {
+        "id": "encrypted-catalogue",
+        "group": "encryption",
+        "name": "Encrypted names and thumbnails",
+        "summary": "Even the list of what's in your vault is encrypted.",
+        "tags": [],
+        "detailsHtml": "<p>File names and details live in an encrypted database, thumbnails are encrypted on disk, and decrypted previews exist only in memory and are cleared the moment the vault locks.</p>\n              <dl class=\"specs\">\n                <div><dt>File list</dt><dd>SQLCipher-encrypted database</dd></div>\n                <div><dt>Previews</dt><dd>In memory only, cleared on lock</dd></div>\n              </dl>"
+      },
+      {
+        "id": "screenshot-block",
+        "group": "encryption",
+        "name": "Screenshot and Recents blocking",
+        "summary": "Nobody can screenshot the vault or peek at it in Recents.",
+        "tags": [],
+        "detailsHtml": "<p>Screenshots and screen recordings are blocked everywhere in the app, and it's left out of the Recents screen, so nothing from the vault shows up when you switch apps. This is always on.</p>"
+      },
+      {
+        "id": "unlock-methods",
+        "group": "unlock",
+        "name": "PIN, password or pattern",
+        "summary": "Choose how you open the vault.",
+        "tags": [],
+        "detailsHtml": "<p>Pick the unlock method that suits you, and change it later from a step-by-step settings page.</p>\n              <dl class=\"specs\">\n                <div><dt>PIN</dt><dd>4 to 12 digits</dd></div>\n                <div><dt>Password</dt><dd>4 to 20 characters</dd></div>\n                <div><dt>Pattern</dt><dd>At least 4 dots</dd></div>\n              </dl>"
+      },
+      {
+        "id": "recovery-code",
+        "group": "unlock",
+        "name": "Recovery code",
+        "summary": "Forgot your PIN? Your recovery code gets you back in.",
+        "tags": [],
+        "detailsHtml": "<p>You save a recovery code when you set up the vault. If you ever forget your PIN, password or pattern, enter the code and choose a new one. Your files stay just as they are. The same code opens your backups on a new phone.</p>\n              <dl class=\"specs\">\n                <div><dt>Made</dt><dd>At setup; make a new one any time in Settings</dd></div>\n                <div><dt>Also opens</dt><dd>Your backups, on this phone or a new one</dd></div>\n                <div><dt>Price</dt><dd>Free</dd></div>\n              </dl>"
+      },
+      {
+        "id": "biometric-unlock",
+        "group": "unlock",
+        "name": "Fingerprint or face unlock",
+        "summary": "Open the vault with strong biometrics.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Unlock with your fingerprint or face. The key is tied to your phone's secure hardware and stops working if a new fingerprint or face is added, so someone can't enrol their own and get in.</p>\n              <dl class=\"specs\">\n                <div><dt>Requires</dt><dd>Strong (Class 3) biometrics</dd></div>\n                <div><dt>New fingerprint added</dt><dd>Biometric unlock resets; your PIN still works</dd></div>\n              </dl>"
+      },
+      {
+        "id": "auto-lock",
+        "group": "unlock",
+        "name": "Auto-lock",
+        "summary": "Locks when you leave, or after two idle minutes.",
+        "tags": [],
+        "detailsHtml": "<p>The vault locks as soon as you leave the app, or after it's been idle for a while. It won't lock in the middle of a video or song you're playing.</p>\n              <dl class=\"specs\">\n                <div><dt>Default</dt><dd>On leaving the app, or after 2 minutes idle</dd></div>\n                <div><dt>Custom time (Pro)</dt><dd>Immediately, 30 seconds, 1, 2 or 5 minutes</dd></div>\n              </dl>"
+      },
+      {
+        "id": "lockout",
+        "group": "unlock",
+        "name": "Wrong-attempt lockout",
+        "summary": "Five wrong tries block the lock screen for 30 seconds.",
+        "tags": [],
+        "detailsHtml": "<p>Guessing is slowed down after five wrong attempts. The attempt counter is itself encrypted, and tampering with it locks the screen instead of resetting the count.</p>\n              <dl class=\"specs\">\n                <div><dt>5 wrong tries</dt><dd>30-second wait</dd></div>\n              </dl>"
+      },
+      {
+        "id": "flip-shake",
+        "group": "unlock",
+        "name": "Flip or shake to lock",
+        "summary": "Lock the vault instantly without touching the screen.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Turn your phone face down on a table, or give it a quick shake, and the vault locks straight away. Turn on either or both.</p>"
+      },
+      {
+        "id": "scrambled-keypad",
+        "group": "unlock",
+        "name": "Scrambled keypad",
+        "summary": "PIN keys move every time, so taps give nothing away.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>The digits are shuffled each time the keypad appears, so someone watching where you tap, or reading smudges on the screen, can't work out your PIN.</p>"
+      },
+      {
+        "id": "intruder-selfie",
+        "group": "defence",
+        "name": "Intruder selfie and alerts",
+        "summary": "See who tried to get in, and when.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>A wrong attempt takes a photo with the front camera and logs it with the time and how long the attempt was, so you know who was guessing. What they typed is never stored.</p>\n              <dl class=\"specs\">\n                <div><dt>Records</dt><dd>Photo, time, length of the attempt</dd></div>\n              </dl>"
+      },
+      {
+        "id": "decoy-vault",
+        "group": "defence",
+        "name": "Decoy vault",
+        "summary": "A second PIN opens a harmless fake vault.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Set a second PIN, password or pattern that opens a separate vault with whatever harmless content you put in it. If you're ever pressured to unlock the app, you can open the decoy instead.</p>\n              <dl class=\"specs\">\n                <div><dt>Kept apart</dt><dd>Not included in backups, and not opened by the recovery code</dd></div>\n              </dl>"
+      },
+      {
+        "id": "self-destruct",
+        "group": "defence",
+        "name": "Self-destruct",
+        "summary": "Wipe the vault after too many wrong attempts.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>After the number of wrong attempts you choose, everything in the vault is erased along with your unlock details and intruder alerts. Keep a backup if you turn this on.</p>\n              <dl class=\"specs\">\n                <div><dt>Wipes after</dt><dd>3 to 20 wrong attempts</dd></div>\n                <div><dt>Erases</dt><dd>Vault contents, unlock details, intruder alerts</dd></div>\n              </dl>"
+      },
+      {
+        "id": "app-disguise",
+        "group": "disguise",
+        "name": "App disguise",
+        "summary": "Show a calculator or weather icon on your home screen.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Change the icon and name on your home screen so the vault looks like an everyday app. Opening it still shows the vault's lock screen.</p>\n              <dl class=\"specs\">\n                <div><dt>Disguises</dt><dd>Calculator, FM Radio, Weather, To-Do List</dd></div>\n              </dl>"
+      },
+      {
+        "id": "fake-crash",
+        "group": "disguise",
+        "name": "Fake crash screen",
+        "summary": "Greet snoopers with an \"app keeps stopping\" message.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Instead of a lock screen, the app appears to crash, so there's no hint that anything is behind it. Long-press or double-tap to get past it.</p>"
+      },
+      {
+        "id": "hide-previews",
+        "group": "disguise",
+        "name": "Hide previews",
+        "summary": "Plain tiles instead of thumbnails, and note text hidden.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Browse the vault with plain tiles in place of thumbnails, for when someone might be looking over your shoulder. Notes show only their title and date, not what they say. Items open normally when you tap them.</p>"
+      },
+      {
+        "id": "private-gallery",
+        "group": "viewing",
+        "name": "Private gallery",
+        "summary": "Your photos and videos, sorted and searchable.",
+        "tags": [],
+        "detailsHtml": "<p>Photos and videos are grouped by Today, Yesterday, this week and month, with favourites, search and a fast scroller for big collections.</p>\n              <dl class=\"specs\">\n                <div><dt>Layout</dt><dd>Grid or list; pinch for 2 to 5 per row</dd></div>\n                <div><dt>Sort</dt><dd>Date, name, size, type, or favourites first</dd></div>\n                <div><dt>Select</dt><dd>Long-press and drag to pick many at once</dd></div>\n              </dl>"
+      },
+      {
+        "id": "photo-viewer",
+        "group": "viewing",
+        "name": "Photo viewer and slideshow",
+        "summary": "Zoom, swipe, rotate and play a slideshow.",
+        "tags": [],
+        "detailsHtml": "<p>View photos full screen with the gestures you already know. Rotating a photo is remembered without changing the original file.</p>\n              <dl class=\"specs\">\n                <div><dt>Gestures</dt><dd>Pinch or double-tap to zoom, swipe to move, swipe down to close</dd></div>\n                <div><dt>Slideshow</dt><dd>3 seconds per photo; 2, 5, 8 or 10 with Pro</dd></div>\n              </dl>"
+      },
+      {
+        "id": "photo-editor",
+        "group": "viewing",
+        "name": "Photo editor",
+        "summary": "Crop, adjust, filter and draw without leaving the vault.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Edit private photos inside the vault, so they never pass through another app. Your edit is saved as a new encrypted copy and the original is kept.</p>\n              <dl class=\"specs\">\n                <div><dt>Tools</dt><dd>Crop and rotate, fine-tune, filters, draw, text and emoji, resize</dd></div>\n              </dl>"
+      },
+      {
+        "id": "video-player",
+        "group": "viewing",
+        "name": "Video player",
+        "summary": "Plays straight from the vault, decrypted in memory.",
+        "tags": [],
+        "detailsHtml": "<p>Videos stream from the encrypted vault without a decrypted copy ever being written to storage, and pick up where you left off.</p>\n              <dl class=\"specs\">\n                <div><dt>Playback</dt><dd>Speed control, 10-second skip, resume, repeat, up-next queue</dd></div>\n                <div><dt>Display</dt><dd>Fit, fill or zoom; lock the controls</dd></div>\n                <div><dt>Tracks</dt><dd>Choose audio track and subtitles</dd></div>\n                <div><dt>Gestures</dt><dd>Swipe for brightness and volume</dd></div>\n              </dl>"
+      },
+      {
+        "id": "audio-pdf",
+        "group": "viewing",
+        "name": "Audio player and PDF viewer",
+        "summary": "Listen to recordings and read documents in the vault.",
+        "tags": [],
+        "detailsHtml": "<p>Play audio with shuffle, repeat, a queue and a sleep timer, and read PDFs without them leaving the app. Other file types are stored encrypted and can be restored when you need to open them elsewhere.</p>"
+      },
+      {
+        "id": "add-files",
+        "group": "organise",
+        "name": "Add photos, videos and files",
+        "summary": "Import from your gallery or share in from any app.",
+        "tags": [],
+        "detailsHtml": "<p>Use the Add sheet, or share straight into Encrypted Gallery from any app. After importing, it offers to delete the originals from your phone's gallery. On Android 11 and later you can allow that once, so it takes a single tap.</p>\n              <dl class=\"specs\">\n                <div><dt>Images</dt><dd>JPG, PNG, GIF, WebP, HEIC, BMP</dd></div>\n                <div><dt>Video</dt><dd>MP4, MKV, WebM, MOV, AVI, 3GP</dd></div>\n                <div><dt>Audio</dt><dd>MP3, M4A, AAC, WAV, FLAC, OGG, Opus, AMR</dd></div>\n                <div><dt>Anything else</dt><dd>Stored as an encrypted file</dd></div>\n                <div><dt>Free plan</dt><dd>20 items, plus 5 more for 24 hours after a short ad; unlimited with Pro</dd></div>\n              </dl>"
+      },
+      {
+        "id": "private-camera",
+        "group": "organise",
+        "name": "Private camera",
+        "summary": "Take photos straight into the vault.",
+        "tags": [],
+        "detailsHtml": "<p>Photos taken with the built-in camera go directly into the vault, encrypted, and never appear in your phone's gallery.</p>\n              <dl class=\"specs\">\n                <div><dt>Captures</dt><dd>Photos</dd></div>\n              </dl>"
+      },
+      {
+        "id": "voice-recorder",
+        "group": "organise",
+        "name": "Voice recorder",
+        "summary": "Record private audio notes inside the vault.",
+        "tags": [],
+        "detailsHtml": "<p>Record audio directly into the vault, or import existing recordings. They're encrypted like everything else.</p>\n              <dl class=\"specs\">\n                <div><dt>Free plan</dt><dd>3 recordings; unlimited with Pro</dd></div>\n              </dl>"
+      },
+      {
+        "id": "secure-notes",
+        "group": "organise",
+        "name": "Secure notes",
+        "summary": "An encrypted notebook with formatting and checklists.",
+        "tags": [],
+        "detailsHtml": "<p>Write passwords, plans or anything private in an encrypted note. Pin the important ones and colour-code the rest. Text shared from another app becomes a note.</p>\n              <dl class=\"specs\">\n                <div><dt>Formatting</dt><dd>Headings, bold, italic, underline, highlight, lists, checklists, quotes, code, images</dd></div>\n                <div><dt>Free plan</dt><dd>3 notes of up to 200 characters and one picture each; unlimited with Pro</dd></div>\n              </dl>"
+      },
+      {
+        "id": "folders",
+        "group": "organise",
+        "name": "Folders",
+        "summary": "Keep the vault tidy, with an extra passcode per folder.",
+        "tags": [],
+        "detailsHtml": "<p>Sort media and files into folders. With Pro, folders can sit inside other folders as deep as you like, and any folder can have its own passcode on top of the vault lock, which also covers the folders inside it.</p>\n              <dl class=\"specs\">\n                <div><dt>Free plan</dt><dd>3 folders each in Gallery and Files</dd></div>\n                <div><dt>Pro</dt><dd>Unlimited folders, folders inside folders, per-folder passcodes</dd></div>\n              </dl>"
+      },
+      {
+        "id": "restore",
+        "group": "organise",
+        "name": "Restore to your gallery",
+        "summary": "Move items back out of the vault whenever you like.",
+        "tags": [],
+        "detailsHtml": "<p>Take an item back out of the vault and return it, decrypted, to your phone's gallery or the folder it came from.</p>"
+      },
+      {
+        "id": "trash",
+        "group": "storage",
+        "name": "Trash",
+        "summary": "Deleted items wait 30 days before they're gone.",
+        "tags": [],
+        "detailsHtml": "<p>Deleting moves items to Trash, with an undo right after. Trash empties itself after 30 days.</p>\n              <dl class=\"specs\">\n                <div><dt>Kept for</dt><dd>30 days</dd></div>\n                <div><dt>Restore from Trash</dt><dd>Pro</dd></div>\n              </dl>"
+      },
+      {
+        "id": "backup",
+        "group": "storage",
+        "name": "Encrypted backup",
+        "summary": "Save a still-encrypted copy of your vault where you choose.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Save your vault as a ZIP of already-encrypted files to a file or folder you pick, including Google Drive through Android's folder picker. Each backup is locked with its own key, which only your recovery code or this vault can open. Backups and restores keep going in the background, with a progress notification.</p>\n              <dl class=\"specs\">\n                <div><dt>Saves to</dt><dd>Any file or folder you choose, including Google Drive</dd></div>\n                <div><dt>Restores</dt><dd>On this phone, a new phone or after reinstalling, with your recovery code. Restoring is free.</dd></div>\n                <div><dt>Schedule</dt><dd>Manual</dd></div>\n              </dl>"
+      },
+      {
+        "id": "secure-delete",
+        "group": "storage",
+        "name": "Secure delete",
+        "summary": "Overwrite files with random data before deleting.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Before a file is removed, its encrypted data is overwritten with random bytes, making recovery much harder. Phone storage can keep stray copies, so this is a best-effort extra on top of encryption.</p>"
+      },
+      {
+        "id": "duplicate-finder",
+        "group": "storage",
+        "name": "Duplicate finder",
+        "summary": "Spot repeated photos and files in the vault.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Find items you've added more than once and clear them out to free up space.</p>"
+      },
+      {
+        "id": "sd-card",
+        "group": "storage",
+        "name": "SD card vault",
+        "summary": "Keep the vault on removable storage.",
+        "tags": [
+          "Pro"
+        ],
+        "detailsHtml": "<p>Store the encrypted vault on an SD card to save internal space. The files stay encrypted, so the card is unreadable on its own.</p>"
+      },
+      {
+        "id": "themes",
+        "group": "look",
+        "name": "Themes and accent colours",
+        "summary": "Two themes and seven accent colours.",
+        "tags": [],
+        "detailsHtml": "<p>Pick a theme, then an accent colour for buttons and highlights.</p>\n              <dl class=\"specs\">\n                <div><dt>Themes</dt><dd>Spectrum (light), Graphite (dark)</dd></div>\n                <div><dt>Accents</dt><dd>Orange; Teal, Aqua, Emerald, Amethyst, Gold and Rose with Pro</dd></div>\n              </dl>"
+      },
+      {
+        "id": "app-icon",
+        "group": "look",
+        "name": "Choose your app icon",
+        "summary": "Fingerprint, Waves or Shutter, all free.",
+        "tags": [],
+        "detailsHtml": "<p>Pick the home-screen icon you like when you set up the app, or change it later in Settings. To make the vault look like a different app altogether, use App disguise.</p>\n              <dl class=\"specs\">\n                <div><dt>Icons</dt><dd>Fingerprint (default), Waves, Shutter</dd></div>\n              </dl>"
+      },
+      {
+        "id": "haptics",
+        "group": "look",
+        "name": "Haptic feedback",
+        "summary": "Set how strongly the phone buzzes when you tap.",
+        "tags": [],
+        "detailsHtml": "<p>Choose how much vibration you feel on taps and actions, or turn it off.</p>\n              <dl class=\"specs\">\n                <div><dt>Levels</dt><dd>None, Light, Medium, Strong</dd></div>\n              </dl>"
+      },
+      {
+        "id": "languages",
+        "group": "look",
+        "name": "Five languages",
+        "summary": "Switch the app's language from inside the app.",
+        "tags": [],
+        "detailsHtml": "<p>Use Encrypted Gallery in a different language from the rest of your phone.</p>\n              <dl class=\"specs\">\n                <div><dt>Languages</dt><dd>English, German, Spanish, French, Hindi</dd></div>\n              </dl>"
+      }
+    ]
+  },
+  "privacy": {
+    "heading": "Privacy, ads and permissions",
+    "introHtml": "What Encrypted Gallery keeps on your phone, what it connects to, and why it asks for each permission. The <a href=\"https://sumant4ssm.github.io/encrypted-gallery-legal/privacy-policy.html\">privacy policy</a> has the full detail.",
+    "rows": [
+      {
+        "term": "Stays on your phone",
+        "html": "Your photos, videos, files, notes, PIN and recovery code are never sent anywhere. The vault is excluded from Android's automatic cloud backup."
+      },
+      {
+        "term": "No account",
+        "html": "There's nothing to sign up for, and no server holds a copy of your vault."
+      },
+      {
+        "term": "Ads",
+        "html": "The free version shows Google AdMob ads, with a consent form where required. Pro removes all ads."
+      },
+      {
+        "term": "Data collected",
+        "html": "We run no analytics or crash reporting of our own. In the free version, Google's ads SDK collects device and advertising IDs, app interactions, diagnostics and approximate location, for ads, analytics and fraud prevention. Firebase Remote Config, used only to tell the app when an update is required, uses an installation ID."
+      },
+      {
+        "term": "Problem reports",
+        "html": "Report a problem opens your own email app with a report you can read before sending. It never includes your files, file names, PIN or recovery code, and the app uploads nothing itself."
+      },
+      {
+        "term": "Permissions",
+        "html": "Camera for the private camera and intruder selfies, microphone for the recorder, media or All files access to import items and remove the originals, and notifications to show backup and restore progress. Internet is used only for ads, purchases and the update check. Biometrics are optional."
+      },
+      {
+        "term": "Purchases",
+        "html": "Pro is bought through Google Play and verified with our server. Plans are weekly, monthly, yearly or a one-time lifetime purchase."
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Questions",
+    "items": [
+      {
+        "q": "How do I encrypt photos on my phone?",
+        "aHtml": "<p>Add the photos to Encrypted Gallery. Each one is encrypted on your phone with AES-256-GCM as it enters the vault, and can only be viewed inside the app after you unlock it. The app then offers to delete the unencrypted originals from your gallery.</p>"
+      },
+      {
+        "q": "How do I hide photos on Android?",
+        "aHtml": "<p>Import them into Encrypted Gallery and choose to delete the originals when asked. On Android 11 and later you can allow All files access once, so removing originals takes a single tap instead of a confirmation each time.</p>"
+      },
+      {
+        "q": "Is Encrypted Gallery free?",
+        "aHtml": "<p>Yes. Encryption, the gallery, players, camera, screenshot blocking, the recovery code and restoring a backup are free, with ads, for up to 20 items, 3 folders per section, 3 notes and 3 voice recordings. Pro removes ads and limits and adds biometric unlock, the decoy vault, intruder selfies, disguise, the photo editor and making encrypted backups.</p>"
+      },
+      {
+        "q": "What if I forget my PIN?",
+        "aHtml": "<p>Use your recovery code. You save it when you set up the vault, and with it you can choose a new PIN, password or pattern. Your files stay just as they are. The same code opens your backups on a new phone.</p>"
+      },
+      {
+        "q": "Is my vault uploaded to the cloud?",
+        "aHtml": "<p>No. Your photos, files, notes and PIN never leave your phone, and the vault is excluded from Android's automatic cloud backup. If you make a backup yourself (Pro), it is saved still encrypted to a file or folder you choose.</p>"
+      },
+      {
+        "q": "What if someone makes me unlock it?",
+        "aHtml": "<p>With Pro you can set up a decoy vault: a second PIN, password or pattern that opens a separate, harmless vault. You can also have the vault wiped automatically after 3 to 20 wrong attempts.</p>"
+      },
+      {
+        "q": "Can I unlock it with my fingerprint?",
+        "aHtml": "<p>Yes, with Pro, on phones with strong biometrics. The unlock key is tied to your phone's hardware and stops working if a new fingerprint or face is added, so your PIN is needed again.</p>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "head": {
+    "title": "Page not found — AppCraft Digital",
+    "description": "The page you were looking for doesn't exist. See AppCraft Digital's Android apps instead.",
+    "canonical": "",
+    "robots": "noindex, follow",
+    "meta": [],
+    "jsonLd": []
+  },
+  "html": "<section class=\"notfound\">\n      <div class=\"wrap\">\n        <h1>This page doesn't exist</h1>\n        <p>The link may be out of date, or the page may have moved. Head back to the homepage or pick one of our apps below.</p>\n        <div class=\"cta\">\n          <a class=\"btn btn-ink\" href=\"/\">Go to the homepage</a>\n          <a class=\"btn btn-line\" href=\"mailto:appcraftdigital@gmail.com\">Email us</a>\n        </div>\n        <div class=\"related\">\n          <a href=\"/applock-ultra/\">\n            <img src=\"/assets/icons/applock-ultra.png\" alt=\"\" width=\"48\" height=\"48\">\n            <span><b>AppLock Ultra</b><small>Lock any app with a PIN, pattern or fingerprint</small></span>\n          </a>\n          <a href=\"/encrypted-gallery/\">\n            <img src=\"/assets/icons/encrypted-gallery.png\" alt=\"\" width=\"48\" height=\"48\">\n            <span><b>Encrypted Gallery</b><small>Encrypted vault for photos, videos and files</small></span>\n          </a>\n          <a href=\"/internet-velocity/\">\n            <img src=\"/assets/icons/internet-velocity.png\" alt=\"\" width=\"48\" height=\"48\">\n            <span><b>Internet Velocity</b><small>Live speed meter and data usage</small></span>\n          </a>\n        </div>\n      </div>\n    </section>"
+}

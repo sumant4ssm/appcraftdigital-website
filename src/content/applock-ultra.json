@@ -1,0 +1,525 @@
+{
+  "head": {
+    "title": "AppLock Ultra — App Lock with PIN, Pattern & Fingerprint for Android",
+    "description": "AppLock Ultra locks any Android app with a PIN, pattern or fingerprint. Hide notifications, catch intruders, disguise the app and switch lock profiles by time or Wi-Fi.",
+    "canonical": "https://appcraftdigital.co.in/applock-ultra/",
+    "robots": "index, follow, max-image-preview:large",
+    "meta": [
+      {
+        "name": "keywords",
+        "content": "app lock, app locker, lock apps, app lock android, app lock fingerprint, app lock with pin, intruder selfie, hide notifications, fake icon, lock whatsapp"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:site_name",
+        "content": "AppCraft Digital"
+      },
+      {
+        "property": "og:title",
+        "content": "AppLock Ultra — App Locker for Android"
+      },
+      {
+        "property": "og:description",
+        "content": "Lock any app with a PIN, pattern or fingerprint. Hide notifications, catch intruders and switch lock profiles by time or Wi-Fi."
+      },
+      {
+        "property": "og:url",
+        "content": "https://appcraftdigital.co.in/applock-ultra/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://appcraftdigital.co.in/assets/og/applock-ultra.png"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "AppLock Ultra app locker for Android"
+      },
+      {
+        "property": "og:image:width",
+        "content": "1200"
+      },
+      {
+        "property": "og:image:height",
+        "content": "630"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "AppLock Ultra — App Locker for Android"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Lock any app with a PIN, pattern or fingerprint. Hide notifications, catch intruders and switch lock profiles."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://appcraftdigital.co.in/assets/og/applock-ultra.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "AppLock Ultra app locker for Android"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AppLock Ultra",
+        "alternateName": "AppLock Ultra: App Locker",
+        "operatingSystem": "Android 8.0 or later",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "App locker for Android. Lock any app with a PIN, pattern or fingerprint, hide notifications from locked apps, log intruders, disguise the app and switch lock profiles by schedule or Wi-Fi.",
+        "url": "https://appcraftdigital.co.in/applock-ultra/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.guardshield.applocker",
+        "image": "https://appcraftdigital.co.in/assets/icons/applock-ultra.png",
+        "author": {
+          "@type": "Organization",
+          "name": "AppCraft Digital",
+          "url": "https://appcraftdigital.co.in/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Lock unlimited apps, including Settings",
+          "5-digit PIN, pattern or fingerprint unlock",
+          "Re-lock on leaving an app or after the screen turns off",
+          "Wrong-attempt lockout",
+          "Lock screen hidden from screenshots and screen recordings",
+          "Hide notifications from locked apps, with a private inbox",
+          "Intruder log and intruder selfie",
+          "Lock profiles by schedule, Wi-Fi or manual switch",
+          "Fake icon, fake crash screen and shuffled PIN pad",
+          "Quick Settings tile",
+          "Reset a forgotten PIN with the phone's screen lock",
+          "Uninstall protection",
+          "Warns you if Android blocks the lock screen",
+          "Light, dark and nine colour themes",
+          "28 languages"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://appcraftdigital.co.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AppLock Ultra",
+            "item": "https://appcraftdigital.co.in/applock-ultra/"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I lock apps with fingerprint on Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install AppLock Ultra, pick the apps to protect, choose Fingerprint as your unlock method and set a backup PIN or pattern, then allow display over other apps and usage access. Opening a locked app then asks for your fingerprint, with your PIN or pattern as a backup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is AppLock Ultra free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Locking unlimited apps, every unlock method, hiding notifications, the intruder log and the Quick Settings tile are free, with ads. Premium removes ads and adds lock profiles, intruder selfies, the disguise tools, timed pause, a 30-day notification inbox and extra themes. New subscribers can try Premium free for 15 days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which app locker takes an intruder selfie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AppLock Ultra Premium takes a photo with the front camera after 1, 2, 3, 5 or 10 wrong attempts and adds it to the intruder log. The photo is encrypted and stays on your phone. The intruder log itself is free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I lock WhatsApp, Gallery and banking apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can lock any app on your phone, with no limit. The same PIN, pattern or fingerprint unlocks every locked app, and notifications from locked apps can be hidden so message previews stay private."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I hide AppLock Ultra on my home screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With Premium you can replace its icon and name with one of nine everyday apps, such as Calculator, Clock or Weather, and show a fake crash message in front of the lock screen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AppLock Ultra drain my battery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AppLock Ultra runs a small background service that checks which app is on screen, and checks far less often while the screen is off. It asks to be excluded from battery optimisation so Android doesn't stop it and leave your apps unlocked."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "status": "On Google Play",
+    "nameHtml": "AppLock <em>Ultra</em>",
+    "tagline": "Lock any app on your Android phone with a PIN, pattern or fingerprint. Keep message previews hidden, see who tried to get in, and let the rules change with your day.",
+    "facts": [
+      {
+        "term": "Price",
+        "value": "Free, optional Premium"
+      },
+      {
+        "term": "Requires",
+        "value": "Android 8.0 or later"
+      },
+      {
+        "term": "Unlock with",
+        "value": "PIN, pattern, fingerprint"
+      },
+      {
+        "term": "Account",
+        "value": "Not needed"
+      }
+    ]
+  },
+  "features": {
+    "heading": "Everything AppLock Ultra can do",
+    "introHtml": "Pick a feature to see how it works and what you can set. Most of it is free; features marked Premium need a subscription or the one-time lifetime plan.",
+    "groups": [
+      {
+        "id": "locking",
+        "name": "Locking"
+      },
+      {
+        "id": "notifications",
+        "name": "Notifications"
+      },
+      {
+        "id": "intruders",
+        "name": "Intruders"
+      },
+      {
+        "id": "profiles",
+        "name": "Lock profiles"
+      },
+      {
+        "id": "disguise",
+        "name": "Disguise"
+      },
+      {
+        "id": "control",
+        "name": "Control"
+      },
+      {
+        "id": "look",
+        "name": "Appearance"
+      }
+    ],
+    "items": [
+      {
+        "id": "lock-any-app",
+        "group": "locking",
+        "name": "Lock any app",
+        "summary": "Protect as many apps as you like, including Settings.",
+        "tags": [],
+        "detailsHtml": "<p>Choose the apps to protect from a searchable list, grouped by category or shown as one grid. There's no limit on how many you lock, and you can lock Settings and AppLock Ultra itself so nobody can quietly switch protection off.</p>\n              <dl class=\"specs\">\n                <div><dt>How many</dt><dd>Unlimited</dd></div>\n                <div><dt>Categories</dt><dd>Banking, Social, Messaging, Shopping, Personal, Work</dd></div>\n                <div><dt>First run</dt><dd>Pre-ticks up to 10 likely private apps, such as chats, photos and banking</dd></div>\n              </dl>"
+      },
+      {
+        "id": "unlock-methods",
+        "group": "locking",
+        "name": "PIN, pattern or fingerprint",
+        "summary": "One unlock method protects every locked app.",
+        "tags": [],
+        "detailsHtml": "<p>Set a PIN or draw a pattern, then add fingerprint unlock if your phone supports it. The method you choose applies to every locked app, and your PIN or pattern always works as a backup.</p>\n              <dl class=\"specs\">\n                <div><dt>PIN</dt><dd>5 digits</dd></div>\n                <div><dt>Pattern</dt><dd>3×3 grid, at least 4 dots</dd></div>\n                <div><dt>Biometrics</dt><dd>Fingerprint and other strong biometrics</dd></div>\n                <div><dt>Stored as</dt><dd>A one-way hash, encrypted on your phone</dd></div>\n              </dl>"
+      },
+      {
+        "id": "relock-rules",
+        "group": "locking",
+        "name": "Re-lock rules",
+        "summary": "Decide when an app you've unlocked locks again.",
+        "tags": [],
+        "detailsHtml": "<p>By default an app locks again as soon as you leave it, and everything locks again once the screen has been off for a minute. AppLock Ultra also locks itself if you leave it open untouched. Protection starts again by itself after your phone restarts.</p>\n              <dl class=\"specs\">\n                <div><dt>On leaving an app</dt><dd>On by default</dd></div>\n                <div><dt>After screen off</dt><dd>1 minute by default; or 2, 5, 10, 15 or 30 minutes</dd></div>\n                <div><dt>After a restart</dt><dd>Starts automatically</dd></div>\n              </dl>"
+      },
+      {
+        "id": "lockout",
+        "group": "locking",
+        "name": "Wrong-attempt lockout",
+        "summary": "Repeated guesses trigger longer and longer waits.",
+        "tags": [],
+        "detailsHtml": "<p>Someone trying PIN after PIN is slowed right down. Each threshold adds a longer wait before the next try is allowed.</p>\n              <dl class=\"specs\">\n                <div><dt>5 wrong tries</dt><dd>30-second wait</dd></div>\n                <div><dt>10 wrong tries</dt><dd>5-minute wait</dd></div>\n                <div><dt>20 wrong tries</dt><dd>30-minute wait</dd></div>\n              </dl>"
+      },
+      {
+        "id": "screenshot-block",
+        "group": "locking",
+        "name": "Hidden from screenshots",
+        "summary": "Your PIN can't be captured by a screen recorder.",
+        "tags": [],
+        "detailsHtml": "<p>The lock screen and its keypad are kept out of screenshots and screen recordings, so a recording app can't capture your PIN or pattern as you enter it.</p>"
+      },
+      {
+        "id": "new-app-alerts",
+        "group": "locking",
+        "name": "New app alerts",
+        "summary": "Get asked whether to lock apps you've just installed.",
+        "tags": [],
+        "detailsHtml": "<p>When you install an app, a notification asks whether to lock it, so a new banking or chat app doesn't sit unprotected until you remember.</p>"
+      },
+      {
+        "id": "hide-notifications",
+        "group": "notifications",
+        "name": "Hide notifications",
+        "summary": "Message previews from locked apps stay private.",
+        "tags": [
+          "New in 2.0"
+        ],
+        "detailsHtml": "<p>Notifications from locked apps are replaced with a neutral line such as \"WhatsApp: 3 new notifications\", and your lock screen shows only \"New notification\". Tap it, unlock, and you land in the right chat.</p>\n              <dl class=\"specs\">\n                <div><dt>Applies to</dt><dd>Every locked app, with per-app opt-out</dd></div>\n                <div><dt>Needs</dt><dd>Notification access</dd></div>\n                <div><dt>Price</dt><dd>Free</dd></div>\n              </dl>"
+      },
+      {
+        "id": "notification-inbox",
+        "group": "notifications",
+        "name": "Hidden notifications inbox",
+        "summary": "Read hidden messages later, behind the lock.",
+        "tags": [
+          "New in 2.0"
+        ],
+        "detailsHtml": "<p>Hidden notifications collect in a chat-style inbox that opens only after you unlock. They're encrypted on your phone with a key that never leaves it, and AppLock Ultra never sends them anywhere.</p>\n              <dl class=\"specs\">\n                <div><dt>Free</dt><dd>Shows the last 24 hours</dd></div>\n                <div><dt>Premium</dt><dd>Keeps 30 days (up to 500) and lets you write your own placeholder text</dd></div>\n              </dl>"
+      },
+      {
+        "id": "intruder-log",
+        "group": "intruders",
+        "name": "Intruder log",
+        "summary": "See which app someone tried to open, and when.",
+        "tags": [],
+        "detailsHtml": "<p>After 3 wrong tries in a row, AppLock Ultra records the app, the time and how many wrong attempts there were, and a notification tells you that someone tried to open it.</p>\n              <dl class=\"specs\">\n                <div><dt>Records</dt><dd>App, time, number of wrong attempts</dd></div>\n                <div><dt>Price</dt><dd>Free</dd></div>\n              </dl>"
+      },
+      {
+        "id": "intruder-selfie",
+        "group": "intruders",
+        "name": "Intruder selfie",
+        "summary": "Photograph whoever keeps guessing your PIN.",
+        "tags": [
+          "Premium"
+        ],
+        "detailsHtml": "<p>After a set number of wrong attempts, the front camera quietly takes a photo and adds it to the intruder log. Photos are encrypted and kept in AppLock Ultra's private storage on your phone.</p>\n              <dl class=\"specs\">\n                <div><dt>Takes a photo after</dt><dd>1, 2, 3, 5 or 10 wrong attempts (default 3)</dd></div>\n                <div><dt>Encryption</dt><dd>AES-256-GCM, on the phone</dd></div>\n              </dl>"
+      },
+      {
+        "id": "lock-profiles",
+        "group": "profiles",
+        "name": "Lock profiles",
+        "summary": "Lock more at work or at night, relax at home.",
+        "tags": [
+          "Premium",
+          "New in 2.0"
+        ],
+        "detailsHtml": "<p>A profile changes which apps are locked. Lock mode adds extra apps to the list; Relax mode lets chosen apps open without asking. Any change that lowers protection asks for your PIN first.</p>\n              <dl class=\"specs\">\n                <div><dt>Switches on</dt><dd>By schedule (overnight too), by Wi-Fi network, or by hand</dd></div>\n                <div><dt>Ready-made</dt><dd>Work, Night, Kids, Study, At home, or build your own</dd></div>\n                <div><dt>Free plan</dt><dd>Set profiles up now; they run once you have Premium</dd></div>\n              </dl>"
+      },
+      {
+        "id": "home-wifi",
+        "group": "profiles",
+        "name": "Home Wi-Fi relax",
+        "summary": "Relax rules only on your own router, not a copycat.",
+        "tags": [
+          "Premium",
+          "New in 2.0"
+        ],
+        "detailsHtml": "<p>An At home profile can relax chats and photos while you're on your own Wi-Fi. It checks the router itself, not just the network name, so a hotspot that copies your Wi-Fi name doesn't unlock anything.</p>\n              <dl class=\"specs\">\n                <div><dt>Checks</dt><dd>Network name and router address</dd></div>\n                <div><dt>Permission</dt><dd>Precise location while using the app (never background location), asked for only when you set up a Wi-Fi profile, and used only to recognise your Wi-Fi</dd></div>\n              </dl>"
+      },
+      {
+        "id": "fake-icon",
+        "group": "disguise",
+        "name": "Fake icon",
+        "summary": "Make AppLock Ultra look like an everyday app.",
+        "tags": [
+          "Premium"
+        ],
+        "detailsHtml": "<p>Swap the launcher icon and name for one of nine ordinary apps, so a glance at your home screen doesn't reveal that you use an app locker.</p>\n              <dl class=\"specs\">\n                <div><dt>Disguises</dt><dd>Calculator, Calendar, Clock, Notes, Weather, Music, Gallery, Radio, Flashlight</dd></div>\n              </dl>"
+      },
+      {
+        "id": "fake-crash",
+        "group": "disguise",
+        "name": "Fake crash screen",
+        "summary": "Show an \"App stopped\" message instead of a lock.",
+        "tags": [
+          "Premium"
+        ],
+        "detailsHtml": "<p>Instead of a lock screen, people see what looks like the app crashing, so they don't know there's anything to unlock. Long-press OK to reach the real unlock screen.</p>"
+      },
+      {
+        "id": "shuffled-keypad",
+        "group": "disguise",
+        "name": "Shuffled PIN pad",
+        "summary": "Numbers move every time, so nobody learns your PIN.",
+        "tags": [
+          "Premium"
+        ],
+        "detailsHtml": "<p>The digits on the keypad change position each time it appears, so someone watching over your shoulder, or reading smudges on the screen, can't work out your PIN from where you tap.</p>"
+      },
+      {
+        "id": "quick-tile",
+        "group": "control",
+        "name": "Quick Settings tile",
+        "summary": "Switch protection on or off from the notification shade.",
+        "tags": [],
+        "detailsHtml": "<p>Add the tile to Quick Settings to turn protection off after your PIN or fingerprint, or long-press it for more options, such as locking everything at once.</p>\n              <dl class=\"specs\">\n                <div><dt>Turning it off</dt><dd>Needs your PIN or fingerprint</dd></div>\n                <div><dt>Long-press</dt><dd>Lock all apps now, pause, or open the app</dd></div>\n                <div><dt>Timed pause</dt><dd>15 minutes or 1 hour, then back on by itself (Premium)</dd></div>\n              </dl>"
+      },
+      {
+        "id": "forgot-pin",
+        "group": "control",
+        "name": "Forgot PIN reset",
+        "summary": "Get back in with your phone's own screen lock.",
+        "tags": [],
+        "detailsHtml": "<p>If you forget your PIN or pattern, reset it from the lock screen by confirming your phone's own screen lock. You can turn this option off if you'd rather nobody who knows your phone lock could use it.</p>"
+      },
+      {
+        "id": "uninstall-protection",
+        "group": "control",
+        "name": "Uninstall protection",
+        "summary": "Stop someone simply removing the lock.",
+        "tags": [],
+        "detailsHtml": "<p>Optionally register AppLock Ultra as a device administrator, so it can't be uninstalled until that's switched off in Android settings. Lock the Settings app as well and getting there needs your PIN.</p>"
+      },
+      {
+        "id": "alert-center",
+        "group": "control",
+        "name": "Alert center",
+        "summary": "Warns you about anything that could stop the lock.",
+        "tags": [],
+        "detailsHtml": "<p>A live checklist flags problems before they leave an app unprotected, and keeps a history of recent activity.</p>\n              <dl class=\"specs\">\n                <div><dt>Checks</dt><dd>Protection off, service stopped, missing permissions, battery optimisation, blocked alerts</dd></div>\n              </dl>"
+      },
+      {
+        "id": "blocked-warning",
+        "group": "control",
+        "name": "Warning if the lock is blocked",
+        "summary": "Know straight away if Android stops the lock screen.",
+        "tags": [],
+        "detailsHtml": "<p>Some phones can stop an app locker from showing its lock screen. If that happens, AppLock Ultra warns you and shows how to fix it, so you're never left thinking an app is locked when it isn't.</p>"
+      },
+      {
+        "id": "vault-shortcut",
+        "group": "control",
+        "name": "Photo vault shortcut",
+        "summary": "The Vault tab opens our Encrypted Gallery app.",
+        "tags": [],
+        "detailsHtml": "<p>AppLock Ultra locks apps; it doesn't store photos itself. For private photos and files, the Vault tab opens <a href=\"/encrypted-gallery/\">Encrypted Gallery</a>, or takes you to Google Play to install it.</p>"
+      },
+      {
+        "id": "themes",
+        "group": "look",
+        "name": "Themes",
+        "summary": "Light, dark, or one of nine colour themes.",
+        "tags": [],
+        "detailsHtml": "<p>Follow your phone's light or dark setting, or give AppLock Ultra a colour theme of its own.</p>\n              <dl class=\"specs\">\n                <div><dt>Free</dt><dd>Light, Dark, System</dd></div>\n                <div><dt>Premium</dt><dd>Cyberpunk, Ocean, Sunset, Forest, Midnight, Rose, Lavender, Arctic, Sand</dd></div>\n              </dl>"
+      },
+      {
+        "id": "unlock-animations",
+        "group": "look",
+        "name": "Unlock animations",
+        "summary": "A different fade, slide or spin each time you unlock.",
+        "tags": [
+          "Premium"
+        ],
+        "detailsHtml": "<p>Turn on Random animations and the lock screen leaves with a different fade, slide or spin each time you unlock.</p>\n              <dl class=\"specs\">\n                <div><dt>Styles</dt><dd>Fade, slide, spin</dd></div>\n              </dl>"
+      },
+      {
+        "id": "text-size",
+        "group": "look",
+        "name": "Text size",
+        "summary": "Make the app's text tighter or larger.",
+        "tags": [],
+        "detailsHtml": "<p>Change how large text appears inside AppLock Ultra without touching your phone's system font size.</p>\n              <dl class=\"specs\">\n                <div><dt>Free</dt><dd>Default</dd></div>\n                <div><dt>Premium</dt><dd>Compact, Comfort, Large</dd></div>\n              </dl>"
+      },
+      {
+        "id": "language",
+        "group": "look",
+        "name": "Language picker",
+        "summary": "Use the app in another language from your phone's.",
+        "tags": [],
+        "detailsHtml": "<p>Choose the app's language inside AppLock Ultra, separately from your phone's.</p>\n              <dl class=\"specs\">\n                <div><dt>Languages</dt><dd>English and 27 others</dd></div>\n              </dl>"
+      }
+    ]
+  },
+  "privacy": {
+    "heading": "Privacy, ads and permissions",
+    "introHtml": "What AppLock Ultra keeps on your phone, what it shares, and why it asks for each permission. The <a href=\"https://sumant4ssm.github.io/applock-ultra-legal/privacy-policy.html\">privacy policy</a> has the full detail.",
+    "rows": [
+      {
+        "term": "Kept on your phone",
+        "html": "Your PIN and pattern (stored only as a one-way hash, and never backed up), intruder photos and hidden notifications. All are encrypted with a key kept in your phone's secure hardware, so if Android backs up the app, those copies can't be read on any other phone."
+      },
+      {
+        "term": "No account",
+        "html": "There's nothing to sign up for. AppLock Ultra works as soon as it's installed."
+      },
+      {
+        "term": "Ads",
+        "html": "The free version shows ads, including on the lock screen, from Google AdMob and its partners Liftoff and InMobi, with a consent form where required. Ad networks may use your approximate location. Premium removes all ads."
+      },
+      {
+        "term": "Analytics and crash reports",
+        "html": "Firebase Analytics and Crashlytics help us fix crashes and see which features are used. Events don't include the names of the apps you lock."
+      },
+      {
+        "term": "Permissions",
+        "html": "Usage access and display over other apps to show the lock, an exemption from battery optimisation so Android doesn't stop it, and notifications for intruder and new-app alerts. Optional: camera for intruder selfies, notification access to hide previews, location for Wi-Fi profiles, device admin for uninstall protection, and accessibility, which setup asks for on tablets."
+      },
+      {
+        "term": "Purchases",
+        "html": "Premium is bought through Google Play and verified with our server. Plans are weekly, monthly, yearly or a one-time lifetime purchase. New subscribers can try Premium free for 15 days."
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Questions",
+    "items": [
+      {
+        "q": "How do I lock apps with fingerprint on Android?",
+        "aHtml": "<p>Install AppLock Ultra, pick the apps to protect, choose Fingerprint as your unlock method and set a backup PIN or pattern, then allow display over other apps and usage access. Opening a locked app then asks for your fingerprint, with your PIN or pattern as a backup.</p>"
+      },
+      {
+        "q": "Is AppLock Ultra free?",
+        "aHtml": "<p>Yes. Locking unlimited apps, every unlock method, hiding notifications, the intruder log and the Quick Settings tile are free, with ads. Premium removes ads and adds lock profiles, intruder selfies, the disguise tools, timed pause, a 30-day notification inbox and extra themes. New subscribers can try Premium free for 15 days.</p>"
+      },
+      {
+        "q": "Which app locker takes an intruder selfie?",
+        "aHtml": "<p>AppLock Ultra Premium takes a photo with the front camera after 1, 2, 3, 5 or 10 wrong attempts and adds it to the intruder log. The photo is encrypted and stays on your phone. The intruder log itself is free.</p>"
+      },
+      {
+        "q": "Can I lock WhatsApp, Gallery and banking apps?",
+        "aHtml": "<p>Yes. You can lock any app on your phone, with no limit. The same PIN, pattern or fingerprint unlocks every locked app, and notifications from locked apps can be hidden so message previews stay private.</p>"
+      },
+      {
+        "q": "Can I hide AppLock Ultra on my home screen?",
+        "aHtml": "<p>With Premium you can replace its icon and name with one of nine everyday apps, such as Calculator, Clock or Weather, and show a fake crash message in front of the lock screen.</p>"
+      },
+      {
+        "q": "Does AppLock Ultra drain my battery?",
+        "aHtml": "<p>AppLock Ultra runs a small background service that checks which app is on screen, and checks far less often while the screen is off. It asks to be excluded from battery optimisation so Android doesn't stop it and leave your apps unlocked.</p>"
+      }
+    ]
+  }
+}
