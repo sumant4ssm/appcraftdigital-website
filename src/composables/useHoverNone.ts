@@ -1,4 +1,5 @@
-import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
+import type { Ref } from 'vue'
+import { useMedia } from './useMedia'
 
 /**
  * True on screens with no hover (touch screens), where effects that wait for
@@ -6,17 +7,5 @@ import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
  * mounted, so the built HTML is the same for everyone; follows changes.
  */
 export function useHoverNone(): Ref<boolean> {
-  const hoverNone = ref(false)
-  let query: MediaQueryList | undefined
-  const update = (e: { matches: boolean }) => {
-    hoverNone.value = e.matches
-  }
-  onMounted(() => {
-    if (typeof globalThis.matchMedia !== 'function') return
-    query = globalThis.matchMedia('(hover: none)')
-    hoverNone.value = query.matches
-    query.addEventListener('change', update)
-  })
-  onBeforeUnmount(() => query?.removeEventListener('change', update))
-  return hoverNone
+  return useMedia('(hover: none)')
 }

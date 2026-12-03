@@ -11,12 +11,12 @@ export function mountPage<T extends Component>(component: T, options: ComponentM
   } as ComponentMountingOptions<T>)
 }
 
-/** Makes matchMedia report a touch screen: (hover: none) matches. */
-export function stubTouchScreen() {
+/** Makes matchMedia report the given media queries as matching, and no others. */
+export function stubMedia(matching: string[]) {
   vi.stubGlobal(
     'matchMedia',
     vi.fn((query: string) => ({
-      matches: query === '(hover: none)',
+      matches: matching.includes(query),
       media: query,
       addEventListener: () => {},
       removeEventListener: () => {},
@@ -24,4 +24,9 @@ export function stubTouchScreen() {
       removeListener: () => {},
     })),
   )
+}
+
+/** Makes matchMedia report a touch screen: (hover: none) matches. */
+export function stubTouchScreen() {
+  stubMedia(['(hover: none)'])
 }

@@ -1,4 +1,6 @@
 import { mount } from '@vue/test-utils'
+import { readFileSync } from 'node:fs'
+import { parse } from 'node-html-parser'
 import { describe, expect, it } from 'vitest'
 import SiteFooter from '../src/components/site/SiteFooter.vue'
 import SiteHeader from '../src/components/site/SiteHeader.vue'
@@ -60,5 +62,17 @@ describe('SiteHeader', () => {
 describe('SkipLink', () => {
   it('jumps to the main content', () => {
     expect(mount(SkipLink).find('a').attributes('href')).toBe('#main')
+  })
+})
+
+describe('index.html', () => {
+  it('marks the page as running JavaScript from its head, before the first paint', () => {
+    const head = parse(readFileSync('index.html', 'utf8')).querySelector('head')!
+    const inline = head.querySelectorAll('script').filter((s) => !s.getAttribute('src'))
+    expect(inline).toHaveLength(1)
+    const classes = new Set<string>()
+    const fakeDocument = { documentElement: { classList: { add: (c: string) => classes.add(c) } } }
+    new Function('document', inline[0].text)(fakeDocument)
+    expect([...classes]).toEqual(['js'])
   })
 })
