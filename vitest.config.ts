@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
-import { define, vueOptions } from './vite.config'
+import { define, vueOptions } from './vite.config.ts'
 
 export default defineConfig({
   plugins: [vue(vueOptions)],

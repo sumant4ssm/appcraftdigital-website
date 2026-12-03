@@ -188,6 +188,11 @@ const project = (shape: Shape, px: number, py: number) => {
 <script setup lang="ts">
 import { computed, h, onBeforeUnmount, onMounted, ref, useAttrs, useSlots, watch } from 'vue';
 
+// Local change (AppCraft): attributes are passed on by hand in Root below,
+// because Vue gives an inner function component only class, style and
+// listeners (an href on as="a" was dropped).
+defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(defineProps<StarBorderProps>(), {
   as: 'button',
   className: '',
@@ -256,10 +261,11 @@ const Root = () => {
   return h(
     props.as as string,
     {
+      ...attrs,
       ref: rootRef,
-      class: ['star-border', props.className],
-      style: rootStyle.value,
-      type: buttonType.value
+      class: ['star-border', props.className, attrs.class],
+      style: [rootStyle.value, attrs.style],
+      type: buttonType.value ?? attrs.type
     },
     typeof props.as === 'string' ? content : { default: () => content }
   );

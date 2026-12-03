@@ -2,6 +2,7 @@
 // that counts the apps is a function of the count, so a fourth app changes
 // "Three" to "Four" by itself.
 import { countWord } from './countWord'
+import type { AppEntry } from './types'
 
 export const EMAIL = 'appcraftdigital@gmail.com'
 
@@ -54,4 +55,26 @@ export const home = {
       email: EMAIL,
     },
   },
+}
+
+/**
+ * Screenshots for the hero's fanned cards: one of each app first (round
+ * robin), then the rest, placed from the middle outwards so the first app's
+ * first screenshot sits in the centre.
+ */
+export function heroShots(list: AppEntry[], count: number): { src: string; alt: string }[] {
+  const picked: { src: string; alt: string }[] = []
+  const most = Math.max(0, ...list.map((a) => a.screenshots.length))
+  for (let round = 0; round < most; round++) {
+    for (const app of list) if (app.screenshots[round]) picked.push(app.screenshots[round])
+  }
+  const chosen = picked.slice(0, count)
+  // Middle-out: pick 0 in the centre, 1 to its left, 2 to its right, ...
+  const placed = new Array<{ src: string; alt: string }>(chosen.length)
+  const middle = Math.floor(chosen.length / 2)
+  chosen.forEach((shot, i) => {
+    const step = Math.ceil(i / 2)
+    placed[i % 2 === 1 ? middle - step : middle + step] = shot
+  })
+  return placed
 }

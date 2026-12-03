@@ -24,6 +24,10 @@ describe('SiteFooter', () => {
     expect(mount(SiteFooter).find('a[href="mailto:appcraftdigital@gmail.com"]').exists()).toBe(true)
   })
 
+  it('keeps the year in #year, as the old site did', () => {
+    expect(mount(SiteFooter).find('#year').text()).toBe(String(new Date().getFullYear()))
+  })
+
   it('grows with the apps list', () => {
     const footer = mount(SiteFooter, { props: { list: [...apps, fourth] } })
     expect(footer.findAll('a[href$="/"]').filter((a) => /^\/[a-z-]+\/$/.test(a.attributes('href')!))).toHaveLength(4)

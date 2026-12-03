@@ -33,3 +33,7 @@ changes below afterwards (and run `npm test`).
   replaces the built-in `.chroma-info` text block; the image pair, the spotlight
   and the rims stay. Cards without `url` render as `<article>`, so the links go
   in the slot. Test: `tests/chroma-grid-slot.test.ts`.
+- `StarBorder.vue`: `inheritAttrs: false` and the attributes passed on by hand
+  to the element it renders. Upstream renders through an inner function
+  component, which Vue gives only `class`, `style` and listeners, so an `href`
+  on `as="a"` was dropped. Test: `tests/star-border-attrs.test.ts`.

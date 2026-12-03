@@ -37,6 +37,12 @@ describe('text contrast', () => {
     expect(contrast(app.accent, bg)).toBeGreaterThanOrEqual(4.5)
   })
 
+  it('body text (ink-2) on every tint', () => {
+    for (const tint of [...apps.map((a) => a.tint), token('--tint-principles')]) {
+      expect(contrast(ink2, tint)).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
   it('white on the dark contact card', () => {
     expect(contrast('#ffffff', ink)).toBeGreaterThanOrEqual(4.5)
   })

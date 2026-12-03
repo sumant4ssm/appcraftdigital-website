@@ -34,7 +34,7 @@ onMounted(() => {
       </div>
     </div>
     <div class="foot-bottom ink-2">
-      <span>© {{ year }} AppCraft Digital</span>
+      <span>© <span id="year">{{ year }}</span> AppCraft Digital</span>
       <span>This website uses no cookies and no analytics.</span>
     </div>
   </footer>

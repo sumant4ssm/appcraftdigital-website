@@ -82,15 +82,6 @@ describe.each(apps.map((a) => [a.id, a] as const))('%s content', (id, app) => {
 describe('card lines from master', () => {
   const notFound = master('404.html')
   const home = master('index.html')
-  it.each(apps.map((a) => [a.id, a] as const))('%s keeps its related line and policy link', (id, app) => {
-    expect(app.related).toBe(notFound.querySelector(`.related a[href="/${id}/"] small`)!.text.trim())
-    expect(home.querySelector(`a[href="${app.policyUrl}"]`)).not.toBeNull()
-  })
-})
-
-describe('card lines from master', () => {
-  const notFound = master('404.html')
-  const home = master('index.html')
 
   it.each(apps.map((a) => [a.id, a] as const))('%s keeps its related line and policy link', (id, app) => {
     expect(app.related).toBe(notFound.querySelector(`.related a[href="/${id}/"] small`)!.text.trim())
