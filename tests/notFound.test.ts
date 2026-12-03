@@ -1,7 +1,6 @@
 // The 404 page: master's words and links, apps from the list, and master's
 // script that sends old portfolio addresses on to the portfolio.
 import { createHead as createServerHead, renderSSRHead } from '@unhead/vue/server'
-import { execFileSync } from 'node:child_process'
 import { parse } from 'node-html-parser'
 import { describe, expect, it } from 'vitest'
 import { createSSRApp } from 'vue'
@@ -57,12 +56,5 @@ describe('NotFoundPage', () => {
     }
     expect(headTags).toContain('<title>Page not found — AppCraft Digital</title>')
     expect(headTags).toContain('<meta name="robots" content="noindex, follow">')
-  })
-
-  it("has master's redirect, character for character", () => {
-    // 404.json keeps master's <main>; the redirect sat in master's <head>.
-    const masterPage = parse(execFileSync('git', ['show', 'master:404.html'], { encoding: 'utf8' }))
-    const redirect = masterPage.querySelectorAll('head script').find((s) => s.text.includes('/my-professional-portfolio/'))
-    expect(PORTFOLIO_REDIRECT).toBe(redirect!.text)
   })
 })

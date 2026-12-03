@@ -1,18 +1,18 @@
-// One-off: reads today's pages from `master` and writes their words to
+// One-off: reads the old site's pages (scripts/old-site.mjs) and writes their words to
 // src/content/*.json, in the shapes of src/data/types.ts. Text and inner HTML
-// are copied as master has them, trimmed of surrounding whitespace only.
+// are copied as the old site has them, trimmed of surrounding whitespace only.
 // Run: node scripts/extract-content.mjs
-import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { parse } from 'node-html-parser'
+import { OLD_APP_IDS, oldSiteFile } from './old-site.mjs'
 
 const OUT = 'src/content'
-const APP_IDS = ['applock-ultra', 'encrypted-gallery', 'internet-velocity']
+const APP_IDS = OLD_APP_IDS
 // Tags the new site writes itself; everything else in <head> is kept.
 const SKIPPED_META = new Set(['charset', 'viewport', 'description', 'robots', 'theme-color'])
 
-function master(path) {
-  return parse(execFileSync('git', ['show', `master:${path}`], { encoding: 'utf8' }))
+function oldPage(path) {
+  return parse(oldSiteFile(path).toString('utf8'))
 }
 
 function one(root, selector) {
@@ -64,7 +64,7 @@ function feature(doc, tab) {
 }
 
 function appContent(id) {
-  const doc = master(`${id}/index.html`)
+  const doc = oldPage(`${id}/index.html`)
   const hero = one(doc, '.app-hero')
   const features = one(doc, '#features')
   const privacy = one(doc, '#privacy')
@@ -122,8 +122,8 @@ for (const id of APP_IDS) {
       `${content.hero.facts.length} facts, ${content.head.meta.length} meta, ${content.head.jsonLd.length} JSON-LD`,
   )
 }
-const home = master('index.html')
+const home = oldPage('index.html')
 write('home-head', head(home))
-const notFound = master('404.html')
+const notFound = oldPage('404.html')
 write('404', { head: head(notFound), html: html(one(notFound, 'main')) })
 console.log('home-head, 404: written')

@@ -8,8 +8,8 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite-ssg build",
     "preview": "vite preview",
-    "test": "vitest run",
-    "check": "node scripts/check-site.mjs"
+    "test": "vitest run --exclude \"tests/migration/**\"",
+    "check": "vitest run tests/migration && node scripts/check-site.mjs"
   },
   "engines": {
     "node": ">=22"

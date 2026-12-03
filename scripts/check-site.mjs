@@ -1,13 +1,14 @@
-// Site check: compares the built site with today's site on `master`.
+// Site check: compares the built site with the old site (scripts/old-site.mjs),
+// the last commit of the hand-written pages.
 //   npm run build && npm run check                  reads dist/
 //   node scripts/check-site.mjs --site https://appcraftdigital.co.in
 //                                                    fetches the live site instead
 // Prints one line per failure and exits 1 if there is any. Each group below is
 // one kind of promise the new site keeps.
-import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { parse } from 'node-html-parser'
+import { OLD_APP_IDS, oldSiteFile, oldSitePaths } from './old-site.mjs'
 
 const DIST = 'dist'
 const siteArg = process.argv.indexOf('--site')
@@ -18,18 +19,6 @@ if (siteArg >= 0 && !SITE) {
 }
 
 // ---- where the files come from -------------------------------------------
-
-/** A file of `master`, as stored in git (raw bytes). */
-function masterFile(path) {
-  return execFileSync('git', ['show', `master:${path}`], { maxBuffer: 64 * 1024 * 1024 })
-}
-
-/** Every file path on `master`. */
-function masterPaths() {
-  return execFileSync('git', ['ls-tree', '-r', '--name-only', 'master'], { encoding: 'utf8' })
-    .split('\n')
-    .filter(Boolean)
-}
 
 /** A built file's bytes (dist/<path>, or <site>/<path>), or null if missing. */
 async function built(path) {
@@ -45,12 +34,11 @@ async function builtText(path) {
   return (await built(path))?.toString('utf8') ?? null
 }
 
-// The pages the site writes, with the master file each one replaces.
-const APP_IDS = ['applock-ultra', 'encrypted-gallery', 'internet-velocity']
+// The pages the site writes, with the old site's file each one replaces.
 const PAGES = [
-  { file: 'index.html', master: 'index.html' },
-  ...APP_IDS.map((id) => ({ file: `${id}/index.html`, master: `${id}/index.html`, app: id })),
-  { file: '404.html', master: '404.html' },
+  { file: 'index.html', old: 'index.html' },
+  ...OLD_APP_IDS.map((id) => ({ file: `${id}/index.html`, old: `${id}/index.html`, app: id })),
+  { file: '404.html', old: '404.html' },
 ]
 
 const SITE_HOST = 'appcraftdigital.co.in'
@@ -74,7 +62,7 @@ const COPIED_FILES = ['CNAME', 'app-ads.txt', 'robots.txt', 'google94f6fcb52610b
 const NOT_SERVED = new Set(['CNAME'])
 
 function copiedPaths() {
-  return masterPaths().filter(
+  return oldSitePaths().filter(
     (p) =>
       (COPIED_FILES.includes(p) || COPIED_PREFIXES.some((prefix) => p.startsWith(prefix))) &&
       !(SITE && NOT_SERVED.has(p)),
@@ -86,7 +74,7 @@ async function checkCopied() {
   for (const path of copiedPaths()) {
     const bytes = await built(path)
     if (!bytes) failures.push(`copied: ${path} is missing`)
-    else if (!bytes.equals(masterFile(path))) failures.push(`copied: ${path} differs from master`)
+    else if (!bytes.equals(oldSiteFile(path))) failures.push(`copied: ${path} differs from the old site`)
   }
   return failures
 }
@@ -129,10 +117,10 @@ async function checkHead() {
   for (const page of PAGES) {
     const html = await builtText(page.file)
     if (!html) continue // reported by "pages"
-    const want = headOf(parse(masterFile(page.master).toString('utf8')))
+    const want = headOf(parse(oldSiteFile(page.old).toString('utf8')))
     const got = headOf(parse(html))
     for (const key of Object.keys(want)) {
-      if (want[key] !== got[key]) failures.push(`head: ${page.file} ${key} is ${got[key]}, master has ${want[key]}`)
+      if (want[key] !== got[key]) failures.push(`head: ${page.file} ${key} is ${got[key]}, the old site has ${want[key]}`)
     }
   }
   return failures
@@ -142,7 +130,7 @@ async function checkHead() {
 
 // Ids that belonged only to today's extras the new site drops (spec 7: the
 // dark-mode switch, the side ruler, smooth scrolling, the progress line).
-// None of them carried an id on master's pages, so the list is empty.
+// None of them carried an id on the old site's pages, so the list is empty.
 const DROPPED_IDS = new Set([])
 
 async function checkIds() {
@@ -151,7 +139,7 @@ async function checkIds() {
     const html = await builtText(page.file)
     if (!html) continue
     const have = new Set(parse(html).querySelectorAll('[id]').map((el) => el.getAttribute('id')))
-    const want = parse(masterFile(page.master).toString('utf8'))
+    const want = parse(oldSiteFile(page.old).toString('utf8'))
       .querySelectorAll('[id]')
       .map((el) => el.getAttribute('id'))
     for (const id of want) if (!DROPPED_IDS.has(id) && !have.has(id)) failures.push(`ids: ${page.file} has no #${id}`)
@@ -159,7 +147,7 @@ async function checkIds() {
   return failures
 }
 
-// ---- text: master's words are in the built HTML, with no script run --------
+// ---- text: the old site's words are in the built HTML, with no script run
 
 const squash = (s) => s.replace(/\s+/g, ' ').trim()
 
@@ -178,7 +166,7 @@ function textPieces(el) {
   return out
 }
 
-// Parts of each page whose words stay as master has them. (The home page's
+// Parts of each page whose words stay as the old site has them. (The home page's
 // words are board C's, so it is not compared.)
 const APP_REGIONS = ['.crumbs', '.app-hero', '#features', '#privacy', '#faq']
 
@@ -188,7 +176,7 @@ async function checkText() {
     const html = await builtText(page.file)
     if (!html) continue
     const doc = parse(html)
-    const old = parse(masterFile(page.master).toString('utf8'))
+    const old = parse(oldSiteFile(page.old).toString('utf8'))
     for (const selector of page.app ? APP_REGIONS : ['main']) {
       const region = doc.querySelector(selector)
       if (!region) {
@@ -204,15 +192,15 @@ async function checkText() {
   return failures
 }
 
-// ---- 404: master's portfolio redirect, unchanged ---------------------------
+// ---- 404: the old site's portfolio redirect, unchanged ---------------------
 
 async function checkNotFound() {
   const html = await builtText('404.html')
   if (!html) return []
-  const redirect = parse(masterFile('404.html').toString('utf8'))
+  const redirect = parse(oldSiteFile('404.html').toString('utf8'))
     .querySelectorAll('head script')
     .find((s) => s.text.includes('/my-professional-portfolio/'))
-  return html.includes(`<script>${redirect.text}</script>`) ? [] : ['404: 404.html lacks master\'s /my-professional-portfolio/ redirect']
+  return html.includes(`<script>${redirect.text}</script>`) ? [] : ["404: 404.html lacks the old site's /my-professional-portfolio/ redirect"]
 }
 
 // ---- sitemap: the same addresses, in the same order ------------------------
@@ -222,9 +210,9 @@ const locs = (xml) => [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])
 async function checkSitemap() {
   const xml = await builtText('sitemap.xml')
   if (!xml) return ['sitemap: sitemap.xml is missing']
-  const want = locs(masterFile('sitemap.xml').toString('utf8'))
+  const want = locs(oldSiteFile('sitemap.xml').toString('utf8'))
   const got = locs(xml)
-  return JSON.stringify(got) === JSON.stringify(want) ? [] : [`sitemap: <loc>s are ${got.join(' ')}, master has ${want.join(' ')}`]
+  return JSON.stringify(got) === JSON.stringify(want) ? [] : [`sitemap: <loc>s are ${got.join(' ')}, the old site has ${want.join(' ')}`]
 }
 
 // ---- no outside calls: pages load nothing from other servers ---------------
