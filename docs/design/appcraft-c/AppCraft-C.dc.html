@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AppCraft Digital · home, bright and playful</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#fbf7f1}
+.pl{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#15131a;background:#fbf7f1;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;overflow:hidden}
+.bri{font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif}
+.ink2{color:rgba(21,19,26,.7)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+a:focus-visible,button:focus-visible{outline:3px solid #7c4dff;outline-offset:3px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s cubic-bezier(.2,.7,.2,1),background .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill-ink{background:#15131a;color:#fff}
+.pill-ink:hover{color:#fff}
+.pill-line{border:2px solid #15131a;color:#15131a}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid rgba(21,19,26,.1);font-size:14px;font-weight:500}
+.h2{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:64px;line-height:1;font-weight:800;letter-spacing:-.035em}
+
+.goo{position:relative;display:flex;padding:6px;border-radius:999px;background:#fff;border:1px solid rgba(21,19,26,.1)}
+.goo-blob{position:absolute;top:6px;left:6px;width:108px;height:44px;border-radius:999px;background:#15131a;transition:transform .5s cubic-bezier(.5,1.6,.4,1)}
+.goo button{position:relative;z-index:1;width:108px;height:44px;border:0;background:transparent;border-radius:999px;font:600 15px Inter,sans-serif;cursor:pointer;transition:color .3s}
+.goo .dot{position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:50%;opacity:0;pointer-events:none}
+@keyframes popA{0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.2)}}
+@keyframes popB{0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.2)}}
+
+.grad{background-image:linear-gradient(90deg,#e0367a,#7c4dff,#f26b1d,#e0367a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 8s linear infinite}
+@keyframes gradmove{from{background-position:0% 50%}to{background-position:300% 50%}}
+
+@keyframes bouncein{0%{transform:scale(0)}55%{transform:scale(1.08)}72%{transform:scale(.96)}86%{transform:scale(1.02)}100%{transform:scale(1)}}
+.bc-wrap{position:absolute;left:50%;top:40px;width:210px;margin-left:-105px;animation:bouncein .9s cubic-bezier(.3,.7,.3,1) both}
+.bc{transition:transform .5s cubic-bezier(.3,1.4,.4,1);border-radius:30px;padding:8px;background:#fff;box-shadow:0 30px 60px -28px rgba(21,19,26,.45),0 0 0 1px rgba(21,19,26,.06)}
+.bc img{display:block;width:100%;border-radius:23px}
+
+.cg-card{position:relative;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(21,19,26,.08);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cg-card:hover{transform:translateY(-6px)}
+.cg-top{position:relative;height:300px;overflow:hidden}
+.cg-top img{position:absolute;left:50%;top:40px;width:250px;margin-left:-125px;border-radius:28px;box-shadow:0 24px 50px -20px rgba(0,0,0,.45)}
+.mini{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600}
+
+.pr{border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:14px;transition:transform .4s cubic-bezier(.3,1.5,.4,1)}
+.pr:hover{transform:rotate(-2deg) scale(1.02)}
+.pr:nth-child(even):hover{transform:rotate(2deg) scale(1.02)}
+
+.fold{position:relative;width:200px;height:150px;margin:0 auto;cursor:pointer;text-decoration:none;display:block}
+.fold-back{position:absolute;left:0;bottom:0;width:200px;height:140px;border-radius:6px 14px 14px 14px}
+.fold-back::before{content:"";position:absolute;left:0;top:-16px;width:80px;height:24px;border-radius:10px 10px 0 0;background:inherit}
+.paper{position:absolute;left:50%;bottom:14px;height:110px;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+.paper i{position:absolute;left:14px;right:14px;height:6px;border-radius:3px;background:rgba(21,19,26,.12)}
+.fold-front{position:absolute;left:0;bottom:0;width:200px;height:122px;border-radius:14px;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.4,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.fold:hover .fold-front{transform:skewX(12deg) scaleY(.62)}
+.fold:hover .p1{transform:translate(-120%,-46px) rotate(-14deg)}
+.fold:hover .p2{transform:translate(-50%,-64px)}
+.fold:hover .p3{transform:translate(20%,-46px) rotate(14deg)}
+
+.star{position:relative;display:inline-block;padding:2px;border-radius:999px;overflow:hidden;text-decoration:none}
+.star::before,.star::after{content:"";position:absolute;width:300%;height:50%;border-radius:50%;z-index:0}
+.star::before{bottom:-12px;right:-250%;background:radial-gradient(circle,#ff7fb0,transparent 12%);animation:starB 4.5s linear infinite alternate}
+.star::after{top:-12px;left:-250%;background:radial-gradient(circle,#ff9a5c,transparent 12%);animation:starT 4.5s linear infinite alternate}
+@keyframes starB{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-100%,0);opacity:0}}
+@keyframes starT{0%{transform:translate(0,0);opacity:1}100%{transform:translate(100%,0);opacity:0}}
+.star-in{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:#fff;color:#15131a;font-weight:700;font-size:15px}
+
+.still *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.pl *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="pl {{motionClass}}">
+
+<header class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 24px; flex-wrap: wrap">
+  <a href="#top" style="display: flex; align-items: center; gap: 12px; color: #15131a; text-decoration: none">
+    <img src="/_blob/bc110f24b7b821043769c49177471dd8" alt="" width="40" height="40" style="border-radius: 12px">
+    <span class="bri" style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em">AppCraft Digital</span>
+  </a>
+  <nav class="goo" aria-label="Main">
+    <span class="goo-blob" aria-hidden="true" style="transform: {{ blobTf }}"></span>
+    <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4"><button type="button" aria-current="{{ n.current }}" onClick="{{ n.go }}" style="color: {{ n.color }}">{{ n.label }}</button></sc-for>
+    <span aria-hidden="true" style="position: absolute; top: 6px; left: 6px; width: 108px; height: 44px; transform: {{ blobTf }}; pointer-events: none">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="8"><span class="dot" style="background: {{ d.c }}; --dx: {{ d.dx }}; --dy: {{ d.dy }}; animation: {{ d.anim }}"></span></sc-for>
+    </span>
+  </nav>
+  <a class="pill pill-ink" href="#contact" style="min-height: 48px">Contact</a>
+</header>
+
+<section id="top" class="wrap" style="padding-top: 56px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px">
+  <span class="chip"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2fa36b"></span>Three free Android apps</span>
+  <h1 class="bri grad" style="margin: 0; font-size: 88px; line-height: 0.98; font-weight: 800; letter-spacing: -0.045em">Lock your apps.<br>Encrypt your photos.<br>Watch your data.</h1>
+  <p class="ink2" style="margin: 0; max-width: 40rem; font-size: 19px; line-height: 1.6">AppCraft Digital is an independent studio making focused Android apps. Each one does a single job well, works without an account, and keeps your private data on your phone.</p>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+    <a class="pill pill-ink" href="#apps">See the apps
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m6 13 6 6 6-6"></path></svg>
+    </a>
+    <a class="pill pill-line" href="#contact">Contact us</a>
+  </div>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+    <span class="chip">Android 8.0 and later</span><span class="chip">Free on Google Play</span><span class="chip">No account needed</span>
+  </div>
+  <div onMouseLeave="{{ bcLeave }}" style="position: relative; width: 100%; height: 600px; margin-top: 24px">
+    <sc-for list="{{ cards }}" as="c" hint-placeholder-count="5"><div class="bc-wrap" style="animation-delay: {{ c.delay }}; z-index: {{ c.z }}"><div class="bc" onMouseEnter="{{ c.enter }}" style="transform: {{ c.tf }}"><img src="{{ c.src }}" alt="{{ c.alt }}"></div></div></sc-for>
+  </div>
+</section>
+
+<section id="apps" class="wrap" style="padding-top: 80px; padding-bottom: 40px">
+  <div style="display: flex; align-items: end; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-bottom: 44px">
+    <h2 class="h2" style="max-width: 12ch">Three apps. One <span style="color: #7c4dff">promise</span>.</h2>
+    <p class="ink2" style="margin: 0; max-width: 30rem; font-size: 17px; line-height: 1.6">Locking apps, encrypting photos and files, and watching your internet speed and data. All three are free on Google Play, with optional upgrades.</p>
+  </div>
+  <div onMouseMove="{{ cgMove }}" style="position: relative">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <article class="cg-card">
+        <div class="cg-top" style="background: linear-gradient(160deg, #ff7fb0, #e0367a)"><img src="/_blob/5a7cc722710eef330172a8e11d45f582" alt="AppLock Ultra home screen with 10 locked apps"></div>
+        <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+          <div style="display: flex; align-items: center; gap: 14px">
+            <img src="/_blob/78df5af46879e17c335e9d087f7ade4a" alt="" width="52" height="52" style="border-radius: 14px">
+            <div><h3 class="bri" style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">AppLock Ultra</h3><span style="font-size: 14px; font-weight: 600; color: #b01d5a">App locker · Free · Premium</span></div>
+          </div>
+          <p class="ink2" style="margin: 0; font-size: 15px; line-height: 1.6">Lock any app with a PIN, pattern or fingerprint. Hide message previews from locked apps, see who tried to get in, and let lock profiles change the rules at work, at night or at home.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="mini" style="background: #fde3ee; color: #b01d5a">Hide notifications</span><span class="mini" style="background: #fde3ee; color: #b01d5a">Lock profiles</span><span class="mini" style="background: #fde3ee; color: #b01d5a">Intruder selfie</span><span class="mini" style="background: #fde3ee; color: #b01d5a">Fake icon</span></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><a class="pill pill-ink" href="#apps" style="min-height: 46px; padding: 0 20px; font-size: 14px">Google Play</a><a class="pill" href="#apps" style="min-height: 46px; padding: 0 18px; font-size: 14px; color: #b01d5a; background: #fde3ee">Explore 25 features</a></div>
+        </div>
+      </article>
+      <article class="cg-card">
+        <div class="cg-top" style="background: linear-gradient(160deg, #b69cff, #7c4dff)"><img src="/_blob/1acadfb802342bce15be41e2fdc406e0" alt="Encrypted Gallery showing a private photo and video grid"></div>
+        <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+          <div style="display: flex; align-items: center; gap: 14px">
+            <img src="/_blob/52b709ce604d6d1586dbbcca799f2bb8" alt="" width="52" height="52" style="border-radius: 14px">
+            <div><h3 class="bri" style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Encrypted Gallery</h3><span style="font-size: 14px; font-weight: 600; color: #5a2fd0">Photo and file vault · Free · Pro</span></div>
+          </div>
+          <p class="ink2" style="margin: 0; font-size: 15px; line-height: 1.6">Encrypt photos, videos, files and notes on your phone with AES-256. View them in a private gallery and players, and keep a decoy vault ready in case someone makes you unlock it.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="mini" style="background: #ece5ff; color: #5a2fd0">Encrypted, not just hidden</span><span class="mini" style="background: #ece5ff; color: #5a2fd0">Decoy vault</span><span class="mini" style="background: #ece5ff; color: #5a2fd0">Secure notes</span><span class="mini" style="background: #ece5ff; color: #5a2fd0">Encrypted backup</span></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><a class="pill pill-ink" href="#apps" style="min-height: 46px; padding: 0 20px; font-size: 14px">Google Play</a><a class="pill" href="#apps" style="min-height: 46px; padding: 0 18px; font-size: 14px; color: #5a2fd0; background: #ece5ff">Explore 37 features</a></div>
+        </div>
+      </article>
+      <article class="cg-card">
+        <div class="cg-top" style="background: linear-gradient(160deg, #ffb38a, #f26b1d)"><img src="/_blob/2a4dac007bb6f96f872d16fe65de9d7c" alt="Internet Velocity showing a live download speed of 4.2 MB/s"></div>
+        <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+          <div style="display: flex; align-items: center; gap: 14px">
+            <img src="/_blob/964ea5ccd04cf2f83128f9c2e8de190a" alt="" width="52" height="52" style="border-radius: 14px">
+            <div><h3 class="bri" style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Internet Velocity</h3><span style="font-size: 14px; font-weight: 600; color: #ad4306">Speed meter and data usage · Free</span></div>
+          </div>
+          <p class="ink2" style="margin: 0; font-size: 15px; line-height: 1.6">See your live download and upload speed in the status bar, find the apps using the most data, and keep a daily history of your usage. Cut off any app's internet with a local VPN.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="mini" style="background: #ffe7d8; color: #ad4306">Speed in the status bar</span><span class="mini" style="background: #ffe7d8; color: #ad4306">Data used by each app</span><span class="mini" style="background: #ffe7d8; color: #ad4306">Daily usage history</span><span class="mini" style="background: #ffe7d8; color: #ad4306">App internet blocker</span></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px"><a class="pill pill-ink" href="#apps" style="min-height: 46px; padding: 0 20px; font-size: 14px">Google Play</a><a class="pill" href="#apps" style="min-height: 46px; padding: 0 18px; font-size: 14px; color: #ad4306; background: #ffe7d8">Explore 15 features</a></div>
+        </div>
+      </article>
+    </div>
+    <div aria-hidden="true" style="position: absolute; inset: -2px; border-radius: 34px; pointer-events: none; backdrop-filter: grayscale(1) brightness(0.98); -webkit-backdrop-filter: grayscale(1) brightness(0.98); -webkit-mask-image: radial-gradient(330px circle at {{ cx }}px {{ cy }}px, transparent 0%, transparent 55%, #000 100%); mask-image: radial-gradient(330px circle at {{ cx }}px {{ cy }}px, transparent 0%, transparent 55%, #000 100%); transition: -webkit-mask-position .2s"></div>
+  </div>
+  <p class="ink2" style="margin: 14px 0 0; font-size: 14px; text-align: center">Move the pointer over the cards to bring their colour back.</p>
+</section>
+
+<section id="principles" class="wrap" style="padding-top: 96px; padding-bottom: 40px">
+  <h2 class="h2" style="margin-bottom: 40px; max-width: 14ch">Built to stay on your <span style="color: #e0367a">phone</span>.</h2>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+    <div class="pr" style="background: #fde3ee">
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b01d5a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><rect x="9.5" y="10.5" width="5" height="4" rx="1"></rect><path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5"></path></svg>
+      <h3 class="bri" style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em">Your private data stays on your phone</h3>
+      <p class="ink2" style="margin: 0; font-size: 15px; line-height: 1.6">PINs, photos, files, notes, intruder photos and usage history are stored on the device, and the sensitive ones are encrypted. None of it is uploaded to us.</p>
+    </div>
+    <div class="pr" style="background: #ece5ff">
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5a2fd0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"></circle><path d="M3 21a7 7 0 0 1 12.5-4.3"></path><path d="m17 15 5 5"></path><path d="m22 15-5 5"></path></svg>
+      <h3 class="bri" style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em">No accounts</h3>
+      <p class="ink2" style="margin: 0; font-size: 15px; line-height: 1.6">Install and start. There's nothing to sign up for and no profile on a server to leak.</p>
+    </div>
+    <div class="pr" style="background: #ffe7d8">
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ad4306" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r="1.2"></circle></svg>
+      <h3 class="bri" style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em">Free, with clear upgrades</h3>
+      <p class="ink2" style="margin: 0; font-size: 15px; line-height: 1.6">Every app is free on Google Play and supported by ads. Paid plans remove the ads and add extra features, and each app page marks exactly what's included.</p>
+    </div>
+    <div class="pr" style="background: #e2edff">
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1659c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      <h3 class="bri" style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em">Open about what's inside</h3>
+      <p class="ink2" style="margin: 0; font-size: 15px; line-height: 1.6">Each app page lists the ads, analytics and permissions that app uses, so you know before you install.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Privacy policies" class="wrap" style="padding-top: 96px; padding-bottom: 40px">
+  <div style="border-radius: 40px; background: #fff; border: 1px solid rgba(21,19,26,0.08); padding: 56px 48px 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <h2 class="bri" style="margin: 0; font-size: 44px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em">Privacy policies, one per app.</h2>
+      <p class="ink2" style="margin: 0; font-size: 16px; line-height: 1.6">Each app page lists the ads, analytics and permissions that app uses, so you know before you install.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 50px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px">
+        <a class="fold" href="#" aria-label="AppLock Ultra privacy policy">
+          <span class="fold-back" style="background: #b01d5a"></span>
+          <span class="paper p1" style="width: 120px; margin-left: -60px"><i style="top: 16px"></i><i style="top: 30px; right: 40px"></i></span>
+          <span class="paper p2" style="width: 130px; margin-left: -65px"><i style="top: 16px"></i><i style="top: 30px"></i><i style="top: 44px; right: 50px"></i></span>
+          <span class="paper p3" style="width: 120px; margin-left: -60px"><i style="top: 16px"></i><i style="top: 30px; right: 30px"></i></span>
+          <span class="fold-front" style="background: linear-gradient(170deg, #ff7fb0, #e0367a)"></span>
+        </a>
+        <span style="font-weight: 600; text-align: center">AppLock Ultra</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px">
+        <a class="fold" href="#" aria-label="Encrypted Gallery privacy policy">
+          <span class="fold-back" style="background: #5a2fd0"></span>
+          <span class="paper p1" style="width: 120px; margin-left: -60px"><i style="top: 16px"></i><i style="top: 30px; right: 40px"></i></span>
+          <span class="paper p2" style="width: 130px; margin-left: -65px"><i style="top: 16px"></i><i style="top: 30px"></i><i style="top: 44px; right: 50px"></i></span>
+          <span class="paper p3" style="width: 120px; margin-left: -60px"><i style="top: 16px"></i><i style="top: 30px; right: 30px"></i></span>
+          <span class="fold-front" style="background: linear-gradient(170deg, #b69cff, #7c4dff)"></span>
+        </a>
+        <span style="font-weight: 600; text-align: center">Encrypted Gallery</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px">
+        <a class="fold" href="#" aria-label="Internet Velocity privacy policy">
+          <span class="fold-back" style="background: #ad4306"></span>
+          <span class="paper p1" style="width: 120px; margin-left: -60px"><i style="top: 16px"></i><i style="top: 30px; right: 40px"></i></span>
+          <span class="paper p2" style="width: 130px; margin-left: -65px"><i style="top: 16px"></i><i style="top: 30px"></i><i style="top: 44px; right: 50px"></i></span>
+          <span class="paper p3" style="width: 120px; margin-left: -60px"><i style="top: 16px"></i><i style="top: 30px; right: 30px"></i></span>
+          <span class="fold-front" style="background: linear-gradient(170deg, #ffb38a, #f26b1d)"></span>
+        </a>
+        <span style="font-weight: 600; text-align: center">Internet Velocity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap" style="padding-top: 96px; padding-bottom: 72px">
+  <div style="position: relative; overflow: hidden; border-radius: 44px; background: #15131a; color: #fff; padding: 64px 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px">
+    <div aria-hidden="true" style="position: absolute; right: -160px; top: -160px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(closest-side, rgba(124,77,255,0.55), transparent)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 30%; bottom: -220px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(224,54,122,0.4), transparent)"></div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <h2 class="bri" style="margin: 0; font-size: 48px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em">Have an idea for the next one?</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.74); max-width: 26rem">Tell us which everyday problem on your phone deserves a focused, private app of its own.</p>
+      <a class="star" href="mailto:appcraftdigital@gmail.com" style="margin-top: 8px"><span class="star-in">Suggest an app</span></a>
+    </div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-left: 56px; border-left: 1px solid rgba(255,255,255,0.16)">
+      <h2 class="bri" style="margin: 0; font-size: 48px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em">Get in touch.</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.74); max-width: 26rem">Questions about an app, a bug to report, or a business enquiry? Email us directly.</p>
+      <a class="pill" href="mailto:appcraftdigital@gmail.com" style="margin-top: 8px; background: #fff; color: #15131a">Email us</a>
+      <span style="font-size: 14px; color: rgba(255,255,255,0.74)">appcraftdigital@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-bottom: 40px">
+  <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding: 40px 0; border-top: 2px solid #15131a">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="display: flex; align-items: center; gap: 12px"><img src="/_blob/bc110f24b7b821043769c49177471dd8" alt="" width="34" height="34" style="border-radius: 10px"><span class="bri" style="font-size: 19px; font-weight: 800">AppCraft Digital</span></span>
+      <p class="ink2" style="margin: 0; font-size: 15px; max-width: 26rem">An independent studio making focused Android utilities for privacy and control.</p>
+      <a href="mailto:appcraftdigital@gmail.com" style="color: #5a2fd0; font-size: 15px; font-weight: 600">appcraftdigital@gmail.com</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h3 style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase" class="ink2">Apps</h3>
+      <a href="#apps" style="color: #15131a; text-decoration: none; font-size: 15px">AppLock Ultra</a>
+      <a href="#apps" style="color: #15131a; text-decoration: none; font-size: 15px">Encrypted Gallery</a>
+      <a href="#apps" style="color: #15131a; text-decoration: none; font-size: 15px">Internet Velocity</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h3 style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase" class="ink2">Privacy policies</h3>
+      <a href="#" style="color: #15131a; text-decoration: none; font-size: 15px">AppLock Ultra</a>
+      <a href="#" style="color: #15131a; text-decoration: none; font-size: 15px">Encrypted Gallery</a>
+      <a href="#" style="color: #15131a; text-decoration: none; font-size: 15px">Internet Velocity</a>
+    </div>
+  </div>
+  <div class="ink2" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px">
+    <span>© 2026 AppCraft Digital</span>
+    <span>This website uses no cookies and no analytics.</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true,"section":"Preview"},"$preview":{"width":1440,"height":4800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { nav: 0, clicks: 0, hov: null, cx: 590, cy: 360 };
+  }
+  renderVals() {
+    const motion = this.props.motion ?? true;
+    const labels = ['Home', 'Apps', 'Principles', 'Contact'];
+    const nav = this.state.nav;
+    const navItems = labels.map((l, i) => ({
+      label: l,
+      current: i === nav ? 'page' : 'false',
+      color: i === nav ? '#ffffff' : '#15131a',
+      go: () => this.setState({ nav: i, clicks: this.state.clicks + 1 })
+    }));
+    const colours = ['#e0367a', '#7c4dff', '#f26b1d', '#2fa36b'];
+    const clicks = this.state.clicks;
+    const dots = [];
+    for (let k = 0; k < 8; k++) {
+      const a = (Math.PI * 2 * k) / 8;
+      dots.push({
+        c: colours[k % 4],
+        dx: Math.round(Math.cos(a) * 70) + 'px',
+        dy: Math.round(Math.sin(a) * 34) + 'px',
+        anim: clicks === 0 || !motion ? 'none' : (clicks % 2 ? 'popA' : 'popB') + ' .7s cubic-bezier(.2,.7,.2,1) both'
+      });
+    }
+    const shots = [
+      { src: '/_blob/1acadfb802342bce15be41e2fdc406e0', alt: 'Encrypted Gallery showing a private photo and video grid' },
+      { src: '/_blob/8ac7270378eef81aa34c2061e4d162e8', alt: "AppLock Ultra's lock screen over a locked Calendar app" },
+      { src: '/_blob/5a7cc722710eef330172a8e11d45f582', alt: 'AppLock Ultra home screen with 10 locked apps' },
+      { src: '/_blob/2a4dac007bb6f96f872d16fe65de9d7c', alt: 'Internet Velocity showing a live download speed of 4.2 MB/s' },
+      { src: '/_blob/c17662db41c660e765ed39791fca724a', alt: "Internet Velocity's Apps screen: 1.9 GB used by apps in the last 24 hours" }
+    ];
+    const base = [
+      { x: -380, y: 70, r: -12 },
+      { x: -190, y: 26, r: -6 },
+      { x: 0, y: 0, r: 0 },
+      { x: 190, y: 26, r: 6 },
+      { x: 380, y: 70, r: 12 }
+    ];
+    const hov = motion ? this.state.hov : null;
+    const cards = shots.map((s, i) => {
+      const b = base[i];
+      let x = b.x, y = b.y, r = b.r, sc = 1;
+      if (hov !== null) {
+        if (i === hov) { r = 0; y = b.y - 30; sc = 1.08; }
+        else { x = b.x + (i < hov ? -70 : 70); }
+      }
+      return {
+        src: s.src,
+        alt: s.alt,
+        delay: (0.1 + i * 0.08).toFixed(2) + 's',
+        z: hov === i ? 10 : (i === 2 ? 5 : 5 - Math.abs(i - 2)),
+        tf: 'translate(' + x + 'px, ' + y + 'px) rotate(' + r + 'deg) scale(' + sc + ')',
+        enter: () => this.setState({ hov: i })
+      };
+    });
+    return {
+      motionClass: motion ? '' : 'still',
+      blobTf: 'translateX(' + (nav * 108) + 'px)',
+      navItems: navItems,
+      dots: dots,
+      cards: cards,
+      bcLeave: () => this.setState({ hov: null }),
+      cx: this.state.cx,
+      cy: this.state.cy,
+      cgMove: (ev) => {
+        const r = ev.currentTarget.getBoundingClientRect();
+        this.setState({ cx: Math.round(ev.clientX - r.left), cy: Math.round(ev.clientY - r.top) });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
