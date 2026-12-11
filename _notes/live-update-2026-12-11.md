@@ -51,3 +51,13 @@ Menu, footers, 404:
 ## Going live (owner's call)
 
 Merge `content/live-text-sheetfox` into `master` and push; GitHub Pages publishes it within a few minutes. This note sits in `_notes/`, which GitHub Pages does not publish (Jekyll skips folders starting with `_`).
+
+## Second round (owner, 2026-12-11: "no need to mention analytics, no need to lie, say things are kept locally on the phone, privately")
+
+- Headline: "Android apps that keep what's yours private, on your phone."
+- Private by default: "what you keep in our apps stays on your phone, and none of them asks you to make an account."
+- Principle 4: "Each app page lists the ads and permissions that app uses, so you know before you install." (analytics no longer listed on the pages, so it no longer says so)
+- Privacy sections no longer describe analytics or crash reports (the linked privacy policies still do). Nothing says there are none, except Internet Velocity, which truly has none. Labels "Ads · Analytics · Permissions" became "Ads · Permissions" (Sheetfox: "No ads · Permissions").
+  - AppLock Ultra: the "Analytics and crash reports" row is gone.
+  - Encrypted Gallery: "Data collected" keeps only the ads SDK and Remote Config lines (as before this update, minus the untrue "We run no analytics or crash reporting of our own"); "Security checks": "Each time the vault opens, the app checks that the phone isn't rooted and the app hasn't been changed. Every few weeks it also asks Google Play to confirm both are genuine."; "Problem reports" ends at "...PIN or recovery code."; Permissions: "The app goes online for things like ads, purchases, and update and security checks, never to upload your vault."
+  - Sheetfox: "Crash reports and statistics" row gone; "Setup check": "The first time Sheetfox is online it asks Google Play to confirm it's a genuine copy, and checks again every few weeks. Being offline never undoes it."; "Sheetfox Pro": "Google Play handles the payment; we never see your card."; "Text reading": "Google's ML Kit reads text on your phone. Your text and pages stay there."
