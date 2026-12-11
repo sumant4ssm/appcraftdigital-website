@@ -9,7 +9,8 @@
     "build": "vue-tsc --noEmit && vite-ssg build",
     "preview": "vite preview",
     "test": "vitest run --exclude \"tests/migration/**\"",
-    "check": "vitest run tests/migration && node scripts/check-site.mjs"
+    "check": "vitest run tests/migration && node scripts/check-site.mjs",
+    "check:privacy": "node scripts/check-site.mjs --privacy"
   },
   "engines": {
     "node": ">=22"

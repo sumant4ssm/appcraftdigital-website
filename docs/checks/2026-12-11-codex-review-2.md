@@ -16,3 +16,23 @@ Stopping rule: stop when a round finds nothing that affects real visitors.
 | 4 | P3 holding Enter or Space on a folder opens and closes it again and again (key repeat) | Yes: no `event.repeat` check | Keyboard users who hold the key a moment; the folder ends up open or closed by chance | New | Fix: ignore repeats |
 
 Recommended: fix 1, 3 and 4; write 2 down as a known limit. The owner decides.
+
+## Done (owner: "As recommended")
+
+- **1** `.github/workflows/deploy.yml`: a "No outside calls" step
+  (`npm run check:privacy`, i.e. `check-site.mjs --privacy`) after every
+  build, on every branch and on master before publishing; the old-site
+  comparison stays on the redesign branch. New `tests/workflow.test.ts`
+  (failed before; a planted branch condition on the step fails it).
+- **3** `scripts/check-site.mjs`: page attributes are read with the HTML
+  parser; the CSS and JS scan (`url()`, `import()`) now also requires this
+  site (it used the links' allow-list, the same weakness). Planted
+  `<img alt="Speeds > 50 Mbps" src="https://play.google.com/...">` and a CSS
+  `url(https://play.google.com/...)` both passed before and fail now.
+- **4** `Folder.vue`: a held key's repeats are ignored. Test in
+  `tests/folder-keyboard.test.ts` (failed before).
+
+Known limit (point 2): `/INDEX.HTML` or `/<app>/index.html/` (capitals, an
+extra slash) get GitHub's 404 page and then the page they meant, as the router
+ignores case and a trailing slash. Nobody types these, and they end on the
+right page.

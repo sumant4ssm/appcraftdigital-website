@@ -1,6 +1,7 @@
 // Site check: compares the built site with the old site (scripts/old-site.mjs),
 // the last commit of the hand-written pages.
 //   npm run build && npm run check                  reads dist/
+//   node scripts/check-site.mjs --privacy             only the no-outside-calls check
 //   node scripts/check-site.mjs --site https://appcraftdigital.co.in
 //                                                    fetches the live site instead
 // Prints one line per failure and exits 1 if there is any. Each group below is
@@ -291,20 +292,25 @@ async function checkOutsideCalls() {
     const html = (await builtText(page)) ?? ''
     // Links (<a href>) may lead to Google Play or the policies; anything the
     // browser loads by itself (src, a <link>'s href) must come from this site.
-    for (const [, tag, value] of html.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*?\s(?:src|href)="([^"]*)"/gi)) {
-      const link = tag.toLowerCase() === 'a'
-      if (!(link ? allowedAddress(value) : ownAddress(value))) {
-        failures.push(`no outside calls: ${page} ${link ? 'links to' : 'loads'} ${value}`)
+    // Read with the HTML parser: a pattern stops at a ">" inside quotes.
+    for (const el of parse(html).querySelectorAll('[src], [href]')) {
+      const link = el.tagName === 'A'
+      for (const value of [el.getAttribute('src'), el.getAttribute('href')]) {
+        if (value == null) continue
+        if (!(link ? allowedAddress(value) : ownAddress(value))) {
+          failures.push(`no outside calls: ${page} ${link ? 'links to' : 'loads'} ${value}`)
+        }
       }
     }
   }
+  // What the CSS and JS load (url(), import()) must come from this site too.
   for (const asset of await ownAssets(pages)) {
     const code = (await builtText(asset)) ?? ''
     const calls = [
       ...code.matchAll(/url\(\s*['"]?((?:https?:)?\/\/[^'")\s]+)/g),
       ...code.matchAll(/import\s*\(?\s*['"]((?:https?:)?\/\/[^'"]+)/g),
     ]
-    for (const m of calls) if (!allowedAddress(m[1])) failures.push(`no outside calls: ${asset} names ${m[1]}`)
+    for (const m of calls) if (!ownAddress(m[1])) failures.push(`no outside calls: ${asset} loads ${m[1]}`)
   }
   return failures
 }
@@ -322,9 +328,13 @@ const GROUPS = [
   ['no outside calls', checkOutsideCalls],
 ]
 
+// --privacy: only the no-outside-calls check. It holds after going live too, so
+// the workflow runs it after every build; the old-site groups don't.
+const PRIVACY_ONLY = process.argv.includes('--privacy')
+
 if (SITE) console.log(`checking ${SITE}\n`)
 let failed = 0
-for (const [name, check] of GROUPS) {
+for (const [name, check] of PRIVACY_ONLY ? GROUPS.filter(([n]) => n === 'no outside calls') : GROUPS) {
   const failures = await check()
   for (const line of failures) console.log(`FAIL ${line}`)
   if (failures.length === 0) console.log(`ok   ${name}`)

@@ -2233,7 +2233,8 @@ const onStageKey = (event: KeyboardEvent) => {
   if (event.target !== event.currentTarget) return;
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
-    toggle(true);
+    // Local change: a held key repeats; only the first press toggles.
+    if (!event.repeat) toggle(true);
   }
 };
 

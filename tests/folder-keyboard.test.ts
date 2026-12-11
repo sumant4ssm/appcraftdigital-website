@@ -23,6 +23,21 @@ describe('Folder opened from the keyboard', () => {
     folder.unmount()
   })
 
+  // Codex review 2, point 4: a held key repeats; only the first press counts.
+  it('ignores the repeats of a held key', async () => {
+    const folder = mount(Folder, {
+      props: { label: 'AppLock Ultra', color: '#b01d5a', items: papers, openOn: 'hover', draggable: false, zoomOnClick: false },
+      attachTo: document.body,
+    })
+    const stage = folder.find('.folder-stage')
+    await stage.trigger('keydown', { key: 'Enter' })
+    for (let i = 0; i < 3; i++) {
+      await stage.trigger('keydown', { key: 'Enter', repeat: true })
+      expect(stage.attributes('aria-expanded')).toBe('true')
+    }
+    folder.unmount()
+  })
+
   it('still ignores a click in hover mode (the pointer opens it by hovering)', async () => {
     const folder = mount(Folder, {
       props: { label: 'AppLock Ultra', color: '#b01d5a', items: papers, openOn: 'hover', draggable: false, zoomOnClick: false },

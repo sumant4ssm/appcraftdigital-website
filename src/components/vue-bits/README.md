@@ -46,7 +46,8 @@ changes below afterwards (and run `npm test`).
 - `Folder.vue`, keyboard: in `openOn: 'hover'` mode a click still does
   nothing, but Enter and Space open the folder (`toggle(true)`; the template
   calls `toggle()` so the click event isn't taken for a key). Upstream ignored
-  both, so keyboard users never reached the papers. Test:
+  both, so keyboard users never reached the papers. A held key's repeats are
+  ignored (only the first press toggles). Test:
   `tests/folder-keyboard.test.ts`.
 - `Folder.vue`, reduced motion: the engine's `integrate` jumps every spring to
   its target (upstream only took the bounce out, so the folders still glided

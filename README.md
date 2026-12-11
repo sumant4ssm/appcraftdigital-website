@@ -63,7 +63,9 @@ apps list, with today's date).
 ## Publishing
 
 Every push runs `.github/workflows/deploy.yml` on GitHub: install, tests,
-build. On `master` it then publishes `dist/` to GitHub Pages. On any other
+build, and the no-outside-calls check (`npm run check:privacy`: no page loads
+anything from another server). On `master` it then publishes `dist/` to GitHub
+Pages. On any other
 branch it publishes nothing; on the redesign branch `redesign/vue-bits-c` it
 also compares the built site with the old site. Only `master` may publish (the `github-pages` environment's rule).
 
