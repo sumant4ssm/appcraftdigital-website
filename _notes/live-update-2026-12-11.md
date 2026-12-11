@@ -65,3 +65,7 @@ Merge `content/live-text-sheetfox` into `master` and push; GitHub Pages publishe
 ## Approved
 
 Owner, 2026-12-11: "Approve as written" (both rounds, as on the local review at the time of commit efd7f3d). Merged into `master` the same day.
+
+## Codex review (2026-12-11), owner: "Yes, as recommended"
+
+Fixed: home encryption line now names what is encrypted (vaults, private folders and lock data); the folded menu moves focus to its first link when opened (before, Tab skipped the links); the header logo link is named "AppCraft Digital" when its text is hidden on phones; Internet Velocity sitemap date; home search description shortened to 150 characters ("Focused Android apps from AppCraft Digital: AppLock Ultra, Encrypted Gallery, Internet Velocity and Sheetfox. Private, on your phone, with no account."). Left as is: Sheetfox FAQ "works offline" (buying Pro needing internet is obvious), menu on 250 px tall screens (no real phone that short), combined highlight labels opening the first of their two features.

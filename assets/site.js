@@ -440,7 +440,13 @@
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
     };
-    menuButton.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+    menuButton.addEventListener('click', function () {
+      var open = !nav.classList.contains('is-open');
+      setMenu(open);
+      // The links come before the button in the page, so Tab from the button would skip them.
+      var first = open && nav.querySelector('.nav-links a');
+      if (first) first.focus();
+    });
     nav.addEventListener('click', function (e) { if (e.target.closest('.nav-links a')) setMenu(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuButton.focus(); }
