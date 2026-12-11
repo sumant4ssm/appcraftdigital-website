@@ -880,7 +880,21 @@ const start = () => {
   teardown = createEngine();
 };
 
-onMounted(start);
+// Local change: start the effect once the browser is idle after the page has
+// appeared, not inside the mount. Creating the WebGL surface and measuring the
+// menu took about 1.7 s of a slowed phone's main thread before the first paint.
+// Until then the menu shows as built: the links, the current one in ink.
+let waiting = false;
+onMounted(() => {
+  waiting = true;
+  const go = () => {
+    if (!waiting) return;
+    waiting = false;
+    start();
+  };
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(go, { timeout: 1500 });
+  else window.setTimeout(go, 200);
+});
 
 watch(
   () => props.items.length,
@@ -897,6 +911,7 @@ watch(
 );
 
 onBeforeUnmount(() => {
+  waiting = false;
   teardown?.();
   teardown = null;
 });

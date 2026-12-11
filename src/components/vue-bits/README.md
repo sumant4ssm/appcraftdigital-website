@@ -43,3 +43,9 @@ changes below afterwards (and run `npm test`).
   the browser it took about 0.8 s of a phone's main thread. Other CSS colours
   still go through a canvas's `fillStyle`. Test: `tests/vue-bits-ssr.test.ts`
   ("Folder, in its own colour").
+- `GooeyNav.vue`: the effect starts once the browser is idle
+  (`requestIdleCallback`, at most 1.5 s; `setTimeout` 200 ms where there is
+  none), not in `onMounted` itself. Upstream built the WebGL surface and
+  measured the menu inside the mount, about 1.7 s of a 4x-slowed phone's main
+  thread before the page could first appear. Until it starts, the menu shows
+  as built (current link in ink, no pill). Test: `tests/gooey-nav-start.test.ts`.
