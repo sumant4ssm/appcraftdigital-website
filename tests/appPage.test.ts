@@ -5,7 +5,7 @@ import { apps } from '../src/data/apps'
 import AppPage from '../src/pages/AppPage.vue'
 import { mountPage } from './helpers'
 
-const FEATURES: Record<string, number> = { 'applock-ultra': 25, 'encrypted-gallery': 37, 'internet-velocity': 15 }
+const FEATURES: Record<string, number> = { 'applock-ultra': 25, 'encrypted-gallery': 37, 'internet-velocity': 15, sheetfox: 20 }
 const textOf = (html: string) => parse(html).text.replace(/\s+/g, ' ').trim()
 const squash = (s: string) => s.replace(/\s+/g, ' ')
 

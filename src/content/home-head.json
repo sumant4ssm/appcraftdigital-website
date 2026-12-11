@@ -1,6 +1,6 @@
 {
   "title": "AppCraft Digital — Android Apps for Privacy and Control",
-  "description": "AppCraft Digital makes AppLock Ultra, Encrypted Gallery and Internet Velocity: focused Android apps to lock apps, encrypt photos and files, and watch your internet speed and data usage.",
+  "description": "AppCraft Digital makes AppLock Ultra, Encrypted Gallery, Internet Velocity and Sheetfox: focused Android apps to lock apps, encrypt photos and files, watch your internet speed and data usage, and scan documents.",
   "canonical": "https://appcraftdigital.co.in/",
   "robots": "index, follow, max-image-preview:large",
   "meta": [
@@ -26,7 +26,7 @@
     },
     {
       "property": "og:description",
-      "content": "Lock your apps, encrypt your photos and watch your data with AppLock Ultra, Encrypted Gallery and Internet Velocity."
+      "content": "Lock your apps, encrypt your photos, watch your data and scan your documents with AppLock Ultra, Encrypted Gallery, Internet Velocity and Sheetfox."
     },
     {
       "property": "og:url",
@@ -62,7 +62,7 @@
     },
     {
       "name": "twitter:description",
-      "content": "Lock your apps, encrypt your photos and watch your data with AppLock Ultra, Encrypted Gallery and Internet Velocity."
+      "content": "Lock your apps, encrypt your photos, watch your data and scan your documents with AppLock Ultra, Encrypted Gallery, Internet Velocity and Sheetfox."
     },
     {
       "name": "twitter:image",

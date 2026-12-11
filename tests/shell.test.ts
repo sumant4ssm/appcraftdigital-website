@@ -32,7 +32,7 @@ describe('SiteFooter', () => {
 
   it('grows with the apps list', () => {
     const footer = mount(SiteFooter, { props: { list: [...apps, fourth] } })
-    expect(footer.findAll('a[href$="/"]').filter((a) => /^\/[a-z-]+\/$/.test(a.attributes('href')!))).toHaveLength(4)
+    expect(footer.findAll('a[href$="/"]').filter((a) => /^\/[a-z-]+\/$/.test(a.attributes('href')!))).toHaveLength(apps.length + 1)
     expect(footer.find('a[href="/fourth-app/"]').text()).toBe('Fourth App')
     expect(footer.find('a[href="https://example.invalid/p.html"]').exists()).toBe(true)
   })

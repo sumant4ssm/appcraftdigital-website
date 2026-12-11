@@ -8,14 +8,14 @@ export const EMAIL = 'appcraftdigital@gmail.com'
 
 export const home = {
   chip: (n: number) => `${countWord(n)} free Android apps`,
-  titleLines: ['Lock your apps.', 'Encrypt your photos.', 'Watch your data.'],
+  titleLines: ['Lock your apps.', 'Encrypt your photos.', 'Watch your data.', 'Scan your documents.'],
   lead: 'AppCraft Digital is an independent studio making focused Android apps. Each one does a single job well, works without an account, and keeps your private data on your phone.',
   heroButtons: { apps: 'See the apps', contact: 'Contact us' },
   heroChips: ['Android 8.0 and later', 'Free on Google Play', 'No account needed'],
 
   appsHeadingHtml: (n: number) => `${countWord(n)} apps. One <em>promise</em>.`,
   appsLead: (n: number) =>
-    `Locking apps, encrypting photos and files, and watching your internet speed and data. All ${countWord(n, { lower: true })} are free on Google Play, with optional upgrades.`,
+    `Locking apps, encrypting photos and files, watching your internet speed and data, and scanning documents. All ${countWord(n, { lower: true })} are free on Google Play, with optional upgrades.`,
   card: { play: 'Google Play', explore: (count: number) => `Explore ${count} features` },
   hoverHint: 'Move the pointer over the cards to bring their colour back.',
 
@@ -23,7 +23,7 @@ export const home = {
   principles: [
     {
       title: 'Your private data stays on your phone',
-      text: 'PINs, photos, files, notes, intruder photos and usage history are stored on the device, and the sensitive ones are encrypted. None of it is uploaded to us.',
+      text: 'PINs, photos, files, scanned documents, notes, intruder photos and usage history are stored on the device, and the sensitive ones are encrypted. None of it is uploaded to us.',
     },
     {
       title: 'No accounts',
@@ -31,7 +31,7 @@ export const home = {
     },
     {
       title: 'Free, with clear upgrades',
-      text: "Every app is free on Google Play and supported by ads. Paid plans remove the ads and add extra features, and each app page marks exactly what's included.",
+      text: "Every app is free on Google Play. Paid plans add extra features, and remove the ads in the apps that show them; each app page marks exactly what's included.",
     },
     {
       title: "Open about what's inside",

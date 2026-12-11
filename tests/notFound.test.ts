@@ -9,6 +9,7 @@ import notFoundContent from '../src/content/404.json'
 import { apps } from '../src/data/apps'
 import { notFound, PORTFOLIO_REDIRECT } from '../src/data/notFound'
 import NotFoundPage from '../src/pages/NotFoundPage.vue'
+import AppLinks from '../src/components/app/AppLinks.vue'
 import { mountPage } from './helpers'
 
 const master = parse(notFoundContent.html)
@@ -56,5 +57,16 @@ describe('NotFoundPage', () => {
     }
     expect(headTags).toContain('<title>Page not found — AppCraft Digital</title>')
     expect(headTags).toContain('<meta name="robots" content="noindex, follow">')
+  })
+})
+
+// Four apps sit two by two, not three and a lone one (rows of three otherwise).
+describe('404 app links layout', () => {
+  it.each([
+    [3, '3'],
+    [4, '2'],
+  ])('%i apps: at most %s columns', (count, cols) => {
+    const page = mountPage(AppLinks, { props: { list: apps.slice(0, count) } })
+    expect(page.find('.related').attributes('style')).toContain(`--cols: ${cols}`)
   })
 })

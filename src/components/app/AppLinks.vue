@@ -1,13 +1,14 @@
 <script setup lang="ts">
 // A card per app, each on the app's own tint, linking to its page: used by
 // "More from AppCraft Digital" and the 404 page.
+import { gridColumns } from '../../data/grid'
 import type { AppEntry } from '../../data/types'
 
 defineProps<{ list: AppEntry[] }>()
 </script>
 
 <template>
-  <div class="related">
+  <div class="related" :style="{ '--cols': gridColumns(list.length) }">
     <a v-for="app in list" :key="app.id" :href="`/${app.id}/`" :style="{ '--accent': app.accent, '--tint': app.tint }">
       <img :src="app.icon" alt="" width="56" height="56" loading="lazy" />
       <span>
@@ -22,7 +23,8 @@ defineProps<{ list: AppEntry[] }>()
 <style scoped>
 .related {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* As many as fit, but at most --cols (four apps: two by two). */
+  grid-template-columns: repeat(auto-fit, minmax(max(300px, (100% - (var(--cols) - 1) * 16px) / var(--cols)), 1fr));
   gap: 16px;
 }
 

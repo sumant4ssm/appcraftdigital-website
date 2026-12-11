@@ -9,6 +9,7 @@ export const LEGAL_DOCS = [
 
 /** The app's documents, next to its privacy policy. */
 export function legalLinks(app: AppEntry): { title: string; href: string }[] {
+  if (app.documents) return app.documents
   const base = app.policyUrl.replace(/privacy-policy\.html$/, '')
   return LEGAL_DOCS.map((d) => ({ title: d.title, href: base + d.file }))
 }

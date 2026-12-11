@@ -40,6 +40,7 @@ describe('finishBuild', () => {
         url('https://appcraftdigital.co.in/applock-ultra/', 'monthly', '0.9') +
         url('https://appcraftdigital.co.in/encrypted-gallery/', 'monthly', '0.8') +
         url('https://appcraftdigital.co.in/internet-velocity/', 'monthly', '0.8') +
+        url('https://appcraftdigital.co.in/sheetfox/', 'monthly', '0.8') +
         '</urlset>\n',
     )
   })

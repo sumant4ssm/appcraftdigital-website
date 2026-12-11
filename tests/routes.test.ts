@@ -5,7 +5,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import App from '../src/App.vue'
-import { apps } from '../src/data/apps'
+import { appById, apps } from '../src/data/apps'
 import { legalLinks } from '../src/data/legal'
 import { routes } from '../src/routes'
 
@@ -88,5 +88,9 @@ describe('legalLinks', () => {
       { title: 'Terms of service', href: 'https://sumant4ssm.github.io/applock-ultra-legal/terms.html' },
       { title: 'Support', href: 'https://sumant4ssm.github.io/applock-ultra-legal/support.html' },
     ])
+  })
+
+  it("gives Sheetfox only its privacy policy, on this site", () => {
+    expect(legalLinks(appById('sheetfox')!)).toEqual([{ title: 'Privacy policy', href: '/sheetfox/privacy-policy' }])
   })
 })

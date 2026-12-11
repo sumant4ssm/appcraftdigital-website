@@ -8,31 +8,42 @@ import type { AppEntry } from '../src/data/types'
 import HomePage from '../src/pages/HomePage.vue'
 import { mountPage, stubTouchScreen } from './helpers'
 
-const fourth: AppEntry = {
+const fifth: AppEntry = {
   ...apps[0],
-  id: 'fourth-app',
-  name: 'Fourth App',
-  playUrl: 'https://play.google.com/store/apps/details?id=example.fourth',
-  policyUrl: 'https://sumant4ssm.github.io/fourth-app-legal/privacy-policy.html',
+  id: 'fifth-app',
+  name: 'Fifth App',
+  playUrl: 'https://play.google.com/store/apps/details?id=example.fifth',
+  policyUrl: 'https://sumant4ssm.github.io/fifth-app-legal/privacy-policy.html',
 }
 
 afterEach(() => vi.unstubAllGlobals())
 
 describe('HomePage', () => {
-  it('counts three apps and has one headline', () => {
+  it('counts the four apps and has one headline', () => {
     const page = mountPage(HomePage)
-    expect(page.text()).toContain('Three free Android apps')
-    expect(page.text()).toContain('Three apps. One promise.')
-    const h1 = page.findAll('h1')
-    expect(h1).toHaveLength(1)
-    expect(h1[0].text().trim()).toBe('Lock your apps.Encrypt your photos.Watch your data.')
-  })
-
-  it('counts a fourth app by itself', () => {
-    const page = mountPage(HomePage, { props: { list: [...apps, fourth] } })
     expect(page.text()).toContain('Four free Android apps')
     expect(page.text()).toContain('Four apps. One promise.')
-    expect(page.findAll('#lineup .chroma-card')).toHaveLength(4)
+    const h1 = page.findAll('h1')
+    expect(h1).toHaveLength(1)
+    expect(h1[0].text().trim()).toBe('Lock your apps.Encrypt your photos.Watch your data.Scan your documents.')
+  })
+
+  it('counts a fifth app by itself', () => {
+    const page = mountPage(HomePage, { props: { list: [...apps, fifth] } })
+    expect(page.text()).toContain('Five free Android apps')
+    expect(page.text()).toContain('Five apps. One promise.')
+    expect(page.findAll('#lineup .chroma-card')).toHaveLength(5)
+  })
+
+  // Four cards sit two by two; three or five keep rows of three.
+  it.each([
+    [3, 3],
+    [4, 2],
+    [5, 3],
+  ])('lays %i app cards out in %i columns', (count, columns) => {
+    const list = [...apps, fifth].slice(0, count)
+    const page = mountPage(HomePage, { props: { list } })
+    expect(page.findComponent(ChromaGrid).props('columns')).toBe(columns)
   })
 
   it.each(apps.map((a) => [a.id, a] as const))('the %s card links to Google Play and its page', (id, app) => {
@@ -45,10 +56,27 @@ describe('HomePage', () => {
   })
 
   it('has one folder and one plain policy link per app', () => {
-    const page = mountPage(HomePage, { props: { list: [...apps, fourth] } })
+    const page = mountPage(HomePage, { props: { list: [...apps, fifth] } })
     const section = page.find('#policies')
-    expect(section.findAll('.folder-root')).toHaveLength(4)
-    for (const app of [...apps, fourth]) expect(section.find(`a[href="${app.policyUrl}"]`).exists()).toBe(true)
+    expect(section.findAll('.folder-root')).toHaveLength(5)
+    for (const app of [...apps, fifth]) expect(section.find(`a[href="${app.policyUrl}"]`).exists()).toBe(true)
+  })
+
+  it.each([
+    [3, '3'],
+    [4, '2'],
+  ])('lays %i folders out in at most %s columns', (count, cols) => {
+    const page = mountPage(HomePage, { props: { list: [...apps, fifth].slice(0, count) } })
+    expect(page.find('#policies .folders').attributes('style')).toContain(`--cols: ${cols}`)
+  })
+
+  // Sheetfox has only its privacy policy; the other apps have three documents.
+  it("puts each app's own documents in its folder", () => {
+    const page = mountPage(HomePage)
+    const papers = page.findAllComponents(Folder).map((f) => (f.props('items') as { title: string }[]).map((i) => i.title))
+    expect(papers).toEqual(
+      apps.map((a) => (a.id === 'sheetfox' ? ['Privacy policy'] : ['Privacy policy', 'Terms of service', 'Support'])),
+    )
   })
 
   it("keeps master's section ids", () => {
@@ -87,7 +115,7 @@ describe('heroShots', () => {
   })
 
   it('fans five out from the middle', () => {
-    expect(names(5)).toEqual(['al-lock.webp', 'eg-gallery.webp', 'al-home.webp', 'iv-home.webp', 'eg-home.webp'])
+    expect(names(5)).toEqual(['sf-documents.webp', 'eg-gallery.webp', 'al-home.webp', 'iv-home.webp', 'al-lock.webp'])
   })
 
   it('never asks for more screenshots than there are', () => {

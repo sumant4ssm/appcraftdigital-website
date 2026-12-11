@@ -50,6 +50,9 @@ export interface AppEntry {
   related: string
   screenshots: { src: string; alt: string }[]
   policyUrl: string
+  /** The app's documents when they aren't the usual three next to its policy
+   *  (Sheetfox has only a privacy policy, on this site). */
+  documents?: { title: string; href: string }[]
   sitemap: { priority: string; changefreq: string }
   content: AppContent
 }

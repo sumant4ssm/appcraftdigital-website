@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import { useHoverNone } from '../../composables/useHoverNone'
 import { home } from '../../data/home'
-import { LEGAL_DOCS, legalLinks } from '../../data/legal'
+import { gridColumns } from '../../data/grid'
+import { legalLinks } from '../../data/legal'
 import type { AppEntry } from '../../data/types'
 import Folder from '../vue-bits/Folder.vue'
 
 const props = defineProps<{ list: AppEntry[] }>()
 const hoverNone = useHoverNone()
 
-// The papers in each folder are the app's three documents, as linked from
-// its page footer on the old site; tapping one opens it.
-const papers = LEGAL_DOCS.map((d) => ({ title: d.title }))
+// The papers in each folder are the app's documents (three for most apps, as
+// linked from its page footer on the old site); tapping one opens it.
+const papers = (app: AppEntry) => legalLinks(app).map((d) => ({ title: d.title }))
 function openDoc(app: AppEntry, index: number) {
   window.location.href = legalLinks(app)[index].href
 }
@@ -23,12 +24,12 @@ function openDoc(app: AppEntry, index: number) {
         <h2 id="policies-heading">{{ home.policiesHeading }}</h2>
         <p class="ink-2">{{ home.policiesText }}</p>
       </div>
-      <ul class="folders">
+      <ul class="folders" :style="{ '--cols': gridColumns(props.list.length) }">
         <li v-for="app in props.list" :key="app.id">
           <Folder
             :label="app.name"
             :color="app.accent"
-            :items="papers"
+            :items="papers(app)"
             :open-on="hoverNone ? 'click' : 'hover'"
             :on-item-click="(_item: unknown, index: number) => openDoc(app, index)"
             :draggable="false"
@@ -82,7 +83,8 @@ function openDoc(app: AppEntry, index: number) {
 
 .folders {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  /* As many as fit, but at most --cols (four apps: two by two). */
+  grid-template-columns: repeat(auto-fit, minmax(max(170px, (100% - (var(--cols) - 1) * 16px) / var(--cols)), 1fr));
   gap: 16px;
   margin: 0;
   padding: 48px 0 0;

@@ -54,9 +54,18 @@ apps list, with today's date).
    - its share image (1200×630) in `public/assets/og/<id>.png`;
    - a legal redirect folder `public/<id>-legal/`, only if old links to one
      exist (see `public/applock-ultra-legal/`).
-4. The app's page, its card, its document links, the sitemap and the
-   counts ("Four free Android apps") follow from the list. `tests/home.test.ts`
-   checks today's count ("Three free Android apps"): change it there.
+4. The app's page, its card, its folder, its document links, the sitemap, the
+   grids (`src/data/grid.ts`: rows of three, four apps two by two) and the
+   counts ("Four free Android apps") follow from the list. An app whose
+   documents aren't the usual three next to its policy lists them in
+   `documents` (Sheetfox: only its privacy policy, on this site).
+   Words that name the apps are written by hand: the headline and the apps
+   intro in `src/data/home.ts`, the principles if they stop being true for
+   every app, and the home description and share texts in
+   `src/content/home-head.json`. `scripts/check-site.mjs` compares the
+   home head with the old site, except what `CHANGED_HEAD` names.
+   `tests/home.test.ts` checks today's count ("Four free Android apps"):
+   change it there.
 5. Show the owner every new word before it is published.
 6. `npm test`, `npm run build`, `npm run preview`, and look at the pages.
 

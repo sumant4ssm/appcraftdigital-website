@@ -113,6 +113,14 @@ function headOf(doc) {
   }
 }
 
+// Head values changed on purpose since the old site, each with its reason; the
+// rest is compared exactly.
+const CHANGED_HEAD = {
+  // Sheetfox added as the fourth app (2026-12-11): the home page's description
+  // and share texts name the apps.
+  'index.html': ['description', 'social'],
+}
+
 async function checkHead() {
   const failures = []
   for (const page of PAGES) {
@@ -121,6 +129,7 @@ async function checkHead() {
     const want = headOf(parse(oldSiteFile(page.old).toString('utf8')))
     const got = headOf(parse(html))
     for (const key of Object.keys(want)) {
+      if (CHANGED_HEAD[page.file]?.includes(key)) continue
       if (want[key] !== got[key]) failures.push(`head: ${page.file} ${key} is ${got[key]}, the old site has ${want[key]}`)
     }
   }
@@ -206,7 +215,7 @@ async function checkNotFound() {
   return html.includes(`<script>${redirect.text}</script>`) ? [] : ["404: 404.html lacks the old site's /my-professional-portfolio/ redirect"]
 }
 
-// ---- sitemap: the same addresses, in the same order ------------------------
+// ---- sitemap: the old addresses, in the same order -----------------------
 
 const locs = (xml) => [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])
 
@@ -215,7 +224,9 @@ async function checkSitemap() {
   if (!xml) return ['sitemap: sitemap.xml is missing']
   const want = locs(oldSiteFile('sitemap.xml').toString('utf8'))
   const got = locs(xml)
-  return JSON.stringify(got) === JSON.stringify(want) ? [] : [`sitemap: <loc>s are ${got.join(' ')}, the old site has ${want.join(' ')}`]
+  // Every old address, in the old order; addresses of apps added since may follow.
+  const kept = got.filter((loc) => want.includes(loc))
+  return JSON.stringify(kept) === JSON.stringify(want) ? [] : [`sitemap: <loc>s are ${got.join(' ')}, the old site has ${want.join(' ')}`]
 }
 
 // ---- no outside calls: pages load nothing from other servers ---------------

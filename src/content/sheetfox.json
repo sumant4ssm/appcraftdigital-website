@@ -1,0 +1,160 @@
+{
+  "head": {
+    "title": "Sheetfox — PDF & Doc Scanner for Android",
+    "description": "Sheetfox scans documents, books and ID cards to clean PDFs on your Android phone. Sign, mark up and copy text. Your documents stay on your phone.",
+    "canonical": "https://appcraftdigital.co.in/sheetfox/",
+    "meta": [
+      { "name": "keywords", "content": "pdf scanner, document scanner, scan to pdf, book scanner, id card scanner, text from image, sign pdf, searchable pdf" },
+      { "property": "og:type", "content": "website" },
+      { "property": "og:site_name", "content": "AppCraft Digital" },
+      { "property": "og:title", "content": "Sheetfox — PDF & Doc Scanner for Android" },
+      { "property": "og:description", "content": "Scan documents, books and ID cards to clean PDFs. Sign, mark up, copy text." },
+      { "property": "og:url", "content": "https://appcraftdigital.co.in/sheetfox/" },
+      { "property": "og:image", "content": "https://appcraftdigital.co.in/assets/og/sheetfox.png" },
+      { "property": "og:image:alt", "content": "Sheetfox: scan, sign and share documents" },
+      { "property": "og:image:width", "content": "1200" },
+      { "property": "og:image:height", "content": "630" },
+      { "property": "og:locale", "content": "en_US" },
+      { "name": "twitter:card", "content": "summary_large_image" },
+      { "name": "twitter:title", "content": "Sheetfox — PDF & Doc Scanner" },
+      { "name": "twitter:description", "content": "Scan documents, books and ID cards to clean PDFs. Sign, mark up, copy text." },
+      { "name": "twitter:image", "content": "https://appcraftdigital.co.in/assets/og/sheetfox.png" },
+      { "name": "twitter:image:alt", "content": "Sheetfox: scan, sign and share documents" }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Sheetfox",
+        "operatingSystem": "Android 7.0 or later",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Document scanner for Android. Scans documents, books and ID cards to sharp, flat, clean pages, saves them as PDFs or pictures, reads their text on the phone, and lets you sign and mark them up. Documents stay on the phone.",
+        "url": "https://appcraftdigital.co.in/sheetfox/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.sheetfox.app",
+        "image": "https://appcraftdigital.co.in/assets/icons/sheetfox.png",
+        "author": { "@type": "Organization", "name": "AppCraft Digital", "url": "https://appcraftdigital.co.in/" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Scan documents, one page or many in a row",
+          "Scan books two pages at a time, split and flattened",
+          "ID cards front and back on one A4 page",
+          "QR codes and barcodes",
+          "Filters: colour, grey, black and white, no shadows",
+          "Share or save as PDF or pictures",
+          "Searchable PDFs and Word files (Pro)",
+          "Read and copy the text of a page",
+          "Signatures and mark-up",
+          "Folders, tags, favourites and a Private folder (Pro)"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://appcraftdigital.co.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Sheetfox", "item": "https://appcraftdigital.co.in/sheetfox/" }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Sheetfox free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Scanning, filters, PDFs, text reading and mark-up are free, with a few free tries of signatures, ID cards on one page, book pages and clean-ups. The optional yearly Pro subscription makes those unlimited and adds folders inside folders, PDF passwords, watermarks and page numbers, merging, long images, collages, Word files, searchable PDFs, the Private folder, and no \"Scanned with Sheetfox\" line on what you share. You manage or cancel it in Google Play." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my documents uploaded?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Scanning, filters, clean-up and text reading run on your phone, and your documents stay there. A document leaves your phone only when you share, save, email or print it, to the place you choose." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Sheetfox work offline?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The first time your phone is online, Sheetfox finishes setting up with our server; after that everything works offline, and being offline never undoes the setup." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I scan a book?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Scan an open book two pages at a time: Sheetfox splits them into separate pages and flattens the curved ones. You get a few free tries, and Pro makes it unlimited." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make a searchable PDF or a Word file?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, with Pro. Sheetfox reads the text of each page on your phone and puts it into the PDF, so it can be searched and copied, or into a Word file you can edit." }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "status": "On Google Play",
+    "nameHtml": "Sheet<em>fox</em>",
+    "tagline": "Turn your phone into a document scanner. Point the camera at a page and Sheetfox finds its edges, takes the picture when it is steady, and gives you a sharp, flat, clean page.",
+    "facts": [
+      { "term": "Price", "value": "Free, optional Pro" },
+      { "term": "Requires", "value": "Android 7.0 or later" },
+      { "term": "Saves as", "value": "PDF, pictures, Word (Pro)" },
+      { "term": "Account", "value": "Not needed" }
+    ]
+  },
+  "features": {
+    "heading": "Everything Sheetfox can do",
+    "introHtml": "Pick a feature to see what it does. Most of it is free; features marked Pro need the yearly Pro subscription, and some of them come with a few free tries.",
+    "groups": [
+      { "id": "scan", "name": "Scanning" },
+      { "id": "clean", "name": "Clean pages" },
+      { "id": "files", "name": "PDFs and files" },
+      { "id": "text", "name": "Text" },
+      { "id": "sign", "name": "Sign and mark up" },
+      { "id": "tidy", "name": "Keep them tidy" }
+    ],
+    "items": [
+      { "id": "scan-documents", "group": "scan", "name": "Documents, one page or many", "summary": "Edges found, picture taken when the page is steady.", "tags": [], "detailsHtml": "<p>Point the camera at a page and Sheetfox finds its edges, takes the picture when it is steady, and gives you a sharp, flat page. Keep going to scan many pages in a row: documents, receipts, letters and notes.</p>" },
+      { "id": "scan-books", "group": "scan", "name": "Books", "summary": "Two pages at once, split apart, curves flattened.", "tags": ["Pro"], "detailsHtml": "<p>Scan an open book two pages at a time. Sheetfox splits them into separate pages and flattens the curved ones.</p><dl class=\"specs\"><div><dt>Free</dt><dd>A few free tries</dd></div><div><dt>Pro</dt><dd>Unlimited</dd></div></dl>" },
+      { "id": "id-cards", "group": "scan", "name": "ID cards on one page", "summary": "Front and back together, at their real size.", "tags": ["Pro"], "detailsHtml": "<p>Scan the front and the back of a card, and Sheetfox puts both on one A4 page at the card's real size.</p><dl class=\"specs\"><div><dt>Free</dt><dd>A few free tries</dd></div><div><dt>Pro</dt><dd>Unlimited</dd></div></dl>" },
+      { "id": "qr-codes", "group": "scan", "name": "QR codes and barcodes", "summary": "Read them with the camera.", "tags": [], "detailsHtml": "<p>Point the camera at a QR code or a barcode to read it.</p>" },
+      { "id": "import", "group": "scan", "name": "Pictures and PDFs from your phone", "summary": "Bring in pages you already have.", "tags": [], "detailsHtml": "<p>Bring in pictures and PDFs from your phone and keep them with your scans.</p>" },
+      { "id": "filters", "group": "clean", "name": "Filters for every page", "summary": "Colour, grey, black and white, no shadows.", "tags": [], "detailsHtml": "<p>Pick the look that suits the page: colour, grey, black and white, or no shadows.</p>" },
+      { "id": "clean-up", "group": "clean", "name": "Fingers and shadows taken out", "summary": "A clean page without what got in the way.", "tags": ["Pro"], "detailsHtml": "<p>Sheetfox takes fingers holding the page and shadows falling across it out of the picture.</p><dl class=\"specs\"><div><dt>Free</dt><dd>A few free tries</dd></div><div><dt>Pro</dt><dd>Unlimited</dd></div></dl>" },
+      { "id": "upright", "group": "clean", "name": "The right way up", "summary": "Pages turned by their text.", "tags": [], "detailsHtml": "<p>Pages are turned the right way up by the direction of their text.</p>" },
+      { "id": "pdf-pictures", "group": "files", "name": "PDF or pictures", "summary": "Share or save, with page size and direction.", "tags": [], "detailsHtml": "<p>Share or save a document as a PDF or as pictures, and choose its page size and direction.</p>" },
+      { "id": "searchable-word", "group": "files", "name": "Searchable PDFs and Word files", "summary": "Text you can search, copy and edit.", "tags": ["Pro"], "detailsHtml": "<p>Make PDFs whose text can be searched and copied, or Word files you can edit. The text is read on your phone.</p>" },
+      { "id": "smaller-files", "group": "files", "name": "Smaller files", "summary": "For email and upload forms.", "tags": [], "detailsHtml": "<p>Make files smaller, so they fit email attachments and upload forms.</p>" },
+      { "id": "print", "group": "files", "name": "Print", "summary": "Straight from the app.", "tags": [], "detailsHtml": "<p>Print a document straight from Sheetfox.</p>" },
+      { "id": "pdf-tools", "group": "files", "name": "PDF passwords, merging and more", "summary": "Passwords, watermarks, page numbers, long images, collages.", "tags": ["Pro"], "detailsHtml": "<p>Protect a PDF with a password, add watermarks and page numbers, merge documents, and make long images and collages.</p>" },
+      { "id": "read-text", "group": "text", "name": "Text from any page", "summary": "Read it, copy it, correct it, share it.", "tags": [], "detailsHtml": "<p>Sheetfox reads the text of a page on your phone. Copy it, correct it or share it.</p>" },
+      { "id": "search", "group": "text", "name": "Search your documents", "summary": "By name and note; inside their text with Pro.", "tags": [], "detailsHtml": "<p>Search your documents by their names and notes. With Pro, search inside their text too.</p>" },
+      { "id": "signature", "group": "sign", "name": "Your signature", "summary": "Drawn once and kept, on any page.", "tags": ["Pro"], "detailsHtml": "<p>Draw your signature once and put it on any page.</p><dl class=\"specs\"><div><dt>Free</dt><dd>A few free tries</dd></div><div><dt>Pro</dt><dd>Unlimited</dd></div></dl>" },
+      { "id": "mark-up", "group": "sign", "name": "Mark up", "summary": "Highlight, write, black out and add text.", "tags": [], "detailsHtml": "<p>Highlight, write on the page, black out what others shouldn't see, and add text. Watermarks come with Pro.</p>" },
+      { "id": "organise", "group": "tidy", "name": "Folders, tags and favourites", "summary": "Keep documents where you'll find them.", "tags": [], "detailsHtml": "<p>Sort documents into folders, tag them and mark favourites. With Pro, folders can hold other folders.</p>" },
+      { "id": "private-folder", "group": "tidy", "name": "Private folder", "summary": "Locked with a PIN or your fingerprint.", "tags": ["Pro"], "detailsHtml": "<p>Keep documents in a Private folder that opens with a PIN or your fingerprint. It is encrypted on your phone with your PIN, which we never see.</p>" },
+      { "id": "undo-backup", "group": "tidy", "name": "Undo, recently deleted, backup", "summary": "Every change can be undone.", "tags": [], "detailsHtml": "<p>Every change can be undone, and deleted documents wait in Recently deleted. Back up and restore your documents with a file saved on your phone.</p>" }
+    ]
+  },
+  "privacy": {
+    "heading": "Privacy and permissions",
+    "introHtml": "What Sheetfox keeps on your phone, what it sends and why, and the permissions it asks for. The <a href=\"/sheetfox/privacy-policy\">privacy policy</a> has the full detail.",
+    "rows": [
+      { "term": "Kept on your phone", "html": "Everything you scan or import, with its pages, text, names, notes, tags, folders and signatures. Scanning, filters, clean-up and text reading run on the phone, and none of it is sent to us. A document leaves your phone only when you share, save, email or print it." },
+      { "term": "Private folder", "html": "Encrypted on your phone with your PIN. We never see the PIN." },
+      { "term": "Setup check", "html": "The first time Sheetfox is online it finishes setting up with our server, sending a Google Play Integrity token (Google's check that this is a genuine copy on a genuine phone) and a key made on your phone. The check is repeated about every three weeks and after updates, only while you're online. Being offline never undoes the setup." },
+      { "term": "Sheetfox Pro", "html": "Google Play handles the payment; we never see your card. To check the subscription, Sheetfox sends its Google Play purchase token to our server." },
+      { "term": "Crash reports and statistics", "html": "Firebase Crashlytics and Google Analytics for Firebase help us fix crashes and see how the app is used. They never include your documents, their names or their text, and Sheetfox doesn't use your advertising ID." },
+      { "term": "Text reading", "html": "Google's ML Kit reads text on your phone. It sends Google diagnostics about the device and how the feature performed, not the text or the pages." },
+      { "term": "No ads, no account", "html": "There are no ads in Sheetfox, and nothing to sign up for." },
+      { "term": "Permissions", "html": "The camera, to scan, and your fingerprint, for the Private folder. On Android 9 and older, storage, to save files where you choose." }
+    ]
+  },
+  "faq": {
+    "heading": "Questions",
+    "items": [
+      { "q": "Is Sheetfox free?", "aHtml": "<p>Yes. Scanning, filters, PDFs, text reading and mark-up are free, with a few free tries of signatures, ID cards on one page, book pages and clean-ups. The optional yearly Pro subscription makes those unlimited and adds folders inside folders, PDF passwords, watermarks and page numbers, merging, long images, collages, Word files, searchable PDFs, the Private folder, and no \"Scanned with Sheetfox\" line on what you share. You manage or cancel it in Google Play.</p>" },
+      { "q": "Are my documents uploaded?", "aHtml": "<p>No. Scanning, filters, clean-up and text reading run on your phone, and your documents stay there. A document leaves your phone only when you share, save, email or print it, to the place you choose.</p>" },
+      { "q": "Does Sheetfox work offline?", "aHtml": "<p>Yes. The first time your phone is online, Sheetfox finishes setting up with our server; after that everything works offline, and being offline never undoes the setup.</p>" },
+      { "q": "Can I scan a book?", "aHtml": "<p>Yes. Scan an open book two pages at a time: Sheetfox splits them into separate pages and flattens the curved ones. You get a few free tries, and Pro makes it unlimited.</p>" },
+      { "q": "Can I make a searchable PDF or a Word file?", "aHtml": "<p>Yes, with Pro. Sheetfox reads the text of each page on your phone and puts it into the PDF, so it can be searched and copied, or into a Word file you can edit.</p>" }
+    ]
+  }
+}

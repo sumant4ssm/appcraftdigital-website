@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import ChromaGrid from '../vue-bits/ChromaGrid.vue'
 import { useHoverNone } from '../../composables/useHoverNone'
+import { gridColumns } from '../../data/grid'
 import { home } from '../../data/home'
 import type { AppEntry } from '../../data/types'
 
@@ -17,6 +18,7 @@ const items = computed(() =>
     accent: app.accent,
   })),
 )
+const columns = computed(() => gridColumns(props.list.length))
 </script>
 
 <template>
@@ -28,7 +30,7 @@ const items = computed(() =>
     <div id="lineup">
       <ChromaGrid
         :items="items"
-        :columns="3"
+        :columns="columns"
         :min-card-width="280"
         :gap="20"
         :card-radius="12"

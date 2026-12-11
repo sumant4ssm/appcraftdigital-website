@@ -5,6 +5,7 @@ import type { AppContent, AppEntry } from './types'
 import applockUltra from '../content/applock-ultra.json'
 import encryptedGallery from '../content/encrypted-gallery.json'
 import internetVelocity from '../content/internet-velocity.json'
+import sheetfox from '../content/sheetfox.json'
 
 const policy = (id: string) => `https://sumant4ssm.github.io/${id}-legal/privacy-policy.html`
 
@@ -74,6 +75,32 @@ export const apps: AppEntry[] = [
     policyUrl: policy('internet-velocity'),
     sitemap: { priority: '0.8', changefreq: 'monthly' },
     content: internetVelocity satisfies AppContent,
+  },
+  {
+    id: 'sheetfox',
+    name: 'Sheetfox',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.sheetfox.app',
+    icon: '/assets/icons/sheetfox.png',
+    // The navy of its icon: an orange dark enough to read as text sits right
+    // next to Internet Velocity's.
+    accent: '#24345c',
+    tint: '#e6ebf5',
+    kind: 'Document scanner · Free · Pro',
+    summary:
+      'Scan documents, books and ID cards to sharp, flat, clean pages. Share them as PDFs, read and copy their text, and sign and mark them up, all on your phone.',
+    chips: ['Books and ID cards', 'Text from any page', 'Sign and mark up', 'Private folder'],
+    related: 'Scan documents, books and ID cards to clean PDFs',
+    screenshots: [
+      {
+        src: '/assets/screens/sf-documents.webp',
+        alt: "Sheetfox's Documents screen: recent scans and the ID card, Book, Text, QR and Import tools",
+      },
+      { src: '/assets/screens/sf-scan.webp', alt: 'A scanned electricity bill in Sheetfox, with its colour filters' },
+    ],
+    policyUrl: '/sheetfox/privacy-policy',
+    documents: [{ title: 'Privacy policy', href: '/sheetfox/privacy-policy' }],
+    sitemap: { priority: '0.8', changefreq: 'monthly' },
+    content: sheetfox satisfies AppContent,
   },
 ]
 
