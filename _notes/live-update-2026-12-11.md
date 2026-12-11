@@ -61,3 +61,7 @@ Merge `content/live-text-sheetfox` into `master` and push; GitHub Pages publishe
   - AppLock Ultra: the "Analytics and crash reports" row is gone.
   - Encrypted Gallery: "Data collected" keeps only the ads SDK and Remote Config lines (as before this update, minus the untrue "We run no analytics or crash reporting of our own"); "Security checks": "Each time the vault opens, the app checks that the phone isn't rooted and the app hasn't been changed. Every few weeks it also asks Google Play to confirm both are genuine."; "Problem reports" ends at "...PIN or recovery code."; Permissions: "The app goes online for things like ads, purchases, and update and security checks, never to upload your vault."
   - Sheetfox: "Crash reports and statistics" row gone; "Setup check": "The first time Sheetfox is online it asks Google Play to confirm it's a genuine copy, and checks again every few weeks. Being offline never undoes it."; "Sheetfox Pro": "Google Play handles the payment; we never see your card."; "Text reading": "Google's ML Kit reads text on your phone. Your text and pages stay there."
+
+## Approved
+
+Owner, 2026-12-11: "Approve as written" (both rounds, as on the local review at the time of commit efd7f3d). Merged into `master` the same day.
