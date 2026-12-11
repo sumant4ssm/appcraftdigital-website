@@ -477,7 +477,7 @@
       },
       {
         "term": "Ads",
-        "html": "The free version shows ads, including on the lock screen, from Google AdMob and its partners Liftoff and InMobi, with a consent form where required. Ad networks may use your approximate location. Premium removes all ads."
+        "html": "The free version shows ads, including on the lock screen, from Google AdMob and its partners Liftoff and InMobi, with a consent form where required. Ad networks may use your approximate location, and if you allow location for Wi-Fi profiles, partner networks such as InMobi may receive your precise location. Premium removes all ads."
       },
       {
         "term": "Analytics and crash reports",

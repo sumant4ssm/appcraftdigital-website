@@ -104,3 +104,23 @@ now plain lines of text instead of pill badges.
 The new words in section 1, the label changes in section 2, and the removals
 in section 3. Approved wording goes live with the merge (README.md, "Going
 live").
+
+## Approved 2026-12-11 (owner: "Approve as written")
+
+Sheetfox as the fourth app and two privacy corrections, every word as shown on
+https://claude.ai/artifact/7qqqmdNg8hXYdZzwxEKj6f (the page is in
+`docs/design/2026-12-11-sheetfox-mock/`, made from the site's own data):
+
+- Sheetfox's page (`src/content/sheetfox.json`), card, links and screenshot
+  descriptions (`src/data/apps.ts`), from its approved Play listing and its
+  published privacy policy.
+- The home page: the headline's fourth line "Scan your documents.", the apps
+  intro, principles 1 and 3, and the home description and share text
+  (`src/data/home.ts`, `src/content/home-head.json`).
+- Encrypted Gallery's privacy section: "Data collected" rewritten (Google
+  Analytics for Firebase and Firebase Crashlytics), a new "Security checks"
+  row (Google Play Integrity), and the end of "Permissions".
+- AppLock Ultra's "Ads" row: precise location for partner networks when
+  location is allowed for Wi-Fi profiles.
+
+The rest of this list (sections 1-3) still waits for approval.

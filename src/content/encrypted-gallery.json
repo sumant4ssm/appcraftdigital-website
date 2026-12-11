@@ -593,7 +593,11 @@
       },
       {
         "term": "Data collected",
-        "html": "We run no analytics or crash reporting of our own. In the free version, Google's ads SDK collects device and advertising IDs, app interactions, diagnostics and approximate location, for ads, analytics and fraud prevention. Firebase Remote Config, used only to tell the app when an update is required, uses an installation ID."
+        "html": "Google Analytics for Firebase and Firebase Crashlytics show us which features are used and help us fix crashes. They record what happens in the app as fixed labels, never your files, file names, PIN or recovery code, and aren't linked to your name or Google account. In the free version, Google's ads SDK collects device and advertising IDs, app interactions, diagnostics and approximate location, for ads, analytics and fraud prevention. Firebase Remote Config, used to tell the app when an update is required, uses an installation ID."
+      },
+      {
+        "term": "Security checks",
+        "html": "Each time the vault opens, the app looks for signs that the phone is rooted, that a tool is changing how apps run, or that the app has been changed. Every few weeks and after updates it also asks Google Play to confirm that the app and the phone are genuine (Google Play Integrity); our checking service reads Google's answer and keeps only a short log of the result, without your name or account."
       },
       {
         "term": "Problem reports",
@@ -601,7 +605,7 @@
       },
       {
         "term": "Permissions",
-        "html": "Camera for the private camera and intruder selfies, microphone for the recorder, media or All files access to import items and remove the originals, and notifications to show backup and restore progress. Internet is used only for ads, purchases and the update check. Biometrics are optional."
+        "html": "Camera for the private camera and intruder selfies, microphone for the recorder, media or All files access to import items and remove the originals, and notifications to show backup and restore progress. Internet is used for ads, purchases, the update check, the Google Play Integrity check, usage statistics and crash reports, and showing our other apps. Biometrics are optional."
       },
       {
         "term": "Purchases",

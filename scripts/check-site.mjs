@@ -182,6 +182,17 @@ function textPieces(el) {
 // words are board C's, so it is not compared.)
 const APP_REGIONS = ['.crumbs', '.app-hero', '#features', '#privacy', '#faq']
 
+// Old lines reworded on purpose, by page and how the old line starts; every
+// other word is still compared. Owner-approved 2026-12-11 ("Approve as
+// written"): the privacy sections brought in line with the published policies.
+const REWORDED = {
+  'encrypted-gallery/index.html': [
+    'We run no analytics or crash reporting of our own.', // 0.2.4 added Analytics and Crashlytics
+    'Camera for the private camera and intruder selfies,', // internet use now includes Play Integrity
+  ],
+  'applock-ultra/index.html': ['The free version shows ads, including on the lock screen,'], // precise location with permission
+}
+
 async function checkText() {
   const failures = []
   for (const page of PAGES.filter((p) => p.app || p.file === '404.html')) {
@@ -197,6 +208,7 @@ async function checkText() {
       }
       const have = squash(region.text)
       for (const piece of textPieces(old.querySelector(selector))) {
+        if (REWORDED[page.file]?.some((start) => piece.startsWith(start))) continue
         if (!have.includes(piece)) failures.push(`text: ${page.file} ${selector} lacks "${piece.slice(0, 80)}"`)
       }
     }
