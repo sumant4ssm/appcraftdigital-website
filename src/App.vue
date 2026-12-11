@@ -7,9 +7,9 @@ import SkipLink from './components/site/SkipLink.vue'
 import { apps } from './data/apps'
 
 const route = useRoute()
-const current = computed(() => apps.find((a) => route.path.startsWith(`/${a.id}/`)))
+const current = computed(() => apps.find((a) => a.id === route.meta.app))
 // Home on the home page, Apps on an app page, nothing on the 404 page.
-const active = computed(() => (current.value ? 'apps' : route.path === '/' ? 'home' : undefined))
+const active = computed(() => (current.value ? 'apps' : route.meta.home ? 'home' : undefined))
 </script>
 
 <template>

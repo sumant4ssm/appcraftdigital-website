@@ -48,9 +48,12 @@ describe('the app entry', () => {
 const CASES: [string, string][] = [
   ['/', '/'],
   ['/', '/#apps'],
+  ['/', '/index.html'],
   ...apps.map((a) => [`/${a.id}/`, `/${a.id}/`] as [string, string]),
+  ...apps.map((a) => [`/${a.id}/`, `/${a.id}/index.html`] as [string, string]),
   ['/404', '/404'],
   ['/404', '/no/such/page/'],
+  ['/404', `/${apps[0].id}/no-such-page`],
 ]
 const SCREENS: [string, () => void][] = [
   ['a mouse screen', () => stubMedia([])],

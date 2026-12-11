@@ -24,3 +24,42 @@ that affects real visitors in real use; theoretical points become known limits.
 | 10 | P3 the "no outside calls" check allows Play Store hosts for loaded resources too, not just links | Code: one allow-list for `href` and `src` | Nobody today (no such resource); it guards the site's no-cookies, no-outside-calls promise | New | Fix: allow outside hosts for links only (cheap, protects that promise) |
 
 Recommended: fix 1-5 and 7-10; write 6 down as a known limit. The owner decides.
+
+## Done (owner: "As recommended")
+
+Points 1-5 and 7-10 fixed, each shown failing first:
+
+- **1, 8** `src/routes.ts`: `/index.html` and `/<id>/index.html` are aliases of
+  their pages (vite-ssg builds only the main paths, so no extra files), and
+  each page says which it is (`meta`), which `App.vue` reads instead of the
+  address's start. Tests: `tests/routes.test.ts`, `tests/hydration.test.ts`
+  (22 failed before). Chrome: `/index.html` and `/applock-ultra/index.html`
+  keep their page; `/applock-ultra/nonexistent` is a plain 404 page.
+- **2, 9** `SiteHeader.vue`: the phone menu is a `<details>` disclosure
+  (opens without the script; checked in Chrome with JavaScript off and on),
+  a dropdown under the header; Escape closes it and puts focus back on Menu; a
+  chosen link closes it; `id="site-menu"` kept (the old-site check caught its
+  loss). Test: `tests/shell.test.ts`.
+- **3** `Folder.vue`: Enter and Space open a folder in hover mode; a click
+  still doesn't. Test: `tests/folder-keyboard.test.ts`; a planted
+  `@click="toggle"` (the click event taken for a key) fails it.
+- **4** `BounceCards.vue`, `Folder.vue`: with reduced motion everything jumps
+  to its end pose. Chrome, reduced motion: fan 60 and folder 59 in-between
+  poses before, 0 and 0 after; without it both still glide.
+- **5** `.github/workflows/deploy.yml`: the old-site comparison runs on
+  `redesign/vue-bits-c` only (README updated).
+- **7** `BounceCards.vue`: the hit test uses the card's own size. Chrome at
+  390 px: pointing 40% of its height above the middle of a 132x293 px
+  screenshot did nothing before and spreads the fan now; far above it still
+  doesn't.
+- **10** `scripts/check-site.mjs`: links may go to Google Play and the
+  policies; what the browser loads by itself must come from this site. A
+  planted `<img src="https://play.google.com/...">` passed before and fails now.
+
+Known limit (point 6): with JavaScript off, the screenshot fans stay empty (the
+phones start at size 0 and grow in once the script runs). The space is kept and
+the screenshots' descriptions are in the page; fixing it means reworking the
+copied component's start-up for well under 1% of visitors.
+
+Checked after the fixes: `npm test` 164/164, build, `npm run check` all
+groups ok, no page wider than the screen at 17 widths x 5 pages.

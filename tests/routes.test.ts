@@ -50,11 +50,34 @@ describe('routes', () => {
 
   it.each([
     ['/', ['/']],
+    ['/index.html', ['/']],
     [`/${apps[0].id}/`, ['/#apps']],
+    [`/${apps[0].id}/index.html`, ['/#apps']],
     ['/404', []],
     ['/no-such-page/', []],
+    [`/${apps[0].id}/no-such-page`, []],
   ])('%s marks %j as the current menu link', async (path, hrefs) => {
     expect(currentLinks(await at(path))).toEqual(hrefs)
+  })
+
+  // GitHub Pages serves these files at their explicit names too; the spec keeps
+  // /index.html working (Codex review 1, point 1).
+  it('shows the home page at /index.html', async () => {
+    expect((await at('/index.html')).find('h1').text()).toBe((await at('/')).find('h1').text())
+  })
+
+  it.each(apps.map((a) => [a.id, a] as const))('shows /%s/index.html as that app', async (id, app) => {
+    const page = await at(`/${id}/index.html`)
+    expect(page.find('h1').element.innerHTML).toBe(app.content.hero.nameHtml)
+    expect(page.find('footer .foot-app h2').text()).toBe(app.name)
+  })
+
+  // A missing address under an app is the plain 404 page, like the built
+  // 404.html GitHub Pages serves there (Codex review 1, point 8).
+  it('shows a missing address under an app as the plain 404 page', async () => {
+    const page = await at(`/${apps[0].id}/no-such-page`)
+    expect(page.find('h1').text()).toBe("This page doesn't exist")
+    expect(page.find('footer .foot-app').exists()).toBe(false)
   })
 })
 

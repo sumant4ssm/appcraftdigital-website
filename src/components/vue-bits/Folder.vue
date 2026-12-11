@@ -16,7 +16,7 @@
       tabindex="0"
       :aria-expanded="isOpen"
       :aria-label="label ? `${label} folder` : 'Folder'"
-      @click="toggle"
+      @click="toggle()"
       @keydown="onStageKey"
     >
       <span ref="groundRef" class="folder-layer folder-ground" aria-hidden="true" />
@@ -1378,6 +1378,12 @@ const startEngine = (root: HTMLDivElement) => {
   };
 
   const integrate = (item: Spring, target: number, omega: number, zeta: number, dt: number) => {
+    // Local change: with reduced motion every spring jumps to its target.
+    if (reduce) {
+      item.value = target;
+      item.velocity = 0;
+      return false;
+    }
     const k = omega * omega;
     const d = 2 * zeta * omega;
     const steps = Math.max(1, Math.ceil(dt / STEP));
@@ -2215,9 +2221,11 @@ onBeforeUnmount(() => {
   disposeGlass = null;
 });
 
-const toggle = () => {
+// fromKey (local change): in hover mode a click does nothing, but Enter and
+// Space still open the folder, or keyboard users could never reach its papers.
+const toggle = (fromKey = false) => {
   if (engine?.blur()) return;
-  if (props.openOn === 'hover') return;
+  if (props.openOn === 'hover' && !fromKey) return;
   setOpen(!isOpen.value);
 };
 
@@ -2225,7 +2233,7 @@ const onStageKey = (event: KeyboardEvent) => {
   if (event.target !== event.currentTarget) return;
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
-    toggle();
+    toggle(true);
   }
 };
 

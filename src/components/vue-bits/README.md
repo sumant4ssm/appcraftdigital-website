@@ -43,6 +43,21 @@ changes below afterwards (and run `npm test`).
   the browser it took about 0.8 s of a phone's main thread. Other CSS colours
   still go through a canvas's `fillStyle`. Test: `tests/vue-bits-ssr.test.ts`
   ("Folder, in its own colour").
+- `Folder.vue`, keyboard: in `openOn: 'hover'` mode a click still does
+  nothing, but Enter and Space open the folder (`toggle(true)`; the template
+  calls `toggle()` so the click event isn't taken for a key). Upstream ignored
+  both, so keyboard users never reached the papers. Test:
+  `tests/folder-keyboard.test.ts`.
+- `Folder.vue`, reduced motion: the engine's `integrate` jumps every spring to
+  its target (upstream only took the bounce out, so the folders still glided
+  open).
+- `BounceCards.vue`, reduced motion: the whole pose jumps (upstream snapped
+  only the scale, so a hover still slid and turned the cards).
+- `BounceCards.vue`, hit test: uses each card's laid-out width and height
+  (`offsetWidth`/`offsetHeight`) instead of a `cardSize` square; this site's
+  cards are 9:20, so taps on the top or bottom of a screenshot were missed.
+  The motion and hit-test changes are checked in a real browser (Codex
+  review 1, `docs/checks/2026-12-11-codex-review-1.md`).
 - `GooeyNav.vue`: the effect starts once the browser is idle
   (`requestIdleCallback`, at most 1.5 s; `setTimeout` 200 ms where there is
   none), not in `onMounted` itself. Upstream built the WebGL surface and

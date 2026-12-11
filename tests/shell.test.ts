@@ -44,18 +44,37 @@ describe('SiteHeader', () => {
     expect(header.findAll('.gooey-nav__list:not([aria-hidden]) a').map((a) => a.attributes('href'))).toEqual(MENU)
   })
 
-  it('opens a plain list of the same links from the menu button', async () => {
+  // The phone menu is the browser's own disclosure (<details>), so the Menu
+  // button opens it before the script has loaded, or without it (Codex review 1,
+  // points 2 and 9).
+  it('opens a plain list of the same links from the Menu button, without the script', () => {
     const header = mount(SiteHeader, { props: { active: 'apps' } })
-    const button = header.find('button[aria-expanded]')
-    const list = header.find(`#${button.attributes('aria-controls')}`)
-    expect(button.attributes('aria-expanded')).toBe('false')
-    expect(list.attributes('hidden')).toBeDefined()
-    expect(list.findAll('a').map((a) => a.attributes('href'))).toEqual(MENU)
-    await button.trigger('click')
-    expect(button.attributes('aria-expanded')).toBe('true')
-    expect(list.attributes('hidden')).toBeUndefined()
-    await button.trigger('click')
-    expect(button.attributes('aria-expanded')).toBe('false')
+    const menu = header.find('details.menu-narrow')
+    expect(menu.exists()).toBe(true)
+    expect(menu.attributes('open')).toBeUndefined()
+    expect(menu.find('summary').text()).toBe('Menu')
+    expect(menu.findAll('nav a').map((a) => a.attributes('href'))).toEqual(MENU)
+  })
+
+  it('closes on Escape and puts focus back on the Menu button', async () => {
+    const header = mount(SiteHeader, { props: { active: 'apps' }, attachTo: document.body })
+    const menu = header.find('details.menu-narrow')
+    const details = menu.element as HTMLDetailsElement
+    details.open = true
+    const link = menu.find('nav a')
+    ;(link.element as HTMLElement).focus()
+    await link.trigger('keydown', { key: 'Escape' })
+    expect(details.open).toBe(false)
+    expect(document.activeElement).toBe(menu.find('summary').element)
+    header.unmount()
+  })
+
+  it('closes when a link is chosen', async () => {
+    const header = mount(SiteHeader, { props: { active: 'apps' } })
+    const details = header.find('details.menu-narrow').element as HTMLDetailsElement
+    details.open = true
+    await header.find('details.menu-narrow nav a').trigger('click')
+    expect(details.open).toBe(false)
   })
 })
 

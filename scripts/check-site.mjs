@@ -221,7 +221,19 @@ async function checkSitemap() {
 
 const ALLOWED_HOSTS = new Set([SITE_HOST, 'play.google.com', 'sumant4ssm.github.io'])
 
-/** True for a link or file address that stays on this site or an allowed one. */
+/** True for a file the browser loads by itself: this site only (or inline data). */
+function ownAddress(value) {
+  if (value.startsWith('#') || value.startsWith('data:')) return true
+  if (!/^[a-z][a-z0-9+.-]*:|^\/\//i.test(value)) return true // a path on this site
+  try {
+    const url = new URL(value, `https://${SITE_HOST}/`)
+    return url.protocol === 'https:' && url.hostname === SITE_HOST
+  } catch {
+    return false
+  }
+}
+
+/** True for a link a visitor follows: this site or an allowed one. */
 function allowedAddress(value) {
   if (value.startsWith('#') || value.startsWith('mailto:')) return true
   if (!/^[a-z][a-z0-9+.-]*:|^\/\//i.test(value)) return true // a path on this site
@@ -277,8 +289,13 @@ async function checkOutsideCalls() {
   const pages = ownPages()
   for (const page of pages) {
     const html = (await builtText(page)) ?? ''
-    for (const m of html.matchAll(/\s(?:src|href)="([^"]*)"/g)) {
-      if (!allowedAddress(m[1])) failures.push(`no outside calls: ${page} links ${m[1]}`)
+    // Links (<a href>) may lead to Google Play or the policies; anything the
+    // browser loads by itself (src, a <link>'s href) must come from this site.
+    for (const [, tag, value] of html.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*?\s(?:src|href)="([^"]*)"/gi)) {
+      const link = tag.toLowerCase() === 'a'
+      if (!(link ? allowedAddress(value) : ownAddress(value))) {
+        failures.push(`no outside calls: ${page} ${link ? 'links to' : 'loads'} ${value}`)
+      }
     }
   }
   for (const asset of await ownAssets(pages)) {

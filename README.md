@@ -64,8 +64,8 @@ apps list, with today's date).
 
 Every push runs `.github/workflows/deploy.yml` on GitHub: install, tests,
 build. On `master` it then publishes `dist/` to GitHub Pages. On any other
-branch it compares the built site with the old site instead and publishes
-nothing. Only `master` may publish (the `github-pages` environment's rule).
+branch it publishes nothing; on the redesign branch `redesign/vue-bits-c` it
+also compares the built site with the old site. Only `master` may publish (the `github-pages` environment's rule).
 
 ## Going live (once)
 
@@ -146,6 +146,7 @@ the merge. Two checks compare with it, to prove the move lost nothing:
   other servers.
 
 `npm run check` runs both. `npm test` leaves them out, and the workflow runs
-them on every branch except `master`: after going live, words changed on
-purpose differ from the old site, and that must not stop publishing. They
+them only on the redesign branch `redesign/vue-bits-c`: after going live, a
+branch that changes an app's words or adds an app differs from the old site
+on purpose, and that must not fail it. They
 need the whole git history (a shallow clone lacks the old site's commit).

@@ -40,10 +40,11 @@ jobs:
       - run: npm run build
 
       # The check compares the built site with the old site, to prove the move
-      # to Vue lost nothing. After going live, words changed on purpose would
-      # differ from the old site, so it doesn't run on master.
+      # to Vue lost nothing. It runs on the redesign branch only: after going
+      # live, a branch that changes an app's words or adds an app would differ
+      # from the old site on purpose.
       - name: Compare with the old site
-        if: github.ref != 'refs/heads/master'
+        if: github.ref == 'refs/heads/redesign/vue-bits-c'
         run: npm run check
 
       - uses: actions/upload-pages-artifact@v5

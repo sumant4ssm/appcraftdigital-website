@@ -14,7 +14,15 @@ const MENU = [
   { label: 'Contact', href: '/#contact' },
 ]
 const colors = apps.map((a) => a.accent)
-const open = ref(false)
+
+// Phones: the browser's own disclosure, so Menu works before the script loads.
+const menu = ref<HTMLDetailsElement | null>(null)
+const menuButton = ref<HTMLElement | null>(null)
+const closeMenu = (refocus: boolean) => {
+  if (!menu.value?.open) return
+  menu.value.open = false
+  if (refocus) menuButton.value?.focus()
+}
 </script>
 
 <template>
@@ -34,22 +42,16 @@ const open = ref(false)
     />
     <a class="pill pill-ink contact-pill" href="/#contact">Contact</a>
 
-    <button
-      class="menu-button pill pill-line"
-      type="button"
-      :aria-expanded="open ? 'true' : 'false'"
-      aria-controls="site-menu"
-      @click="open = !open"
-    >
-      Menu
-    </button>
-    <nav id="site-menu" class="menu-narrow" aria-label="Main" :hidden="!open" @keydown.esc="open = false">
-      <ul>
-        <li v-for="item in MENU" :key="item.href">
-          <a :href="item.href" @click="open = false">{{ item.label }}</a>
-        </li>
-      </ul>
-    </nav>
+    <details id="site-menu" ref="menu" class="menu-narrow" @keydown.esc="closeMenu(true)">
+      <summary ref="menuButton" class="menu-button pill pill-line">Menu</summary>
+      <nav aria-label="Main">
+        <ul>
+          <li v-for="item in MENU" :key="item.href">
+            <a :href="item.href" @click="closeMenu(false)">{{ item.label }}</a>
+          </li>
+        </ul>
+      </nav>
+    </details>
   </header>
 </template>
 
@@ -107,15 +109,29 @@ const open = ref(false)
     display: none;
   }
 
+  .menu-narrow {
+    display: block;
+  }
+
   .menu-button {
     display: inline-flex;
     min-height: 44px;
     padding: 0 20px;
+    list-style: none;
+    cursor: pointer;
   }
 
-  .menu-narrow:not([hidden]) {
-    display: block;
-    flex-basis: 100%;
+  .menu-button::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Opens as a dropdown under the header, so the Menu button stays put. */
+  .menu-narrow nav {
+    position: absolute;
+    top: calc(100% - 16px);
+    right: var(--gutter);
+    left: var(--gutter);
+    z-index: 20;
   }
 
   .menu-narrow ul {
@@ -125,6 +141,7 @@ const open = ref(false)
     border-radius: 12px;
     background: var(--card);
     border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
 
   .menu-narrow a {

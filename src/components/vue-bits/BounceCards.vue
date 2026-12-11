@@ -233,14 +233,16 @@ onMounted(() => {
           targetX = slot.x + Math.sign(i - hovered) * s.pushDistance;
         }
       }
-      for (let k = 0; k < substeps; k++) {
-        [card.x, card.vx] = step(card.x, card.vx, targetX, moveStiffness, moveDamping, h);
-        [card.y, card.vy] = step(card.y, card.vy, targetY, moveStiffness, moveDamping, h);
-        [card.rotate, card.vr] = step(card.rotate, card.vr, targetRotate, moveStiffness, moveDamping, h);
-        if (reduce) {
-          card.scale = targetScale;
-          card.vs = 0;
-        } else {
+      if (reduce) {
+        // Local change: with reduced motion the whole pose jumps (upstream
+        // snapped only the scale, so a hover still slid and turned the cards).
+        [card.x, card.y, card.rotate, card.scale] = [targetX, targetY, targetRotate, targetScale];
+        card.vx = card.vy = card.vr = card.vs = 0;
+      } else {
+        for (let k = 0; k < substeps; k++) {
+          [card.x, card.vx] = step(card.x, card.vx, targetX, moveStiffness, moveDamping, h);
+          [card.y, card.vy] = step(card.y, card.vy, targetY, moveStiffness, moveDamping, h);
+          [card.rotate, card.vr] = step(card.rotate, card.vr, targetRotate, moveStiffness, moveDamping, h);
           [card.scale, card.vs] = step(card.scale, card.vs, targetScale, popStiffness, popDamping, h);
         }
       }
@@ -292,8 +294,12 @@ onMounted(() => {
     });
     if (best < 0) return -1;
     const slot = s.slots[best];
-    const half = s.cardSize / 2;
-    if (Math.abs(py - slot.y) > half + 12 || distance > half + 12) return -1;
+    // Local change: the card's own laid-out size (pages may make cards taller
+    // than wide, like 9:20 screenshots); a square of cardSize missed most taps.
+    const el = cardRefs[best];
+    const halfW = (el?.offsetWidth || s.cardSize) / 2;
+    const halfH = (el?.offsetHeight || s.cardSize) / 2;
+    if (Math.abs(py - slot.y) > halfH + 12 || distance > halfW + 12) return -1;
     if (state.hovered >= 0 && state.hovered !== best) {
       const current = s.slots[state.hovered];
       if (current && Math.abs(px - current.x) - distance < 6) return state.hovered;
