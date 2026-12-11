@@ -13,7 +13,18 @@ sections.
 
 Status: **waiting for the owner's answer**. Nothing in the site has changed yet.
 
-Mock, side by side: https://claude.ai/artifact/B74HWk8nPrwqJA8tcoBPqP (files in
+**Owner's notes on the first mock (2026-12-11):** "I don't like the too much
+rounded design and yes it mostly looks AI thing but there are things we can
+keep like gradient and colorful text and Vue animation we had added". So the
+gradient headline, the coloured words and every Vue Bits animation (gooey menu,
+circling button light, grey-to-colour cards, screen fan, folders) STAY, and the
+table below about removing them no longer applies. Second mock: much less
+rounding (panels 16 px, cards 12, buttons and search 8, tags 6; app icons,
+phone screenshots and the gooey menu keep their shapes), headings 800 to 700,
+quiet badge and facts line, normal-case labels, fan moved up. The principle
+cards keep their colours.
+
+Mock, side by side (now version 2): https://claude.ai/artifact/B74HWk8nPrwqJA8tcoBPqP (files in
 [`2026-12-11-unslop-mock/`](2026-12-11-unslop-mock/index.html): the proposed
 styles in `mock.css` were laid over a copy of the built site and screenshotted
 at 1440 px and 390 px; word changes and motion are not in it).

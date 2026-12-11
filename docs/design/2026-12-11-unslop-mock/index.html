@@ -36,39 +36,38 @@ section+section{border-top:1px solid var(--line)}
 <header>
   <h1>AppCraft Digital site: the proposed design pass, side by side</h1>
   <p>Left: the new site as it is now on the branch (not live). Right: the same pages with the proposed changes. The real pages were used for both. The right side is the current site with the proposed styles laid on top, so the content, pictures and order are exactly the same.</p>
-  <p class="note">Not in the mock: word changes (full stops on one-phrase headings) and motion. On the right the moving headline, the circling button light and the gooey menu are switched off. Nothing has changed on the branch yet.</p>
+  <p class="note">Second version, after your notes: the gradient headline, the coloured words and every Vue Bits animation stay; much less rounding everywhere. Not in the mock: word changes (full stops on one-phrase headings). Nothing has changed on the branch yet.</p>
 </header>
 <main id="rows"></main>
 <script>
 {
   const rows = [
     ['Home page, first screen', 'home-desk-00', false, [
-      'Headline in solid dark text instead of the moving colour gradient, a bit smaller (72 px) and less heavy',
+      'Kept: the colour-gradient headline and the gooey menu',
+      'Headline a step lighter (weight 800 to 700) and a bit smaller (72 px), so the fan of app screens shows in the first screen',
       'The badge above the headline and the three chips under the buttons become quiet lines of text with the same words',
-      'Menu: plain links, the current page on a soft grey patch, no floating pill or burst effect; "Contact" only once (the black button)',
-      'Buttons with rounded corners instead of full pills',
-      'The fan of app screens moves up into the first screen']],
+      'Buttons with 8 px corners instead of full pills']],
     ['App cards', 'home-desk-01', false, [
-      'The app screens in the cards are in colour from the start (before: grey until a mouse pointer came near)',
-      'The coloured word in "One promise." goes back to dark text']],
+      'Kept: the cards that turn from grey to colour as the pointer comes near, and the violet "promise"',
+      'Cards with 12 px corners instead of 32 px']],
     ['Card details and principles', 'home-desk-02', false, [
-      'The line "Move the pointer over the cards to bring their colour back" goes, as the cards are already in colour',
-      'The four principle cards share one white surface and their icons take the text colour (before: four pastels, one of them a blue that is no app\'s colour)',
-      'Headings at a lighter weight']],
+      'Kept: the pink "phone" and the four colour principle cards',
+      'Tags with 6 px corners, buttons 8 px, principle cards 12 px']],
     ['Privacy folders', 'home-desk-03', false, [
-      'The folders stay as they are: each in its app\'s colour, opening to show its papers',
-      'Heading at a lighter weight']],
+      'Kept: the folders in each app\'s colour, opening to show their papers',
+      'The white panel with 16 px corners instead of 40 px']],
     ['Contact band and footer', 'home-desk-04', false, [
-      'The light circling the "Suggest an app" button goes; both buttons get rounded corners',
+      'Kept: the light circling the "Suggest an app" button (in the real change its path follows the new corners)',
+      'The dark band with 16 px corners instead of 44 px, buttons 8 px',
       'Footer column titles in normal case ("Apps", "Privacy policies") instead of spaced capitals']],
     ['App page, top (AppLock Ultra)', 'applock-ultra-desk-00', false, [
+      'Kept: "Ultra" in the app\'s pink',
       '"On Google Play" becomes a quiet line of text, no pill or dot',
-      'The title in one colour (before: "Ultra" in pink)',
-      'Fact labels in normal case: "Price", "Requires", "Unlock with", "Account"']],
+      'The pink panel with 16 px corners instead of 44 px, fact boxes 12 px, labels in normal case ("Price", "Requires")']],
     ['App page, features', 'applock-ultra-desk-01', false, [
       'The "01 / FEATURES" bar and its thick black rule go; the heading is enough',
       'Group and table labels in normal case ("Locking", "How many")',
-      'Filter buttons and the search box with rounded corners instead of pills']],
+      'Filter buttons and the search box with 8 px corners instead of pills, the detail panel 12 px']],
     ['Phone, first screen', 'home-phone-00', true, [
       'Same changes as on desktop; on a phone the three facts stack in one centred column']],
   ]
