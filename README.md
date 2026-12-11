@@ -116,7 +116,8 @@ Then, once the new pages show (GitHub's cache may take up to 10 minutes):
 node scripts/check-site.mjs --site https://appcraftdigital.co.in
 ```
 
-It should end with "all checks passed".
+It should end with "all checks passed". (Run before going live, its "apps"
+group fails for Sheetfox, which the live site doesn't have yet: that's expected.)
 
 If `master` changes before going live (a privacy policy edited there, say),
 merge `master` into this branch first and set `OLD_SITE` in
@@ -153,8 +154,10 @@ the merge. Two checks compare with it, to prove the move lost nothing:
   three app pages, and the 404 page's portfolio redirect;
 - `scripts/check-site.mjs`: the built site (or the live one with `--site`)
   against the old site: files copied byte for byte, pages, head tags, ids for
-  old `#links`, words, the 404 page, the sitemap's addresses, and no calls to
-  other servers.
+  old `#links`, words, the 404 page, the sitemap's addresses, every app in
+  today's list (its page and its sitemap entry), and no calls to other
+  servers. What changed on purpose is named in the script (`CHANGED_HEAD`,
+  `REWORDED`).
 
 `npm run check` runs both. `npm test` leaves them out, and the workflow runs
 them only on the redesign branch `redesign/vue-bits-c`: after going live, a

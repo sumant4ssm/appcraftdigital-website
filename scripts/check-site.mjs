@@ -92,18 +92,19 @@ async function checkPages() {
 
 function headOf(doc) {
   const meta = (attr, key) => doc.querySelector(`head meta[${attr}="${key}"]`)?.getAttribute('content')
+  // Each share tag (og:*, twitter:*) on its own, so one can change on purpose
+  // while the others are still compared; "share tags" catches added or removed ones.
   const social = doc
     .querySelectorAll('head meta')
     .map((m) => [m.getAttribute('property') ?? m.getAttribute('name') ?? '', m.getAttribute('content')])
     .filter(([key]) => key.startsWith('og:') || key.startsWith('twitter:'))
-    .map(([key, content]) => `${key}=${content}`)
-    .sort()
   return {
     title: doc.querySelector('head title')?.text,
     description: meta('name', 'description'),
     canonical: doc.querySelector('head link[rel="canonical"]')?.getAttribute('href'),
     robots: meta('name', 'robots'),
-    social: JSON.stringify(social),
+    'share tags': JSON.stringify(social.map(([key]) => key).sort()),
+    ...Object.fromEntries(social.map(([key, content]) => [key, content])),
     jsonLd: JSON.stringify(
       doc
         .querySelectorAll('script[type="application/ld+json"]')
@@ -118,7 +119,7 @@ function headOf(doc) {
 const CHANGED_HEAD = {
   // Sheetfox added as the fourth app (2026-12-11): the home page's description
   // and share texts name the apps.
-  'index.html': ['description', 'social'],
+  'index.html': ['description', 'og:description', 'twitter:description'],
 }
 
 async function checkHead() {
@@ -271,7 +272,7 @@ function allowedAddress(value) {
 
 /** The site's own pages: locally every .html in dist/ that wasn't copied. */
 function ownPages() {
-  if (SITE) return PAGES.map((p) => p.file)
+  if (SITE) return [...new Set([...PAGES.map((p) => p.file), ...currentAppIds().map((id) => `${id}/index.html`)])]
   const copied = new Set(copiedPaths())
   const out = []
   const walk = (dir) => {
@@ -315,8 +316,10 @@ async function checkOutsideCalls() {
     const html = (await builtText(page)) ?? ''
     // Links (<a href>) may lead to Google Play or the policies; anything the
     // browser loads by itself (src, a <link>'s href) must come from this site.
-    // Read with the HTML parser: a pattern stops at a ">" inside quotes.
-    for (const el of parse(html).querySelectorAll('[src], [href]')) {
+    // Read with the HTML parser: a pattern stops at a ">" inside quotes. It keeps
+    // <noscript> and <pre> as plain text unless told otherwise, and a browser
+    // loads what's inside them, so only scripts and styles stay unparsed.
+    for (const el of parse(html, { blockTextElements: { script: true, style: true } }).querySelectorAll('[src], [href]')) {
       const link = el.tagName === 'A'
       for (const value of [el.getAttribute('src'), el.getAttribute('href')]) {
         if (value == null) continue
@@ -338,6 +341,25 @@ async function checkOutsideCalls() {
   return failures
 }
 
+// ---- apps: every app in today's list has its page, in the sitemap ------------
+
+/** Today's app ids, read from the list's source (this script runs without a TypeScript build). */
+function currentAppIds() {
+  return [...readFileSync('src/data/apps.ts', 'utf8').matchAll(/^ {4}id: '([a-z0-9-]+)',$/gm)].map((m) => m[1])
+}
+
+async function checkApps() {
+  const ids = currentAppIds()
+  if (ids.length === 0) return ['apps: no app ids found in src/data/apps.ts']
+  const listed = locs((await builtText('sitemap.xml')) ?? '')
+  const failures = []
+  for (const id of ids) {
+    if (!(await built(`${id}/index.html`))) failures.push(`apps: ${id}/index.html is missing`)
+    if (!listed.includes(`https://${SITE_HOST}/${id}/`)) failures.push(`apps: the sitemap lacks https://${SITE_HOST}/${id}/`)
+  }
+  return failures
+}
+
 // ---- run --------------------------------------------------------------------
 
 const GROUPS = [
@@ -348,6 +370,7 @@ const GROUPS = [
   ['text', checkText],
   ['404', checkNotFound],
   ['sitemap', checkSitemap],
+  ['apps', checkApps],
   ['no outside calls', checkOutsideCalls],
 ]
 
