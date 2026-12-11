@@ -7,7 +7,7 @@ defineProps<{ app: AppEntry }>()
 
 <template>
   <section id="faq" class="section wrap">
-    <SectionHead number="03" label="Questions" note="Answers before you install" :heading="app.content.faq.heading" />
+    <SectionHead :heading="app.content.faq.heading" />
     <div class="faq">
       <details v-for="item in app.content.faq.items" :key="item.q">
         <summary>{{ item.q }}</summary>
@@ -22,11 +22,11 @@ defineProps<{ app: AppEntry }>()
 .faq {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 details {
-  border-radius: 24px;
+  border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--line);
 }
@@ -38,7 +38,7 @@ details[open] {
 
 summary {
   position: relative;
-  padding: 22px 64px 22px 26px;
+  padding: 24px 64px 24px 24px;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -77,7 +77,7 @@ details[open] summary::after {
 }
 
 .answer {
-  padding: 0 26px 24px;
+  padding: 0 24px 24px;
 }
 
 .answer :deep(p) {

@@ -215,16 +215,16 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
 .explorer .filters button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--card);
   color: var(--ink);
   font: inherit;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -253,9 +253,9 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
   gap: 10px;
   width: min(100%, 320px);
   min-height: 46px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--card);
   color: var(--ink-2);
 }
@@ -288,12 +288,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
 
 .explorer .group-label {
   margin: 0;
-  padding: 26px 18px 10px;
+  padding: 24px 16px 8px;
   color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .explorer .feature-grid > .group-label:first-child {
@@ -302,14 +300,13 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
 
 .explorer .tier {
   display: inline-block;
-  margin-left: 6px;
-  padding: 2px 9px;
-  border-radius: 999px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
   background: var(--tint);
   color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-size: 12px;
+  font-weight: 600;
   vertical-align: 2px;
   white-space: nowrap;
 }
@@ -325,19 +322,17 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
 }
 
 .explorer .panel-group {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .explorer .feature-panel h3 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 26px;
   line-height: 1.1;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -347,7 +342,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
 
 .explorer .panel-body > p {
   max-width: 62ch;
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--ink-2);
   font-size: 16px;
   line-height: 1.6;
@@ -374,10 +369,8 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
 .explorer .specs dt {
   padding-top: 2px;
   color: var(--ink-2);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .explorer .specs dd {
@@ -390,9 +383,9 @@ html.js .explorer .feature-tab {
   display: block;
   position: relative;
   width: 100%;
-  padding: 14px 48px 14px 18px;
+  padding: 16px 48px 16px 16px;
   border: 0;
-  border-radius: 20px;
+  border-radius: 12px;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -451,7 +444,7 @@ html.js .explorer .feature-tab[aria-expanded='true']::after {
 
 html.js .explorer .feature-panel {
   display: none;
-  padding: 6px 18px 24px;
+  padding: 8px 16px 24px;
   border-top: 0;
 }
 
@@ -466,7 +459,7 @@ html.js .explorer .feature-panel h3 {
 
 .explorer-empty {
   margin: 0;
-  padding: 32px 18px;
+  padding: 32px 16px;
   color: var(--ink-2);
 }
 
@@ -517,7 +510,7 @@ html.js .explorer .feature-panel h3 {
   }
 
   html.js .explorer .feature-panel h3 {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     font-size: 32px;
   }
 }

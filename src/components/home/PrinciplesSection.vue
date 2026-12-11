@@ -58,7 +58,7 @@ const TILES = [
 .tile {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   padding: 32px;
   border-radius: var(--radius-card);
   transition: transform 0.4s var(--ease-spring);
@@ -75,7 +75,7 @@ const TILES = [
 .tile h3 {
   margin: 0;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
@@ -98,7 +98,7 @@ const TILES = [
   }
 
   .tile {
-    padding: 26px;
+    padding: 24px;
   }
 }
 </style>

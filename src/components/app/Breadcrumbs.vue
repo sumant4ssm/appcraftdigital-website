@@ -42,6 +42,6 @@ defineProps<{ name: string }>()
 
 .crumbs [aria-current='page'] {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 600;
 }
 </style>

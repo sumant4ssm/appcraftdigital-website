@@ -23,7 +23,7 @@ const SMALL = ['translate(-50px, 10px) rotate(-7deg)', 'translate(50px, 0px) rot
     <div class="hero-card">
       <div class="hero-text">
         <img class="hero-icon" :src="app.icon" :alt="`${app.name} icon`" width="96" height="96" />
-        <p class="chip status"><span class="dot" aria-hidden="true" />{{ hero.status }}</p>
+        <p class="kicker ink-2">{{ hero.status }}</p>
         <!-- Our own words, extracted from our own pages (src/content). -->
         <h1 v-html="hero.nameHtml" />
         <p class="tagline ink-2">{{ hero.tagline }}</p>
@@ -83,7 +83,7 @@ const SMALL = ['translate(-50px, 10px) rotate(-7deg)', 'translate(50px, 0px) rot
   grid-template-columns: minmax(0, 1fr) 460px;
   gap: 24px 40px;
   padding: 56px;
-  border-radius: 44px;
+  border-radius: 16px;
   background: var(--tint);
   /* A tapped or hovered fan pushes its other phone outwards: it may use the
      card's padding, and is cut at the card's edge. */
@@ -102,22 +102,11 @@ const SMALL = ['translate(-50px, 10px) rotate(-7deg)', 'translate(50px, 0px) rot
   box-shadow: 0 10px 30px rgba(21, 19, 26, 0.12);
 }
 
-.status {
-  margin: 0;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #1f9d55;
-}
-
 h1 {
   margin: 0;
-  font-size: clamp(48px, 7vw, 84px);
+  font-size: clamp(40px, 5.6vw, 72px);
   line-height: 0.98;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.04em;
 }
 
@@ -177,22 +166,20 @@ h1 :deep(em) {
   flex-direction: column;
   gap: 4px;
   padding: 16px 20px;
-  border-radius: 22px;
+  border-radius: 12px;
   background: var(--card);
 }
 
 .facts dt {
   color: var(--ink-2);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .facts dd {
   margin: 0;
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 @media (max-width: 1099.98px) {
@@ -206,7 +193,7 @@ h1 :deep(em) {
 @media (max-width: 899.98px) {
   .hero-card {
     padding: 36px 24px 24px;
-    border-radius: 34px;
+    border-radius: 16px;
   }
 }
 

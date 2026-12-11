@@ -48,7 +48,7 @@ useHead({ script: [{ innerHTML: PORTFOLIO_REDIRECT, tagPriority: 'critical' }] }
   align-items: flex-start;
   gap: 20px;
   padding: 64px 56px;
-  border-radius: 44px;
+  border-radius: 16px;
   background: var(--card);
   border: 1px solid var(--line);
 }
@@ -58,7 +58,7 @@ h1 {
   margin: 0;
   font-size: clamp(44px, 7vw, 80px);
   line-height: 1;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.04em;
 }
 
@@ -79,7 +79,7 @@ p {
 @media (max-width: 719.98px) {
   .card {
     padding: 40px 24px;
-    border-radius: 34px;
+    border-radius: 16px;
   }
 }
 </style>

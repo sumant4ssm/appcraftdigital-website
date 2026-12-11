@@ -29,9 +29,9 @@ defineProps<{ list: AppEntry[] }>()
 .related a {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 22px 24px;
-  border-radius: 28px;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 12px;
   background: var(--tint);
   color: var(--ink);
   text-decoration: none;
@@ -56,7 +56,7 @@ defineProps<{ list: AppEntry[] }>()
 
 .related b {
   font-size: 19px;
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .related small {

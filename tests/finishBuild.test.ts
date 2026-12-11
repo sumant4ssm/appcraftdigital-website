@@ -10,7 +10,8 @@ import { finishBuild } from '../scripts/finish-build.mjs'
 import { apps } from '../src/data/apps'
 
 let dir = ''
-afterEach(() => rmSync(dir, { recursive: true, force: true }))
+// maxRetries: on Windows a scanner briefly holding a file makes rmdir fail with ENOTEMPTY/EBUSY.
+afterEach(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5 }))
 
 function fakeBuild(): string {
   dir = mkdtempSync(join(tmpdir(), 'finish-build-'))

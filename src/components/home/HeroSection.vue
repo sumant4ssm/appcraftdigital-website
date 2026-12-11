@@ -19,7 +19,7 @@ const colors = computed(() => [...props.list.map((a) => a.accent), props.list[0]
 
 <template>
   <section id="top" class="hero wrap">
-    <span class="chip"><span class="dot" aria-hidden="true" />{{ home.chip(props.list.length) }}</span>
+    <p class="kicker ink-2">{{ home.chip(props.list.length) }}</p>
     <h1>
       <GradientText :colors="colors" :animation-speed="8" :yoyo="false"
         ><template v-for="(line, i) in home.titleLines" :key="line"><br v-if="i" />{{ line }}</template></GradientText
@@ -33,9 +33,9 @@ const colors = computed(() => [...props.list.map((a) => a.accent), props.list[0]
       </a>
       <a class="pill pill-line" href="#contact">{{ home.heroButtons.contact }}</a>
     </div>
-    <div class="facts">
-      <span v-for="fact in home.heroChips" :key="fact" class="chip">{{ fact }}</span>
-    </div>
+    <p class="facts ink-2">
+      <span v-for="fact in home.heroChips" :key="fact">{{ fact }}</span>
+    </p>
     <div class="cards">
       <BounceCards
         class="cards-wide"
@@ -72,23 +72,16 @@ const colors = computed(() => [...props.list.map((a) => a.accent), props.list[0]
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
-  padding-top: 56px;
+  gap: 20px;
+  padding-top: 32px;
   text-align: center;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2fa36b;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(44px, 9vw, 88px);
-  line-height: 0.98;
-  font-weight: 800;
+  font-size: clamp(40px, 5.6vw, 72px);
+  line-height: 1.04;
+  font-weight: 700;
   letter-spacing: -0.045em;
 }
 
@@ -107,8 +100,28 @@ h1 {
   gap: 12px;
 }
 
+/* One quiet line, "·" between the facts; stacked on phones. */
 .facts {
-  gap: 10px;
+  gap: 0;
+  margin: 0;
+  font-size: 14px;
+}
+
+.facts span + span::before {
+  content: '·' / '';
+  margin: 0 8px;
+}
+
+@media (max-width: 559.98px) {
+  .facts {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .facts span + span::before {
+    content: none;
+  }
 }
 
 /* Clip at the screen's edges, not the page margin: the outer phones then
@@ -119,7 +132,7 @@ h1 {
   display: flex;
   justify-content: center;
   align-self: stretch;
-  margin-top: 24px;
+  margin-top: 8px;
   margin-inline: calc(-1 * var(--gutter));
   overflow-x: clip;
 }

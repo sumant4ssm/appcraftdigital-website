@@ -10,7 +10,7 @@ const others = computed(() => props.list.filter((a) => a.id !== props.app.id))
 
 <template>
   <section class="section wrap more-apps">
-    <SectionHead number="04" label="More apps" note="From AppCraft Digital" heading="More from AppCraft Digital" />
+    <SectionHead heading="More from AppCraft Digital" />
     <AppLinks :list="others" />
   </section>
 </template>

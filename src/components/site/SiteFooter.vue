@@ -64,7 +64,7 @@ onMounted(() => {
 .foot-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .brand {
@@ -88,15 +88,13 @@ onMounted(() => {
 .email {
   color: #5a2fd0;
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .foot-col h2 {
   margin: 0 0 4px;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .foot-col a {

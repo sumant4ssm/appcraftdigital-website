@@ -8,11 +8,11 @@
   left: 16px;
   top: -80px;
   z-index: 100;
-  padding: 12px 18px;
-  border-radius: 999px;
+  padding: 12px 16px;
+  border-radius: 8px;
   background: var(--ink);
   color: #fff;
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: none;
 }
 

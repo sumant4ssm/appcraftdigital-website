@@ -88,7 +88,16 @@ Board C's home page replaced these:
 - Contact: "Questions · Bugs · Business" and "Write to the developer" (the
   email address, "Have an idea for the next one?" and "Suggest an app" stay).
 
-The app pages and the 404 page lose no words.
+The 404 page loses no words. The app pages lose only their numbered section
+labels (design pass of 2026-12-11, as in the approved mock version 2): "01 /
+Features" with "25 features" (37 and 15 on the other two apps), "02 / Privacy"
+with "Ads · Analytics · Permissions", "03 / Questions" with "Answers before
+you install", and "04 / More apps" with "From AppCraft Digital". The section
+headings under them stay, and the feature count stays in the "All 25" filter.
+
+The same design pass also changed how two home-page lines look, not their
+words: "Three free Android apps" and the three facts under the buttons are
+now plain lines of text instead of pill badges.
 
 ## To approve
 

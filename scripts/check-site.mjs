@@ -158,13 +158,15 @@ function textPieces(el) {
     if (node.nodeType === 3) {
       const t = squash(node.text)
       if (t) out.push(t)
-    } else if (node.nodeType === 1 && !['SCRIPT', 'STYLE'].includes(node.tagName)) {
+    } else if (node.nodeType === 1 && !['SCRIPT', 'STYLE'].includes(node.tagName) && !node.classList.contains('bar')) {
       node.childNodes.forEach(walk)
     }
   }
   walk(el)
   return out
 }
+// (.bar: the old app pages' numbered labels, "01 / Features" and its note, left
+// out on purpose in the 2026-12-11 design pass. Labels, not content.)
 
 // Parts of each page whose words stay as the old site has them. (The home page's
 // words are board C's, so it is not compared.)

@@ -17,7 +17,7 @@ const touch = home.contact.touch
           :href="`mailto:${touch.email}?subject=App%20idea`"
           theme="dark"
           color="#ff7fb0"
-          :radius="999"
+          :radius="8"
           :duration="4.5"
           background-color="#ffffff"
           text-color="#15131a"
@@ -49,7 +49,7 @@ const touch = home.contact.touch
   gap: 56px;
   padding: 64px 56px;
   overflow: hidden;
-  border-radius: 44px;
+  border-radius: 16px;
   background: var(--ink);
   color: #fff;
 }
@@ -71,7 +71,7 @@ h2 {
   margin: 0;
   font-size: clamp(34px, 4.6vw, 48px);
   line-height: 1.02;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
@@ -105,7 +105,7 @@ p {
     grid-template-columns: 1fr;
     gap: 40px;
     padding: 44px 28px;
-    border-radius: 34px;
+    border-radius: 16px;
   }
 
   .touch {

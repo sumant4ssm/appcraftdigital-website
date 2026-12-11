@@ -27,9 +27,6 @@ usePageHead(app.content.head)
       <AppHero :app="app" />
       <section id="features" class="section wrap">
         <SectionHead
-          number="01"
-          label="Features"
-          :note="`${features.items.length} features`"
           :heading="features.heading"
           :intro-html="features.introHtml"
         />

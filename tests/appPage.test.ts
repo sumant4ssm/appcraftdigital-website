@@ -48,7 +48,7 @@ describe.each(apps.map((a) => [a.id, a] as const))('%s page', (id, app) => {
     for (const shot of app.screenshots) expect(page.find(`img[src="${shot.src}"]`).attributes('alt')).toBe(shot.alt)
   })
 
-  it('keeps the sections, their ids, headings and bars, in order', () => {
+  it('keeps the sections, their ids and headings, in order, without the numbered bars', () => {
     const ids = page.findAll('main section[id]').map((s) => s.attributes('id'))
     expect(ids).toEqual(['features', 'privacy', 'faq'])
     expect(page.findAll('h2').map((h) => h.text())).toEqual([
@@ -57,12 +57,10 @@ describe.each(apps.map((a) => [a.id, a] as const))('%s page', (id, app) => {
       faq.heading,
       'More from AppCraft Digital',
     ])
-    for (const bar of [
-      '01 / Features', `${FEATURES[id]} features`,
-      '02 / Privacy', 'Ads · Analytics · Permissions',
-      '03 / Questions', 'Answers before you install',
-      '04 / More apps', 'From AppCraft Digital',
-    ]) expect(text).toContain(bar)
+    // Design pass 2026-12-11 (owner approved mock v2): the "01 / Features" bars go.
+    for (const bar of ['01 /', '02 /', '03 /', '04 /', 'Ads · Analytics · Permissions', 'Answers before you install'])
+      expect(text).not.toContain(bar)
+    expect(page.find('.section-bar').exists()).toBe(false)
     expect(text).toContain(textOf(features.introHtml))
     expect(text).toContain(textOf(privacy.introHtml))
   })

@@ -55,7 +55,7 @@ function openDoc(app: AppEntry, index: number) {
   gap: 40px;
   align-items: center;
   padding: 56px 48px 48px;
-  border-radius: 40px;
+  border-radius: 16px;
   background: var(--card);
   border: 1px solid rgba(21, 19, 26, 0.08);
 }
@@ -70,7 +70,7 @@ function openDoc(app: AppEntry, index: number) {
   margin: 0;
   font-size: clamp(34px, 4.4vw, 44px);
   line-height: 1.02;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
@@ -85,7 +85,7 @@ function openDoc(app: AppEntry, index: number) {
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 16px;
   margin: 0;
-  padding: 50px 0 0;
+  padding: 48px 0 0;
   list-style: none;
 }
 
@@ -93,11 +93,11 @@ function openDoc(app: AppEntry, index: number) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .folders a {
-  font-weight: 650;
+  font-weight: 600;
   text-align: center;
   text-underline-offset: 3px;
 }

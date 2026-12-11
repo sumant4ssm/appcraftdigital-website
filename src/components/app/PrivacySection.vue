@@ -8,9 +8,6 @@ defineProps<{ app: AppEntry }>()
 <template>
   <section id="privacy" class="section wrap">
     <SectionHead
-      number="02"
-      label="Privacy"
-      note="Ads · Analytics · Permissions"
       :heading="app.content.privacy.heading"
       :intro-html="app.content.privacy.introHtml"
     />
@@ -35,16 +32,16 @@ defineProps<{ app: AppEntry }>()
 .privacy-list div {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   padding: 28px;
-  border-radius: 28px;
+  border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--line);
 }
 
 .privacy-list dt {
   font-size: 19px;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -56,7 +53,7 @@ defineProps<{ app: AppEntry }>()
 
 .privacy-list dd :deep(a) {
   color: var(--accent);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 @media (max-width: 819.98px) {
@@ -65,7 +62,7 @@ defineProps<{ app: AppEntry }>()
   }
 
   .privacy-list div {
-    padding: 22px;
+    padding: 24px;
   }
 }
 </style>

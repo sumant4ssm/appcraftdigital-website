@@ -31,7 +31,7 @@ const items = computed(() =>
         :columns="3"
         :min-card-width="280"
         :gap="20"
-        :card-radius="32"
+        :card-radius="12"
         :grayscale="hoverNone ? 0 : 1"
         theme="light"
         aspect-ratio="auto"
@@ -102,7 +102,7 @@ const items = computed(() =>
   width: min(250px, 78%);
   height: auto;
   translate: -50% 0;
-  border-radius: 28px;
+  border-radius: 8px;
   object-fit: initial;
   box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.45);
 }
@@ -113,14 +113,14 @@ const items = computed(() =>
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px 20px 22px;
+  gap: 16px;
+  padding: 20px 20px 24px;
 }
 
 .card-head {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .card-head img {
@@ -130,14 +130,14 @@ const items = computed(() =>
 .card h3 {
   margin: 0;
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .kind {
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--accent);
 }
 
@@ -161,9 +161,9 @@ const items = computed(() =>
   align-items: center;
   min-height: 32px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
   background: var(--tint);
   color: var(--accent);
 }
@@ -171,9 +171,9 @@ const items = computed(() =>
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 8px;
 }
 
 .links .pill {
@@ -188,7 +188,7 @@ const items = computed(() =>
 }
 
 .hint {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   font-size: 14px;
   text-align: center;
 }

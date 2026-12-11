@@ -122,7 +122,7 @@ const open = ref(false)
     margin: 0;
     padding: 8px;
     list-style: none;
-    border-radius: 24px;
+    border-radius: 12px;
     background: var(--card);
     border: 1px solid var(--line);
   }
@@ -132,8 +132,8 @@ const open = ref(false)
     align-items: center;
     min-height: 48px;
     padding: 0 16px;
-    border-radius: 16px;
-    font-weight: 650;
+    border-radius: 8px;
+    font-weight: 600;
     text-decoration: none;
   }
 
