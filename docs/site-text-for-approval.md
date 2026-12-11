@@ -7,7 +7,7 @@ privacy notes and questions, the 404 page, the footer's lines); the tests and
 `npm run check` prove that.
 
 Found by comparing each built page's text (and its alt text and screen-reader
-labels) with the old site's commit `93195bc`, then checked by hand.
+labels) with the old site's commit `93195bc` (since 2026-12-11 `89f632a`, which only updates the Sheetfox policy), then checked by hand.
 
 ## 1. New words
 

@@ -1,7 +1,7 @@
 // The site as it was before the move to Vue: the last commit of `master` with
-// the hand-written pages (2026-12-03, "Sheetfox privacy policy: repeated setup
-// check, crash reports and usage statistics"). Tests and the site check
-// compare the new site with it.
+// the hand-written pages (2026-12-09, "Sheetfox privacy policy: which features are used and which look is chosen";
+// moved here from 93195bc on 2026-12-11 when master's policy update was merged
+// in). Tests and the site check compare the new site with it.
 //
 // It is named by its commit, not by `master`: once the new site is live,
 // `master` holds the Vue source and no longer has these pages. The commit
@@ -9,7 +9,7 @@
 // needs the full history to have it (GitHub Actions: fetch-depth: 0).
 import { execFileSync } from 'node:child_process'
 
-export const OLD_SITE = '93195bcd5309932b0041204368e113210952fc1e'
+export const OLD_SITE = '89f632a10900a6fd87f973b35266c2b0f6cd7a80'
 
 /** The app pages the old site had, in its order. */
 export const OLD_APP_IDS = ['applock-ultra', 'encrypted-gallery', 'internet-velocity']
