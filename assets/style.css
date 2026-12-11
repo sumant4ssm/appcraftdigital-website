@@ -67,6 +67,8 @@
   --gallery-ink: #5a2fd0;
   --velocity: #f26b1d;
   --velocity-ink: #ad4306;
+  --sheetfox: #3a5a9e;
+  --sheetfox-ink: #24345c;
   --accent: var(--highlight);
   --accent-ink: var(--highlight);
 
@@ -95,6 +97,7 @@
     --applock-ink: #ff7fb0;
     --gallery-ink: #b69cff;
     --velocity-ink: #ff9a5c;
+    --sheetfox-ink: #9db6ff;
   }
 }
 :root[data-theme="dark"] {
@@ -114,11 +117,13 @@
   --applock-ink: #ff7fb0;
   --gallery-ink: #b69cff;
   --velocity-ink: #ff9a5c;
+  --sheetfox-ink: #9db6ff;
 }
 
 .app-applock  { --accent: var(--applock);  --accent-ink: var(--applock-ink); }
 .app-gallery  { --accent: var(--gallery);  --accent-ink: var(--gallery-ink); }
 .app-velocity { --accent: var(--velocity); --accent-ink: var(--velocity-ink); }
+.app-sheetfox { --accent: var(--sheetfox); --accent-ink: var(--sheetfox-ink); }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -326,7 +331,7 @@ header.site .brand:hover { opacity: 0.75; }
 .icon-cell svg { width: 16px; height: 16px; }
 .icon-cell:focus-visible { outline-offset: -3px; }
 .menu-toggle { display: none; }
-@media (max-width: 760px) { .menu-toggle:not([hidden]) { display: flex; } }
+@media (max-width: 900px) { .menu-toggle:not([hidden]) { display: flex; } }
 .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
@@ -553,7 +558,7 @@ header.site .brand:hover { opacity: 0.75; }
 .intro .note b { color: var(--ink); font-weight: 500; }
 .icon-grid {
   display: grid;
-  grid-template-columns: repeat(3, 96px);
+  grid-template-columns: repeat(4, 96px);
   gap: 24px 24px;
   margin: 0;
   padding: 0;
@@ -587,7 +592,7 @@ header.site .brand:hover { opacity: 0.75; }
 .lineup-wrap { margin: 0 calc(var(--gutter) * -1); }
 .app-rows {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .app-row {
   display: flex;
@@ -595,7 +600,7 @@ header.site .brand:hover { opacity: 0.75; }
   min-width: 0;
   border-bottom: 1px solid var(--line);
 }
-.app-row + .app-row { border-left: 1px solid var(--line); }
+.app-row:nth-child(even) { border-left: 1px solid var(--line); }
 .card-top {
   display: flex;
   justify-content: space-between;
@@ -650,6 +655,7 @@ header.site .brand:hover { opacity: 0.75; }
 .app-applock  .card-visual { --icon: url("/assets/icons/applock-ultra.png"); }
 .app-gallery  .card-visual { --icon: url("/assets/icons/encrypted-gallery.png"); }
 .app-velocity .card-visual { --icon: url("/assets/icons/internet-velocity.png"); }
+.app-sheetfox .card-visual { --icon: url("/assets/icons/sheetfox.png"); }
 
 .card-body { display: flex; flex-direction: column; flex: 1; padding: 0 32px 32px; }
 .app-row-id { margin-top: -36px; position: relative; z-index: 1; }
@@ -1424,7 +1430,7 @@ html.has-index .feature-grid > .feature-panel.is-open { top: calc(var(--header-h
 @media (max-width: 1180px) {
   .nav-links a { letter-spacing: 0.1em; padding: 5px 6px; }
   .app-rows { grid-template-columns: 1fr; }
-  .app-row + .app-row { border-left: 0; }
+  .app-row:nth-child(even) { border-left: 0; }
   .app-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; }
   .card-top { grid-column: 1 / -1; }
   .card-visual { height: auto; min-height: 260px; border-bottom: 0; border-right: 1px solid var(--line); }
@@ -1447,20 +1453,8 @@ html.has-index .feature-grid > .feature-panel.is-open { top: calc(var(--header-h
   .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 
-/* Phones: the frame goes edge to edge and the links fold into a menu */
-@media (max-width: 760px) {
-  :root { --gutter: 24px; }
-  .wrap { width: 100%; }
-  main > .section > .wrap,
-  main > section > .wrap,
-  .crumbs-wrap,
-  footer.site > .wrap { border-inline: 0; }
-  main > section + section > .wrap::before,
-  main > section + section > .wrap::after,
-  footer.site > .wrap::before,
-  footer.site > .wrap::after { display: none; }
-
-  header.site .brand span { display: none; }
+/* Five links don't fit beside the brand below 900px: they fold into a menu */
+@media (max-width: 900px) {
   .nav { flex-wrap: wrap; height: auto; min-height: var(--header-h); }
   .nav-links {
     order: 3;
@@ -1481,6 +1475,22 @@ html.has-index .feature-grid > .feature-panel.is-open { top: calc(var(--header-h
   }
   html.js .nav.is-open .nav-links a { padding: 14px var(--gutter); font-size: 0.75rem; }
   html.js .nav.is-open .nav-links a[aria-current="page"] { background: var(--sunken); color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+}
+
+/* Phones: the frame goes edge to edge */
+@media (max-width: 760px) {
+  :root { --gutter: 24px; }
+  .wrap { width: 100%; }
+  main > .section > .wrap,
+  main > section > .wrap,
+  .crumbs-wrap,
+  footer.site > .wrap { border-inline: 0; }
+  main > section + section > .wrap::before,
+  main > section + section > .wrap::after,
+  footer.site > .wrap::before,
+  footer.site > .wrap::after { display: none; }
+
+  header.site .brand span { display: none; }
   .nav-cta { padding: 0 16px; }
 
   .section > .wrap { padding-bottom: 72px; }
@@ -1495,8 +1505,8 @@ html.has-index .feature-grid > .feature-panel.is-open { top: calc(var(--header-h
   .hero .meta { flex-direction: column; gap: 8px; }
   .ruler { display: none; }
 
-  .icon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .icon-grid img { width: 72px; height: 72px; border-radius: 18px; }
+  .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .icon-grid img { width: 64px; height: 64px; border-radius: 16px; }
 
   .app-row { display: flex; }
   .card-visual { min-height: 0; height: 200px; border-right: 0; border-bottom: 1px solid var(--line); }
