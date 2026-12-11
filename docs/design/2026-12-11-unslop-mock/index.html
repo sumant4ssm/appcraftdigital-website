@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppCraft site: design pass mock</title>
+<meta name="claude:search" content="A before and after comparison of the AppCraft Digital website redesign. Each row shows a screenshot of the current page next to the proposed polish, with a short list of what changes. Screens include the home page, the app cards, the privacy folders, the contact band and an app page, on desktop and phone.">
+<style>
+/* VOICE: a calm design review sheet, the screenshots do the talking.
+   IDEA: a proof sheet: each row is one spread, now on the left, proposed on the right.
+   PICTURE: the real screenshots themselves, large, at their own proportions.
+   COLOUR and TYPE: the site's own warm paper and ink, system type, one accent for "Proposed".
+   LAYOUT: one header, then rows of two images with the changes listed under them; one column on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#161513);--card:light-dark(#fffdf8,#1f1d1a);--ink:light-dark(#1b1915,#efe9de);--ink2:light-dark(#5e554a,#aaa398);--line:light-dark(rgba(27,25,21,.12),rgba(239,233,222,.12));--accent:light-dark(#9a1f55,#f08ab4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header,section{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 12px;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:650}
+p{margin:0 0 10px;max-width:70ch;color:var(--ink2)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair.phone{grid-template-columns:repeat(2,minmax(0,300px));justify-content:start}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+figcaption{font-size:14px;font-weight:600;margin:0 2px 8px;color:var(--ink2)}
+figure.new figcaption{color:var(--accent)}
+img{display:block;width:100%;height:auto;border-radius:6px}
+ul{margin:16px 0 0;padding-left:20px;color:var(--ink2);max-width:80ch}
+li{margin:4px 0}
+section+section{border-top:1px solid var(--line)}
+.note{font-size:14px}
+@media(max-width:600px){.pair,.pair.phone{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AppCraft Digital site: the proposed design pass, side by side</h1>
+  <p>Left: the new site as it is now on the branch (not live). Right: the same pages with the proposed changes. The real pages were used for both. The right side is the current site with the proposed styles laid on top, so the content, pictures and order are exactly the same.</p>
+  <p class="note">Not in the mock: word changes (full stops on one-phrase headings) and motion. On the right the moving headline, the circling button light and the gooey menu are switched off. Nothing has changed on the branch yet.</p>
+</header>
+<main id="rows"></main>
+<script>
+{
+  const rows = [
+    ['Home page, first screen', 'home-desk-00', false, [
+      'Headline in solid dark text instead of the moving colour gradient, a bit smaller (72 px) and less heavy',
+      'The badge above the headline and the three chips under the buttons become quiet lines of text with the same words',
+      'Menu: plain links, the current page on a soft grey patch, no floating pill or burst effect; "Contact" only once (the black button)',
+      'Buttons with rounded corners instead of full pills',
+      'The fan of app screens moves up into the first screen']],
+    ['App cards', 'home-desk-01', false, [
+      'The app screens in the cards are in colour from the start (before: grey until a mouse pointer came near)',
+      'The coloured word in "One promise." goes back to dark text']],
+    ['Card details and principles', 'home-desk-02', false, [
+      'The line "Move the pointer over the cards to bring their colour back" goes, as the cards are already in colour',
+      'The four principle cards share one white surface and their icons take the text colour (before: four pastels, one of them a blue that is no app\'s colour)',
+      'Headings at a lighter weight']],
+    ['Privacy folders', 'home-desk-03', false, [
+      'The folders stay as they are: each in its app\'s colour, opening to show its papers',
+      'Heading at a lighter weight']],
+    ['Contact band and footer', 'home-desk-04', false, [
+      'The light circling the "Suggest an app" button goes; both buttons get rounded corners',
+      'Footer column titles in normal case ("Apps", "Privacy policies") instead of spaced capitals']],
+    ['App page, top (AppLock Ultra)', 'applock-ultra-desk-00', false, [
+      '"On Google Play" becomes a quiet line of text, no pill or dot',
+      'The title in one colour (before: "Ultra" in pink)',
+      'Fact labels in normal case: "Price", "Requires", "Unlock with", "Account"']],
+    ['App page, features', 'applock-ultra-desk-01', false, [
+      'The "01 / FEATURES" bar and its thick black rule go; the heading is enough',
+      'Group and table labels in normal case ("Locking", "How many")',
+      'Filter buttons and the search box with rounded corners instead of pills']],
+    ['Phone, first screen', 'home-phone-00', true, [
+      'Same changes as on desktop; on a phone the three facts stack in one centred column']],
+  ]
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  document.getElementById('rows').innerHTML = rows.map(([title, img, phone, notes]) => `
+    <section>
+      <h2>${esc(title)}</h2>
+      <div class="pair${phone ? ' phone' : ''}">
+        <figure><figcaption>Now</figcaption><img src="img/now-${img}.webp" alt="${esc(title)}, as it is now" loading="lazy"></figure>
+        <figure class="new"><figcaption>Proposed</figcaption><img src="img/new-${img}.webp" alt="${esc(title)}, with the proposed changes" loading="lazy"></figure>
+      </div>
+      <ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    </section>`).join('')
+}
+</script>
+</body>
+</html>

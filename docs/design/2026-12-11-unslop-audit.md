@@ -13,6 +13,11 @@ sections.
 
 Status: **waiting for the owner's answer**. Nothing in the site has changed yet.
 
+Mock, side by side: https://claude.ai/artifact/B74HWk8nPrwqJA8tcoBPqP (files in
+[`2026-12-11-unslop-mock/`](2026-12-11-unslop-mock/index.html): the proposed
+styles in `mock.css` were laid over a copy of the built site and screenshotted
+at 1440 px and 390 px; word changes and motion are not in it).
+
 ## Verdict: light, polish only
 
 The site is mostly designed already: a warm paper-coloured page, each app in

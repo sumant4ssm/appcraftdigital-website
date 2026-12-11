@@ -1,0 +1,67 @@
+/* Mock of the unslop direction (2026-12-11), laid over a copy of the built site.
+   Only for screenshots: the real change will be made in the components. */
+
+/* Type: headings 600, tight spacing only on large display text. */
+h1, h2, h3, .h2 { font-weight: 600 !important; }
+.hero h1, .app-hero h1 { letter-spacing: -0.03em !important; }
+.h2, .section-head h2 { letter-spacing: -0.025em !important; }
+h3 { letter-spacing: -0.005em !important; }
+.kind, .mini, .pill, .chip { font-weight: 500 !important; }
+
+/* Colour: solid headline, no coloured single words. */
+.gradient-text__content {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--ink) !important;
+  animation: none !important;
+}
+.h2 em, h1 em, .app-hero h1 :is(em, span) { color: inherit !important; }
+
+/* Quiet badge and facts: the same words as plain text. */
+.hero > .chip, .app-hero .chip.status, .hero .facts .chip {
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; color: var(--ink-2) !important;
+}
+.hero .dot, .app-hero .dot { display: none !important; }
+.hero .facts { gap: 0 !important; }
+.hero .facts .chip + .chip::before { content: '·'; margin: 0 10px; }
+
+/* Shapes: buttons and search with rounded corners, tags smaller. */
+.pill, .star-border, .menu-button, .explorer .search { border-radius: 12px !important; }
+.mini, .explorer .filters button { border-radius: 8px !important; }
+
+/* Menu: plain links, current page on a quiet surface, no drops or shadow. */
+.gooey-nav__canvas, .gooey-nav__rim, .gooey-nav__fallback, .gooey-nav__list--active { display: none !important; }
+.gooey-nav--framed { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+.gooey-nav__link { border-radius: 10px !important; }
+.gooey-nav__link[aria-current='page'] { background: rgba(23, 23, 23, 0.07) !important; color: var(--ink) !important; }
+.menu-wide .gooey-nav__list .gooey-nav__item:last-child { display: none !important; }
+
+/* No orbiting light on the button. */
+.star-border__light { display: none !important; }
+
+/* App cards in colour from the start; the hint goes. */
+.chroma-mono { filter: none !important; }
+.apps .hint { display: none !important; }
+
+/* Principles: one surface, icons in the text colour, no tilt. */
+.tile { background: #fff !important; box-shadow: inset 0 0 0 1px rgba(23, 23, 23, 0.08) !important; transform: none !important; }
+.tile svg { color: var(--ink-2) !important; }
+
+/* Sentence-case labels. */
+.facts dt, .explorer .group-label, .explorer .panel-group, .explorer .specs dt, .foot-col h2 {
+  text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important;
+}
+.section-bar { display: none !important; }
+
+/* Hero: bring the fan of app screens into the first screen. */
+.hero { padding-top: 32px !important; gap: 20px !important; }
+.hero .cards { margin-top: 8px !important; }
+
+/* Headline: the inner spans set their own weight; hero headline at 72 px at most. */
+.gradient-text, .gradient-text * { font-weight: 600 !important; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 72px) !important; line-height: 1.04 !important; }
+.app-hero h1 { font-size: clamp(40px, 5.6vw, 72px) !important; }
+.gooey-nav__stage, .gooey-nav { background: transparent !important; }
+.tile svg, .tile svg * { stroke: var(--ink-2) !important; color: var(--ink-2) !important; }
+@media (max-width: 559.98px) { .hero .facts { flex-direction: column !important; align-items: center !important; gap: 4px !important; } .hero .facts .chip + .chip::before { content: none !important; } }
