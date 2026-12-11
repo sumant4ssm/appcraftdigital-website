@@ -15,14 +15,15 @@ labels) with the old site's commit `93195bc` (since 2026-12-11 `89f632a`, which 
 
 | Place | Text | From |
 |---|---|---|
-| Small label above the headline | Three free Android apps | Board C. "Three" counts the apps list, so it reads "Four" when a fourth app is added. |
+| Small label above the headline | Four free Android apps | Board C. The number counts the apps list ("Four" since Sheetfox). |
 | App cards, the line under each name | App locker · Free · Premium | Board C's card layout |
 | | Photo and file vault · Free · Pro | |
 | | Speed meter and data usage · Free | |
+| | Document scanner · Free · Pro | Approved with Sheetfox, 2026-12-11 |
 | Under the app cards (only with a mouse; hidden on phones) | Move the pointer over the cards to bring their colour back. | New: the cards show in grey until the pointer is over them |
 | Privacy policies section, heading | Privacy policies, one per app. | Board C |
-| Privacy policy folders, names read by screen readers | AppLock Ultra folder · Encrypted Gallery folder · Internet Velocity folder | New |
-| Each folder's policy link, read by screen readers | AppLock Ultra privacy policy · Encrypted Gallery privacy policy · Internet Velocity privacy policy | New |
+| Privacy policy folders, names read by screen readers | AppLock Ultra folder · Encrypted Gallery folder · Internet Velocity folder · Sheetfox folder | New |
+| Each folder's policy link, read by screen readers | AppLock Ultra privacy policy · Encrypted Gallery privacy policy · Internet Velocity privacy policy · Sheetfox privacy policy | New |
 
 ### Screenshots (home page fan and each app page)
 
@@ -37,6 +38,8 @@ image fails to load:
 | Encrypted Gallery, vault home | Encrypted Gallery's vault home: 7 photos, 2 videos, 1 audio file, 6 files and 1 note |
 | Internet Velocity, home | Internet Velocity showing a live download speed of 4.2 MB/s |
 | Internet Velocity, Apps screen (its page only) | Internet Velocity's Apps screen: 1.9 GB used by apps in the last 24 hours |
+| Sheetfox, Documents (approved 2026-12-11) | Sheetfox's Documents screen: recent scans and the ID card, Book, Text, QR and Import tools |
+| Sheetfox, scanned page (approved 2026-12-11) | A scanned electricity bill in Sheetfox, with its colour filters |
 
 ### Every page
 
@@ -54,7 +57,7 @@ in the page itself.
 |---|---|---|
 | Menu (every page) | Home · AppLock Ultra · Encrypted Gallery · Internet Velocity · Contact, and a dark-mode switch | Home · Apps · Principles · Contact (board C); no dark-mode switch (spec) |
 | Black "Contact" button next to the menu | Always shown | Hidden on screens narrower than 820 px; the menu keeps its own Contact link |
-| Phones | "Menu" button | "Menu" button, opening the same four links |
+| Phones | "Menu" button | "Menu" button, opening the same four links as a dropdown under the header (it works before the page's script has loaded) |
 | Home page footer | Columns: Apps · Privacy policies · Contact (Email) | Apps · Privacy policies; the email address stays in the first column |
 | App page footer | Columns: Apps · this app's documents · Contact | Apps · Privacy policies · this app's documents; the email address in the first column |
 
@@ -102,8 +105,12 @@ now plain lines of text instead of pill badges.
 ## To approve
 
 The new words in section 1, the label changes in section 2, and the removals
-in section 3. Approved wording goes live with the merge (README.md, "Going
-live").
+in section 3 (rows marked approved are already approved). Approved wording
+goes live with the merge (README.md, "Going live").
+
+Checked again on 2026-12-11 against today's build: every word on the home,
+app and 404 pages that the old site doesn't have is either in sections 1-3 or
+in the approved list below.
 
 ## Approved 2026-12-11 (owner: "Approve as written")
 
